@@ -1,0 +1,74 @@
+{
+  "testimonials": [
+    {
+      "name": "Priya",
+      "place": "Chennai",
+      "used": ["matching"],
+      "ta": "பொருத்தம் பார்ப்பது ரொம்ப எளிதாக இருந்தது. எல்லா விவரங்களையும் ஒரே இடத்தில் பார்க்க முடிந்தது.",
+      "en": "It was really easy to check the marriage matching. I could see all the details in one place."
+    },
+    {
+      "name": "Karthik",
+      "place": "Coimbatore",
+      "used": ["kundli"],
+      "ta": "என் ஜாதகத்தை இவ்வளவு தெளிவாக இதற்கு முன்பு பார்த்ததில்லை. பயன்படுத்துவதற்கும் எளிதாக இருந்தது.",
+      "en": "I haven't seen my horoscope explained this clearly before. The website was also easy to use."
+    },
+    {
+      "name": "Divya",
+      "place": "Madurai",
+      "used": ["calendar"],
+      "ta": "மாதம் மாதமாக விவரங்கள் கொடுத்திருப்பது நல்லா இருந்தது. பார்க்கவும் புரிந்துகொள்ளவும் எளிதாக இருந்தது.",
+      "en": "I liked the month-by-month details. It was simple to view and understand."
+    },
+    {
+      "name": "Arun",
+      "place": "Chennai",
+      "used": ["kundli"],
+      "ta": "பிறந்த விவரங்களை கொடுத்ததும் ஜாதகம் உடனே வந்தது. டிசைனும் ரொம்ப அழகாக இருக்கு.",
+      "en": "My horoscope was ready as soon as I entered my birth details. The design looks really nice too."
+    },
+    {
+      "name": "Meena",
+      "place": "Tiruchirappalli",
+      "used": ["matching"],
+      "ta": "10 பொருத்தங்களையும் தனித்தனியாக பார்க்க முடிந்தது. எளிமையாக விளக்கியிருப்பது பிடித்திருந்தது.",
+      "en": "I could check all 10 poruthams separately. I liked that the explanations were simple."
+    },
+    {
+      "name": "Suresh",
+      "place": "Salem",
+      "used": ["kundli"],
+      "ta": "தமிழில் ஜாதக விவரங்களை பார்க்க முடிவது நல்ல விஷயம். எல்லாமே தெளிவாக இருந்தது.",
+      "en": "It's nice to be able to view horoscope details in Tamil. Everything was quite clear."
+    },
+    {
+      "name": "Anitha",
+      "place": "Bengaluru",
+      "used": ["calendar"],
+      "ta": "வாழ்க்கையின் வெவ்வேறு விஷயங்களுக்கு தனித்தனியாக விவரங்கள் கொடுத்திருப்பது நல்லா இருந்தது.",
+      "en": "I liked how the details were separated into different areas of life. It made browsing easier."
+    },
+    {
+      "name": "Vijay",
+      "place": "Erode",
+      "used": ["matching"],
+      "ta": "நட்சத்திரம் வைத்து பொருத்தம் பார்க்கும் வசதி பயனுள்ளதாக இருந்தது. பயன்படுத்துவதும் சுலபமாக இருந்தது.",
+      "en": "The option to check compatibility using nakshatras was useful. It was simple to use as well."
+    },
+    {
+      "name": "Lakshmi",
+      "place": "Tirunelveli",
+      "used": ["kundli"],
+      "ta": "ஜாதகத்தில் உள்ள கிரக நிலைகளை தெரிந்துகொள்ள முடிந்தது. புதிதாக பயன்படுத்துபவர்களுக்கும் புரியும் வகையில் இருக்கு.",
+      "en": "I could explore the planetary positions in my horoscope. Even a first-time user can understand the website."
+    },
+    {
+      "name": "Ramesh",
+      "place": "Chennai",
+      "used": ["calendar", "kundli"],
+      "ta": "ஜாதகமும் காலண்டரும் ஒரே இணையதளத்தில் இருப்பது நல்லா இருக்கு. இன்னும் சில வசதிகளை பயன்படுத்திப் பார்க்க வேண்டும்.",
+      "en": "It's nice to have both the horoscope and calendar on one website. I would like to explore more features."
+    }
+  ]
+}

@@ -520,3 +520,26 @@ table.cal{border-collapse:collapse;width:100%;min-width:760px}
 .verified span{font-size:13px;color:var(--muted)}
 
 html[lang=en] .pair-en,html[lang=en] .page-head h1 .en,html[lang=en] .person h2 .en{display:none}
+
+.testimonials{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;margin-top:40px;padding:28px 0 8px;position:relative}
+.testimonials[hidden]{display:none}
+.t-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.t-head h2{font-size:28px}
+.t-nav{display:flex;gap:10px}
+.t-nav[hidden]{display:none}
+.t-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:var(--card);color:var(--maroon);font-size:26px;line-height:1;cursor:pointer;padding:0 0 4px}
+.t-nav button:hover{background:var(--maroon);color:#F6D27A}
+.tcards{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tcards::-webkit-scrollbar{display:none}
+.tcards:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:12px}
+.tcard{flex:0 0 min(360px,86%);scroll-snap-align:start;margin:0;position:relative;padding:34px 28px 24px;border:1px solid var(--gold-line);border-top:4px solid var(--gold);border-radius:18px;background:linear-gradient(180deg,#FFFDF6,#FBEFD0);box-shadow:0 8px 22px #6B0F1A14;display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.tquote{position:absolute;top:2px;left:20px;font:700 72px/1 var(--head);color:#E6C77A;pointer-events:none}
+.tcard blockquote{margin:14px 0 0;font-size:17px;line-height:1.65;color:var(--text)}
+.tcard figcaption{display:flex;align-items:center;gap:14px;border-top:1px dashed var(--gold-line);padding-top:16px}
+.tcard figcaption div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tavatar{flex:none;width:46px;height:46px;border-radius:50%;background:var(--maroon);color:#F6D27A;font:700 20px var(--head);display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
+.tcard figcaption b{color:var(--maroon);font-size:16px}
+.tcard figcaption span{font-size:13px;color:var(--muted)}
+.tcard figcaption em{align-self:flex-start;font-style:normal;font-size:12px;padding:2px 10px;border-radius:99px;background:#F6E3B0;color:#5a4410}
+@media (prefers-reduced-motion: reduce){.tcards{scroll-behavior:auto}}
+.tcard figcaption .tavatar{color:#F6D27A;font-size:20px}

@@ -274,3 +274,12 @@ def test_chat_answers_stage_two_questions(question, expected):
 ])
 def test_tamil_chat_answers_stage_two_questions(question, expected):
     assert expected in ask_ta(question)["answer"]
+
+
+def test_testimonials_file_is_valid_and_served():
+    import json
+    data = client.get("/testimonials.json").json()
+    assert isinstance(data["testimonials"], list)
+    for t in data["testimonials"]:
+        assert t.get("ta") or t.get("en"), "each testimonial needs its words"
+        assert t.get("name"), "each testimonial needs a name or initials"

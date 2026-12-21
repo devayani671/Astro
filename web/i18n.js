@@ -35,7 +35,7 @@ const STATIC_EN = {
   "வேறொரு ஜாதகம் பார்க்க": "See another kundli",
   "விரைவில் · Coming soon": "Coming soon", "தாராவிடம் கேளுங்கள்": "Ask Tara",
   "பொருத்தம் பார்க்க · Check matching": "Check matching",
-  "இடத் தரவு:": "Place data:",
+  "இடத் தரவு:": "Place data:", "மக்கள் சொல்வது": "What people say",
   "நேரம் எவ்வளவு உறுதி? · How sure of the time?": "How sure of the time?",
   "நேரம் உறுதி · Time is exact": "Time is exact", "± 15 நிமிடம் · ± 15 minutes": "± 15 minutes", "தெரியாது · Not sure": "Not sure",
 };

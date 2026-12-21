@@ -628,6 +628,7 @@ function setLanguage(next) {
   lang = next;
   document.documentElement.lang = next;
   applyStatic(next);
+  if (typeof renderTestimonials === "function") renderTestimonials();
   document.querySelectorAll("[data-lang]").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === next)));
   if (current) resetChat();
