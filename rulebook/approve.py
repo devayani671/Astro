@@ -11,13 +11,20 @@ import json
 from datetime import date
 
 from .engine import LIBRARY_PATH
+from .timing import TIMING_PATH
 
 
 def decide(rule_id: str, reviewer: str, approve: bool = True, work: str = "",
-           locator: str = "", note: str = "", today: date | None = None, path=LIBRARY_PATH) -> dict:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    rule = next((r for r in data["rules"] if r["id"] == rule_id), None)
-    if rule is None:
+           locator: str = "", note: str = "", today: date | None = None, path=None) -> dict:
+    """path: the file holding the rule; by default the rule is looked for in
+    the life-area library and then in the timing rules."""
+    for candidate in ([path] if path else [LIBRARY_PATH, TIMING_PATH]):
+        data = json.loads(candidate.read_text(encoding="utf-8"))
+        rule = next((r for r in data["rules"] if r["id"] == rule_id), None)
+        if rule is not None:
+            path = candidate
+            break
+    else:
         raise SystemExit(f"No rule called {rule_id}")
     if not reviewer.strip():
         raise SystemExit("A reviewer name is required")

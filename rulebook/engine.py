@@ -146,12 +146,13 @@ def op_dosham_status_in(f, statuses):
 OPS = {name[3:]: fn for name, fn in globals().items() if name.startswith("op_")}
 
 
-def _check(f: Facts, cond: dict) -> tuple[bool | None, dict]:
+def _check(f, cond: dict, ops: dict | None = None) -> tuple[bool | None, dict]:
+    ops = ops or OPS
     if "op" in cond:
-        return OPS[cond["op"]](f, *cond["args"])
+        return ops[cond["op"]](f, *cond["args"])
     if "all" in cond or "any" in cond:
         want_all = "all" in cond
-        results = [_check(f, c) for c in cond["all" if want_all else "any"]]
+        results = [_check(f, c, ops) for c in cond["all" if want_all else "any"]]
         values = [v for v, _ in results]
         bindings = {}
         for value, found in results:
@@ -160,7 +161,7 @@ def _check(f: Facts, cond: dict) -> tuple[bool | None, dict]:
         if want_all:
             return (False if False in values else None if None in values else True), bindings
         return (True if True in values else None if None in values else False), bindings
-    value, found = _check(f, cond["not"])
+    value, found = _check(f, cond["not"], ops)
     return (None if value is None else not value), found
 
 
@@ -220,10 +221,11 @@ def get_rule(rule_id: str) -> dict:
 
 
 NOTES = {
-    "en": "Rule library {version} ({mode}). {counted} rules checked; each is a draft until an astrologer approves it.",
-    "ta": "விதித் தொகுப்பு {version} ({mode}). {counted} விதிகள் சோதிக்கப்பட்டன; ஜோதிடர் ஒப்புதல் அளிக்கும் வரை ஒவ்வொன்றும் வரைவே.",
+    "en": {"draft": "Worked out from {counted} rules (set {version}). An astrologer has not approved these rules yet, so treat this as a draft.",
+           "live": "Worked out from {counted} rules (set {version}), all approved by an astrologer."},
+    "ta": {"draft": "{counted} விதிகளிலிருந்து கணிக்கப்பட்டது (தொகுப்பு {version}). இந்த விதிகளை ஜோதிடர் இன்னும் ஒப்புக்கொள்ளவில்லை; எனவே இதை வரைவாகக் கருதுங்கள்.",
+           "live": "{counted} விதிகளிலிருந்து கணிக்கப்பட்டது (தொகுப்பு {version}); அனைத்தையும் ஜோதிடர் ஒப்புக்கொண்டுள்ளார்."},
 }
-MODE_WORDS = {"en": {"draft": "draft", "live": "live"}, "ta": {"draft": "வரைவு", "live": "நேரடி"}}
 
 
 def area_view(chart: dict, area: str, lang: str) -> dict | None:
@@ -241,7 +243,7 @@ def area_view(chart: dict, area: str, lang: str) -> dict | None:
             item["mark"] = "+" if m["polarity"] == "for" else "−"
             factors.append(item)
     mode = chart["rulebook"]["mode"]
-    note = NOTES[lang].format(version=chart["rulebook"]["library_version"],
-                              mode=MODE_WORDS[lang][mode], counted=result["checked"])
+    note = NOTES[lang][mode].format(version=chart["rulebook"]["library_version"],
+                                    counted=result["checked"])
     return {"level": result["level"], "factors": factors, "themes": themes, "note": note,
             "supporting": result["supporting"], "opposing": result["opposing"]}

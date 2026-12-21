@@ -3,9 +3,10 @@
 import html
 from pathlib import Path
 
+from . import timing
 from .engine import library, library_version
 
-AREA = {"career": "Career", "relationships": "Marriage"}
+AREA = {"career": "Career", "relationships": "Marriage", "timing": "Timing (monthly calendar)"}
 WORDS = {
     "lord_in_houses": "Lord of house {0} sits in house {1}",
     "lord_dignity_in": "Lord of house {0} is {1}",
@@ -19,6 +20,10 @@ WORDS = {
     "yoga_present": "The yoga '{0}' is present",
     "dosham_status_in": "Sevvai dosham status is {0}",
     "d9_strong": "{0} is in its own or exalted sign in the Navamsa",
+    "planet_from_moon_in": "{0} is transiting house {1} counted from the birth Moon sign",
+    "transit_touches_area": "{0} is transiting a house the area looks at, or aspecting it (offsets {1} from itself; houses {2} excluded)",
+    "dasha_touches_area": "The running {0} dasha lord rules one of the area's houses or sits in one (main = mahadasha, antar = bhukti)",
+    "natal_level_is": "The area's natal level (from the life-area rules) is one of: {0}",
 }
 
 
@@ -35,7 +40,7 @@ def describe(cond: dict) -> str:
 def build() -> str:
     lib = library()
     rows = []
-    for r in lib["rules"]:
+    for r in lib["rules"] + [dict(t, area="timing") for t in timing.library()["rules"]]:
         effect = {"for": "Supports", "against": "Opposes", "theme": "Theme (no score)"}[r["polarity"]]
         src = r["source"]
         rows.append(
@@ -50,7 +55,7 @@ def build() -> str:
     return f"""<!doctype html><html><head><meta charset="utf-8"><title>Rule review sheet</title>
 <style>body{{font:13px system-ui,'Noto Sans Tamil',sans-serif;margin:1.5rem}}table{{border-collapse:collapse;width:100%}}
 td,th{{border:1px solid #999;padding:.35rem;vertical-align:top}}th{{background:#eee}}.sign{{min-width:9rem}}</style></head><body>
-<h1>Rule review sheet (library {library_version()})</h1>
+<h1>Rule review sheet (life-area rules {library_version()}, timing rules {timing.library_version()})</h1>
 <p>For each rule please write Approve / Change / Reject, the chapter and verse of the source, and sign.
 Weight is how many points the rule adds (Supports) or removes (Opposes). Score of 2 or more: "Supportive";
 0 or 1: "Mixed"; below 0: "Needs patience". Please also check the Tamil text.</p>

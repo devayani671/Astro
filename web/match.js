@@ -7,7 +7,8 @@ const ROLES = [
   { key: "groom", ta: "மணமகன்", en: "Groom" },
 ];
 const people = {};          // key -> { place }
-let matchResult = null;     // { plain, plain_ta, names }
+let matchResult = null;     // { plain, plain_ta, names, shown }
+let matchState = { filter: "all", open: null };
 
 function personForm(role) {
   const id = name => `m-${role.key}-${name}`;
@@ -73,7 +74,13 @@ function readPerson(role) {
     throw new Error(`${who}: ` + both("நேரத்தை உள்ளிடுங்கள், அல்லது 'தெரியாது' என்பதைத் தேர்ந்தெடுங்கள்.",
       "Enter the time, or choose Not sure."));
   if (!place) throw new Error(`${who}: ` + both("பட்டியலிலிருந்து ஊரைத் தேர்ந்தெடுங்கள்.", "Choose the place from the list."));
+  const [y, m, d] = v("date").split("-");
+  const clock = certainty === "unknown" ? T("நேரம் தெரியாது", "time not known") : (() => {
+    const [h, mi] = v("time").split(":").map(Number);
+    return `${h % 12 || 12}:${String(mi).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+  })();
   return {
+    shown: `${d}-${m}-${y} · ${clock} · ${place.name}`,
     name: v("name").trim(),
     request: { date: v("date"), time: certainty === "unknown" ? null : v("time"), certainty,
       latitude: place.latitude, longitude: place.longitude, timezone: place.timezone },
@@ -94,7 +101,9 @@ async function runMatch(e) {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ bride: bride.request, groom: groom.request }),
     });
-    matchResult = { ...data, names: { bride: bride.name, groom: groom.name } };
+    matchResult = { ...data, names: { bride: bride.name, groom: groom.name },
+      shown: { bride: bride.shown, groom: groom.shown } };
+    matchState = { filter: "all", open: null };
     renderMatch();
     document.getElementById("match-result").scrollIntoView({ behavior: "smooth" });
   } catch (problem) {
@@ -105,36 +114,98 @@ async function runMatch(e) {
 }
 
 const MARK = { true: ["✓", "yes"], false: ["✗", "no"], null: ["?", "unknown"] };
+const RING = { good: "#3F7D3F", acceptable: "#B7791F", needs_review: "#A4161A", incomplete: "#8a7a6a" };
+
+function matchRing(plain) {
+  const r = 46, full = 2 * Math.PI * r, share = plain.matched / 10;
+  const svgEl = (tag, at) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(at)) n.setAttribute(k, v); return n; };
+  const svg = svgEl("svg", { width: 150, height: 150, viewBox: "0 0 110 110", role: "img",
+    "aria-label": T(`10 பொருத்தங்களில் ${plain.matched} பொருந்துகின்றன`, `${plain.matched} of 10 poruthams match`) });
+  svg.append(svgEl("circle", { cx: 55, cy: 55, r, fill: "none", stroke: "#F0E2BF", "stroke-width": 12 }),
+    svgEl("circle", { cx: 55, cy: 55, r, fill: "none", stroke: RING[plain.verdict.key], "stroke-width": 12,
+      "stroke-linecap": "round", "stroke-dasharray": `${full * share} ${full}`, transform: "rotate(-90 55 55)" }));
+  return el("div", { className: "ring" }, svg,
+    el("div", { className: "ring-text" }, el("b", {}, String(plain.matched), el("small", {}, "/10")),
+      el("span", {}, T("பொருத்தம்", "matched"))));
+}
+
+function matchItem(item) {
+  const open = matchState.open === item.key, [mark, cls] = MARK[item.ok];
+  const toggle = () => { matchState.open = open ? null : item.key; renderMatch(); };
+  return el("div", { className: `pitem${open ? " open" : ""}`, id: `p-${item.key}` },
+    el("button", { type: "button", className: "phead", "aria-expanded": String(open), onclick: toggle },
+      el("b", { className: `mark ${cls}` }, mark),
+      el("span", { className: "ptext" },
+        el("span", { className: "pname" }, item.title, el("span", { className: "en" }, ` · ${item.title_alt}`)),
+        el("span", { className: "pmean" }, item.meaning)),
+      el("span", { className: "phint" }, open ? T("மூடு ▲", "Close ▲") : T("விளக்கம் ▼", "Details ▼"))),
+    open ? el("div", { className: "pbody" },
+      el("div", { className: "how" }, el("b", {}, T("எப்படிக் கணக்கிடப்பட்டது?", "How was this worked out?")), el("br"), item.text),
+      item.note ? el("div", { className: `pnote ${cls}` },
+        el("b", {}, item.ok ? T("முக்கியத்துவம்: ", "Why it matters: ") : T("குறை பற்றி: ", "About this miss: ")), item.note) : null) : null);
+}
 
 function renderMatch() {
   const box = document.getElementById("match-result");
   if (!matchResult) { box.replaceChildren(); return; }
   const plain = lang === "ta" ? matchResult.plain_ta : matchResult.plain;
-  const verdict = plain.verdict;
-  const people = plain.people.map((p, i) => {
-    const name = matchResult.names[i ? "groom" : "bride"];
-    return el("div", { className: "who" },
-      el("span", { className: "role" }, p.role + (name ? ` · ${name}` : "")),
-      el("b", {}, p.star), el("span", {}, p.sign));
-  });
-  box.replaceChildren(el("div", { className: `card verdict ${verdict.key}` },
-    el("div", { className: "people" }, ...people),
-    el("div", { className: "score" }, el("b", {}, `${plain.matched}`), ` / 10`),
-    el("h2", {}, verdict.label),
-    el("p", {}, verdict.text)),
-    el("div", { className: "card" },
-      el("h2", {}, T("10 பொருத்தங்கள்", "The 10 Poruthams")),
-      ...plain.items.map(item => {
-        const [mark, cls] = MARK[item.ok];
-        return el("div", { className: `porutham ${cls}` },
-          el("b", { className: "mark" }, mark),
-          el("div", {}, el("h3", {}, item.title, el("span", { className: "en" }, ` · ${item.title_alt}`)),
-            el("p", { className: "meaning" }, item.meaning), el("p", {}, item.text)));
-      })),
-    el("div", { className: "card" },
-      el("h2", {}, T("செவ்வாய் தோஷ ஒப்பீடு", "Sevvai dosham comparison")),
-      el("p", { className: `sevvai ${plain.sevvai.outcome}` }, plain.sevvai.text)),
-    el("p", { className: "note status" }, plain.status));
+  const v = plain.verdict, n = matchResult.names;
+  const couple = el("section", { className: "card couple" },
+    ...plain.people.map((p, i) => {
+      const key = i ? "groom" : "bride";
+      return el("div", { className: "who" },
+        el("span", { className: "role" }, lang === "ta" ? `${p.role} · ${i ? "Groom" : "Bride"}` : p.role),
+        el("b", { className: "big" }, n[key] || p.role),
+        el("span", {}, `${p.star} · ${p.sign}`),
+        el("small", {}, matchResult.shown[key]));
+    }),
+    el("button", { type: "button", className: "ghost", onclick: () => {
+      document.getElementById("match-forms").scrollIntoView({ behavior: "smooth" }); } }, T("விவரங்களை மாற்ற · Edit", "Change details · மாற்ற")));
+  const verdict = el("section", { className: `card verdict ${v.key}` }, matchRing(plain),
+    el("div", { className: "vtext" },
+      el("div", { className: `grade ${plain.grade.key}` },
+        el("strong", {}, `${plain.grade.label} — ${plain.grade.proceed}`)),
+      el("span", { className: "vpill" }, v.label),
+      el("h2", {}, plain.headline),
+      el("p", {}, plain.summary),
+      el("div", { className: "vchips" }, ...plain.items.filter(i => i.critical).map(i => {
+        const [mark, cls] = MARK[i.ok]; return el("span", { className: `mini ${cls}` }, `${i.short} ${mark}`); }))));
+  const legend = el("div", { className: "plegend" },
+    el("span", {}, el("b", { className: "yes" }, "✓"), " ", T("பொருந்துகிறது", "matches")),
+    el("span", {}, el("b", { className: "no" }, "✗"), " ", T("பொருந்தவில்லை", "does not match")),
+    plain.unknown ? el("span", {}, el("b", { className: "unknown" }, "?"), " ", T("சோதிக்க முடியவில்லை", "cannot be checked")) : null,
+    el("span", { className: "tip" }, T("ஒரு பொருத்தத்தைத் தொட்டால் விளக்கம் விரியும்", "Tap a check to open its explanation")));
+  const chips = el("section", { className: "pchips", "aria-label": T("பொருத்தங்கள் சுருக்கம்", "Summary of checks") },
+    ...plain.items.map(i => {
+      const [mark, cls] = MARK[i.ok];
+      return el("button", { type: "button", className: `pchip ${cls}${matchState.open === i.key ? " sel" : ""}`,
+        onclick: () => { matchState.open = i.key; matchState.filter = "all"; renderMatch();
+          document.getElementById(`p-${i.key}`)?.scrollIntoView({ behavior: "smooth", block: "center" }); } },
+        el("span", {}, i.short), el("b", {}, mark));
+    }));
+  const count = f => plain.items.filter(i => f === "ok" ? i.ok === true : f === "bad" ? i.ok === false : i.ok === null).length;
+  const tabs = [["all", T("அனைத்தும்", "All"), plain.items.length], ["ok", T("பொருந்தியவை", "Matched"), count("ok")],
+    ["bad", T("பொருந்தாதவை", "Not matched"), count("bad")], ...(plain.unknown ? [["unknown", T("சோதிக்க முடியாதவை", "Not checked"), count("unknown")]] : [])];
+  const shown = plain.items.filter(i => matchState.filter === "all" || (matchState.filter === "ok" ? i.ok === true
+    : matchState.filter === "bad" ? i.ok === false : i.ok === null));
+  const list = el("section", { className: "card plist" },
+    el("div", { className: "plist-head" }, el("h2", {}, T("10 பொருத்தங்கள் · விளக்கம்", "The 10 poruthams · explained")),
+      el("div", { className: "ptabs", role: "group" }, ...tabs.map(([k, label, c]) =>
+        el("button", { type: "button", className: matchState.filter === k ? "on" : "",
+          onclick: () => { matchState.filter = k; renderMatch(); } }, `${label} · ${c}`)))),
+    ...shown.map(matchItem));
+  const sv = plain.sevvai;
+  const sevvai = el("section", { className: "card" },
+    el("h2", {}, T("செவ்வாய் தோஷ ஒப்பீடு", "Sevvai dosham comparison")),
+    el("div", { className: "sv" },
+      el("div", {}, el("small", {}, n.bride || plain.people[0].role), el("b", {}, sv.bride)),
+      el("div", {}, el("small", {}, n.groom || plain.people[1].role), el("b", {}, sv.groom)),
+      el("div", { className: `res ${sv.outcome}` }, el("small", {}, T("முடிவு", "Result")), el("b", {}, sv.text))),
+    el("p", { className: "note" }, sv.note));
+  const actions = el("div", { className: "pactions" },
+    el("button", { type: "button", className: "primary", onclick: () => window.print() }, T("PDF / பிரிண்ட்", "PDF / Print")));
+  box.replaceChildren(couple, verdict, legend, chips, list, sevvai, actions, el("p", { className: "note status" }, plain.status));
 }
 
 (function init() {

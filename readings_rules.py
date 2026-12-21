@@ -29,15 +29,17 @@ DOSHAM = {
                    "none": "Not found", "unclear": "Cannot be fully checked"},
         "from": {"lagna": "your lagna", "moon": "your Moon", "venus": "Venus"},
         "present": "Mars is in a dosham house (2nd, 4th, 7th, 8th or 12th) counted from "
-                   "{refs}. By the usual rule this is called Sevvai dosham. Tradition "
-                   "checks it before marriage matching, where the other chart is also "
-                   "looked at. It is a point to understand, not a verdict on you.",
+                   "{refs}. By the usual rule this is Sevvai dosham. Traditional books say "
+                   "it can cause friction in marriage, so it is checked in marriage "
+                   "matching against the other person's chart. It is a point to "
+                   "understand, not a verdict on you.",
         "reduced_add": " Some traditional reductions apply, listed below.",
         "none": "Mars is not in the 2nd, 4th, 7th, 8th or 12th house from your lagna, "
                 "Moon or Venus, so Sevvai dosham is not found by this rule.",
         "unclear": "Your birth time is not exact enough to fix the lagna and Moon sign, so "
-                   "this could only be checked from Venus, and Mars is not in a dosham "
-                   "house from Venus. Add a birth time for the full check.",
+                   "Sevvai dosham could only be checked from Venus. Mars is not in a dosham "
+                   "house from Venus, but this is not the full check. Add an exact birth "
+                   "time to find out for certain.",
         "fact": "From {ref}: Mars is in house {n}",
         "dosham_house": " (a dosham house)",
         "reliefs": {
@@ -45,10 +47,10 @@ DOSHAM = {
             "with_jupiter": "Jupiter is in the same sign as Mars",
             "jupiter_looks": "Jupiter looks at Mars",
             "with_moon": "The Moon is in the same sign as Mars"},
-        "note": "Draft rule. Traditions and families differ (some also count the 1st "
-                "house, or give different reductions), so please confirm with an "
-                "astrologer. The other person's chart matters too, so this belongs "
-                "with marriage matching.",
+        "note": "An astrologer has not checked this rule yet. Families and traditions "
+                "differ (some also count the 1st house, or give different reliefs), so "
+                "please confirm with an astrologer. The other person's chart matters "
+                "too, so this belongs with marriage matching.",
     },
     "ta": {
         "title": "செவ்வாய் தோஷம்",
@@ -57,24 +59,24 @@ DOSHAM = {
         "from": {"lagna": "லக்னம்", "moon": "சந்திரன்", "venus": "சுக்கிரன்"},
         "present": "செவ்வாய் {refs} ஆகியவற்றிலிருந்து எண்ணினால் தோஷ வீடுகளில் (2, 4, 7, 8, "
                    "12-ஆம் வீடு) உள்ளது. வழக்கமான விதிப்படி இது செவ்வாய் தோஷம் எனப்படும். "
-                   "திருமணப் பொருத்தத்தில் மரபு இதைப் பார்க்கிறது; அங்கே மற்றவரின் "
-                   "ஜாதகமும் பார்க்கப்படும். இது புரிந்துகொள்ள வேண்டிய ஒரு குறிப்பே, உங்கள் "
-                   "மீதான தீர்ப்பு அல்ல.",
+                   "இது திருமணத்தில் முரண்பாட்டை உண்டாக்கலாம் என்று மரபு நூல்கள் சொல்கின்றன; எனவே திருமணப் "
+                   "பொருத்தத்தில் மற்றவரின் ஜாதகத்துடன் சேர்த்துப் பார்க்கப்படும். இது புரிந்துகொள்ள "
+                   "வேண்டிய ஒரு குறிப்பே, உங்கள் மீதான தீர்ப்பு அல்ல.",
         "reduced_add": " சில பாரம்பரியக் குறைப்புக் காரணிகள் பொருந்துகின்றன; அவை கீழே.",
         "none": "செவ்வாய் உங்கள் லக்னம், சந்திரன், சுக்கிரனிலிருந்து 2, 4, 7, 8, 12-ஆம் "
                 "வீடுகளில் இல்லை; எனவே இந்த விதிப்படி செவ்வாய் தோஷம் இல்லை.",
         "unclear": "உங்கள் பிறந்த நேரம் லக்னத்தையும் சந்திர ராசியையும் உறுதி செய்யுமளவுக்குச் "
-                   "சரியாக இல்லை; அதனால் சுக்கிரனிலிருந்து மட்டுமே பார்க்க முடிந்தது, "
-                   "அங்கே செவ்வாய் தோஷ வீட்டில் இல்லை. முழுச் சரிபார்ப்புக்குப் பிறந்த "
-                   "நேரத்தைச் சேர்க்கவும்.",
+                   "சரியாக இல்லை; அதனால் செவ்வாய் தோஷத்தை சுக்கிரனிலிருந்து மட்டுமே பார்க்க முடிந்தது. "
+                   "அங்கே செவ்வாய் தோஷ வீட்டில் இல்லை; ஆனால் இது முழுச் சரிபார்ப்பு அல்ல. "
+                   "உறுதியாகத் தெரிய சரியான பிறந்த நேரத்தைச் சேர்க்கவும்.",
         "fact": "{ref} எண்ணினால்: செவ்வாய் {n}-ஆம் வீட்டில்",
         "dosham_house": " (தோஷ வீடு)",
         "reliefs": {
-            "strong_mars": "செவ்வாய் சொந்த வீட்டிலோ உச்சத்திலோ உள்ளது; மரபு இதைத் தோஷத்தைக் குறைக்கும் என்கிறது",
+            "strong_mars": "செவ்வாய் சொந்த வீட்டிலோ உச்சத்திலோ உள்ளது; மரபு நூல்கள் இதைத் தோஷத்தைக் குறைக்கும் என்கிறது",
             "with_jupiter": "குரு செவ்வாயுடன் ஒரே ராசியில் உள்ளது",
             "jupiter_looks": "குரு செவ்வாயைப் பார்க்கிறது",
             "with_moon": "சந்திரன் செவ்வாயுடன் ஒரே ராசியில் உள்ளது"},
-        "note": "வரைவு விதி. மரபுகளுக்கும் குடும்பங்களுக்கும் ஏற்ப விதிகள் மாறும் (சிலர் "
+        "note": "இந்த விதியை ஜோதிடர் இன்னும் சரிபார்க்கவில்லை. மரபுகளுக்கும் குடும்பங்களுக்கும் ஏற்ப விதிகள் மாறும் (சிலர் "
                 "1-ஆம் வீட்டையும் சேர்ப்பர்; குறைப்புக் காரணிகளும் வேறுபடும்). ஜோதிடரிடம் "
                 "உறுதிசெய்யுங்கள். மற்றவரின் ஜாதகமும் முக்கியம்; எனவே இது திருமணப் "
                 "பொருத்தத்துடன் சேர்த்துப் பார்க்கப்பட வேண்டும்.",
@@ -118,28 +120,28 @@ YOGA_NAMES = {
 }
 YOGA_MEANING = {
     "en": {
-        "ruchaka": "Mars is strong in a kendra. Tradition reads courage, leadership and physical stamina.",
-        "bhadra": "Mercury is strong in a kendra. Tradition reads sharp intelligence, speech and business skill.",
-        "hamsa": "Jupiter is strong in a kendra. Tradition reads wisdom, good character and respect from others.",
-        "malavya": "Venus is strong in a kendra. Tradition reads comfort, refinement, the arts and family happiness.",
-        "sasa": "Saturn is strong in a kendra. Tradition reads discipline, authority and a steady rise through hard work.",
-        "gajakesari": "Jupiter stands in a kendra from the Moon. Tradition reads a good name, wisdom and support from others.",
-        "budhaditya": "The Sun and Mercury are together. Tradition reads a sharp mind and skill in communication.",
-        "chandra_mangala": "The Moon and Mars are together. Tradition reads drive to earn and a taste for enterprise.",
+        "ruchaka": "Mars is strong in a kendra. Traditional books link this with courage, leadership and physical stamina.",
+        "bhadra": "Mercury is strong in a kendra. Traditional books link this with sharp intelligence, speech and business skill.",
+        "hamsa": "Jupiter is strong in a kendra. Traditional books link this with wisdom, good character and respect from others.",
+        "malavya": "Venus is strong in a kendra. Traditional books link this with comfort, refinement, the arts and family happiness.",
+        "sasa": "Saturn is strong in a kendra. Traditional books link this with discipline, authority and a steady rise through hard work.",
+        "gajakesari": "Jupiter stands in a kendra from the Moon. Traditional books link this with a good name, wisdom and support from others.",
+        "budhaditya": "The Sun and Mercury are together. Traditional books link this with a sharp mind and skill in communication.",
+        "chandra_mangala": "The Moon and Mars are together. Traditional books link this with drive to earn and a taste for enterprise.",
         "yogakaraka": "One planet rules both a kendra and a trikona house for your lagna. Tradition treats it as an especially helpful planet for you.",
-        "raja": "A kendra lord and a trikona lord are together. Tradition reads rising status and recognition.",
+        "raja": "A kendra lord and a trikona lord are together. Traditional books link this with rising status and recognition.",
     },
     "ta": {
-        "ruchaka": "செவ்வாய் வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு இதைத் துணிவு, தலைமைப் பண்பு, உடல் வலிமை என்று படிக்கிறது.",
-        "bhadra": "புதன் வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு இதைக் கூர்மையான அறிவு, பேச்சுத் திறன், வணிகத் திறன் என்று படிக்கிறது.",
-        "hamsa": "குரு வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு இதை ஞானம், நல்ல குணம், பிறரின் மதிப்பு என்று படிக்கிறது.",
-        "malavya": "சுக்கிரன் வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு இதை வசதி, நயம், கலைகள், குடும்ப மகிழ்ச்சி என்று படிக்கிறது.",
-        "sasa": "சனி வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு இதை ஒழுக்கம், அதிகாரம், உழைப்பால் நிலையான உயர்வு என்று படிக்கிறது.",
-        "gajakesari": "சந்திரனிலிருந்து கேந்திரத்தில் குரு உள்ளது. மரபு இதை நல்ல பெயர், ஞானம், பிறரின் ஆதரவு என்று படிக்கிறது.",
-        "budhaditya": "சூரியனும் புதனும் ஒன்றாக உள்ளன. மரபு இதைக் கூர்மையான மனம், தொடர்புத் திறன் என்று படிக்கிறது.",
-        "chandra_mangala": "சந்திரனும் செவ்வாயும் ஒன்றாக உள்ளன. மரபு இதைச் சம்பாதிக்கும் ஆர்வம், முயற்சியில் விருப்பம் என்று படிக்கிறது.",
+        "ruchaka": "செவ்வாய் வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு நூல்கள் இதைத் துணிவு, தலைமைப் பண்பு, உடல் வலிமை என்பதுடன் தொடர்புபடுத்துகின்றன.",
+        "bhadra": "புதன் வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு நூல்கள் இதைக் கூர்மையான அறிவு, பேச்சுத் திறன், வணிகத் திறன் என்பதுடன் தொடர்புபடுத்துகின்றன.",
+        "hamsa": "குரு வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு நூல்கள் இதை ஞானம், நல்ல குணம், பிறரின் மதிப்பு என்பதுடன் தொடர்புபடுத்துகின்றன.",
+        "malavya": "சுக்கிரன் வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு நூல்கள் இதை வசதி, நயம், கலைகள், குடும்ப மகிழ்ச்சி என்பதுடன் தொடர்புபடுத்துகின்றன.",
+        "sasa": "சனி வலுவாகக் கேந்திரத்தில் உள்ளது. மரபு நூல்கள் இதை ஒழுக்கம், அதிகாரம், உழைப்பால் நிலையான உயர்வு என்பதுடன் தொடர்புபடுத்துகின்றன.",
+        "gajakesari": "சந்திரனிலிருந்து கேந்திரத்தில் குரு உள்ளது. மரபு நூல்கள் இதை நல்ல பெயர், ஞானம், பிறரின் ஆதரவு என்பதுடன் தொடர்புபடுத்துகின்றன.",
+        "budhaditya": "சூரியனும் புதனும் ஒன்றாக உள்ளன. மரபு நூல்கள் இதைக் கூர்மையான மனம், தொடர்புத் திறன் என்பதுடன் தொடர்புபடுத்துகின்றன.",
+        "chandra_mangala": "சந்திரனும் செவ்வாயும் ஒன்றாக உள்ளன. மரபு நூல்கள் இதைச் சம்பாதிக்கும் ஆர்வம், முயற்சியில் விருப்பம் என்பதுடன் தொடர்புபடுத்துகின்றன.",
         "yogakaraka": "உங்கள் லக்னத்துக்கு ஒரு கிரகமே கேந்திர வீட்டுக்கும் திரிகோண வீட்டுக்கும் அதிபதி. உங்களுக்குக் குறிப்பாக உதவும் கிரகம் என்று மரபு கருதுகிறது.",
-        "raja": "கேந்திர அதிபதியும் திரிகோண அதிபதியும் ஒன்றாக உள்ளனர். மரபு இதை நிலை, அங்கீகாரம் உயர்வு என்று படிக்கிறது.",
+        "raja": "கேந்திர அதிபதியும் திரிகோண அதிபதியும் ஒன்றாக உள்ளனர். மரபு நூல்கள் இதை நிலை, அங்கீகாரம் உயர்வு என்பதுடன் தொடர்புபடுத்துகின்றன.",
     },
 }
 DIGNITY_WORD = {"en": {"own": "its own sign", "exalted": "its exalted sign",
@@ -184,21 +186,21 @@ def _why(y: dict, lang: str) -> str:
 
 YOGAS = {
     "en": {"title": "Yogas (special combinations)",
-           "intro": "A yoga is a combination of planets that tradition reads as a strength. "
-                    "These are the ones found in your chart. Tradition describes tendencies; "
-                    "it does not promise results.",
-           "none": "None of the yogas checked here were found. That is normal: these are "
-                   "only a few well-known combinations.",
+           "intro": "A yoga is a combination of planets that traditional books count as a "
+                    "strength. These are the ones in your chart. They describe tendencies; "
+                    "they do not promise results.",
+           "none": "None of the yogas we check were found in your chart. We only check a "
+                   "few well-known ones, so this does not mean your chart is weak.",
            "skipped": "Not checked, because they need a more exact birth time: {names}",
-           "note": "Draft rules for a small set of well-known yogas. Please confirm with an astrologer."},
+           "note": "These are rules for a few well-known yogas. An astrologer has not checked them yet."},
     "ta": {"title": "யோகங்கள் (சிறப்பு அமைப்புகள்)",
-           "intro": "யோகம் என்பது கிரகங்கள் சேரும் ஒரு அமைப்பு; மரபு இதை ஒரு பலமாகப் படிக்கிறது. "
+           "intro": "யோகம் என்பது கிரகங்கள் சேரும் ஒரு அமைப்பு; மரபு நூல்கள் இதை ஒரு பலமாகப் படிக்கிறது. "
                     "உங்கள் ஜாதகத்தில் உள்ளவை கீழே. மரபு போக்குகளையே கூறுகிறது; பலன்களை "
                     "உறுதியளிக்காது.",
-           "none": "இங்கே சரிபார்த்த யோகங்களில் எதுவும் உங்கள் ஜாதகத்தில் இல்லை. இது "
-                   "இயல்பானதே; இவை சில பிரபலமான அமைப்புகள் மட்டுமே.",
+           "none": "நாங்கள் சரிபார்க்கும் யோகங்களில் எதுவும் உங்கள் ஜாதகத்தில் இல்லை. நாங்கள் சில "
+                   "பிரபல யோகங்களை மட்டுமே சரிபார்க்கிறோம்; எனவே உங்கள் ஜாதகம் பலவீனம் என்று பொருள் அல்ல.",
            "skipped": "பிறந்த நேரம் இன்னும் துல்லியமாக வேண்டியதால் சரிபார்க்கப்படாதவை: {names}",
-           "note": "சில பிரபல யோகங்களுக்கான வரைவு விதிகள். ஜோதிடரிடம் உறுதிசெய்யுங்கள்."},
+           "note": "சில பிரபல யோகங்களுக்கான விதிகள் இவை; ஜோதிடர் இன்னும் சரிபார்க்கவில்லை."},
 }
 
 

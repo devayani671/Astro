@@ -166,8 +166,8 @@ def test_life_areas_for_the_example_chart():
     life = post().json()["plain"]["life"]
     areas = {a["key"]: a for a in life["areas"]}
     assert list(areas) == ["career", "money", "relationships", "home", "learning"]
-    assert areas["relationships"]["label"] == "Needs patience"   # Mars in 12th, Ketu in 7th
-    assert areas["home"]["label"] == "Supportive"                # Saturn in own sign, house 5
+    assert areas["relationships"]["label"] == "Difficult"   # Mars in 12th, Ketu in 7th
+    assert areas["home"]["label"] == "Favourable"                 # Saturn in own sign, house 5
     assert "Venus dasha sits in your 10th house" in areas["career"]["text"]
     assert "Mercury sub-period sits in your 11th house" in areas["money"]["text"]
     assert "Venus – Mercury period until 2027-12-02" in life["headline"]

@@ -134,3 +134,30 @@ def test_match_with_an_unknown_time_says_what_is_missing():
 def test_match_rejects_a_bad_person_and_names_who():
     response = client.post("/api/match", json={"bride": {**PRIYA, "timezone": "Nowhere/Land"}, "groom": GROOM})
     assert response.status_code == 422
+
+
+def test_plain_page_fields():
+    from readings_porutham import render
+    from engine import porutham as P
+    import inspect
+    # reuse whatever helper the module already tests with: fall back to server round-trip
+    from fastapi.testclient import TestClient
+    import server
+    one = {"date": "1995-08-15", "time": "10:30", "certainty": "exact", "latitude": 13.08, "longitude": 80.27, "timezone": "Asia/Kolkata"}
+    two = {**one, "date": "1992-03-04", "time": "06:15"}
+    r = TestClient(server.app).post("/api/match", json={"bride": one, "groom": two})
+    assert r.status_code == 200
+    for key in ("plain", "plain_ta"):
+        p = r.json()[key]
+        assert p["headline"] and p["summary"]
+        assert {"bride", "groom", "note", "text", "outcome"} <= set(p["sevvai"])
+        assert all({"short", "note", "critical"} <= set(i) for i in p["items"])
+        assert sum(i["critical"] for i in p["items"]) == 2
+
+
+def test_grade_labels():
+    from readings_porutham import _grade
+    assert _grade("good", 9) == "best" and _grade("good", 7) == "fair"
+    assert _grade("acceptable", 6) == "acceptable"
+    assert _grade("needs_review", 8) == "not_acceptable"
+    assert _grade("incomplete", 3) == "unknown"

@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import places
+from rulebook import timing
 import readings
 import readings_porutham
 from engine import BirthDetails, compute_chart, porutham
@@ -92,6 +93,17 @@ def chart(request: ChartRequest) -> dict:
     return {"certainty": request.certainty, **result,
             "plain": readings.explain(result, request.certainty, now),
             "plain_ta": readings.explain(result, request.certainty, now, "ta")}
+
+
+class CalendarRequest(ChartRequest):
+    months: Literal[12, 24] = 12
+
+
+@app.post("/api/calendar")
+def timing_calendar(request: CalendarRequest) -> dict:
+    result, now = calculate(request)
+    return {"certainty": request.certainty,
+            "calendar": timing.calendar(result, now.date(), request.months)}
 
 
 class MatchRequest(BaseModel):

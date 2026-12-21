@@ -77,8 +77,8 @@ HOUSES = {
 DASHA = {
     "Ketu": "detachment and turning inward. Old things fall away, and spiritual or "
             "private interests grow.",
-    "Venus": "relationships, comfort, money and the arts. Many people see more "
-             "enjoyment and attention to family life.",
+    "Venus": "relationships, comfort, money and the arts. Traditionally it is a "
+             "time for more enjoyment and attention to family life.",
     "Sun": "career, recognition and confidence. Responsibilities and dealings with "
            "authority come forward.",
     "Moon": "feelings, home and family. The mind is more sensitive, and caring for "
@@ -231,7 +231,7 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
             "rules": readings_rules.describe(chart, certainty, "en"),
             "captions": CAPTIONS, "glossary": [
                 {"term": t, "meaning": m} for t, m in GLOSSARY],
-            "status": "Draft wording. It has not yet been reviewed by an astrologer."}
+            "status": "An astrologer has not checked this wording yet."}
 
 
 # ---------------------------------------------------------------------------
@@ -551,8 +551,9 @@ STRENGTH_WORDS = {"exalted": "exalted, a very strong position",
                   "moolatrikona": "in a very strong position",
                   "own": "in its own sign",
                   "debilitated": "in a weaker position"}
-RULES_NOTE = ("Draft rules: strength of the house lord, the house it sits in, "
-              "planets inside the house, Jupiter's look, and the running period.")
+RULES_NOTE = ("How this was worked out: the strength of the house lord, where it sits, "
+              "the planets inside the house, Jupiter's look and your running period. "
+              "An astrologer has not checked these rules yet.")
 
 
 def _house_codes(chart: dict, n: int) -> tuple[int, list[tuple]]:
@@ -599,14 +600,14 @@ def _house_facts(chart: dict, n: int) -> tuple[int, list[tuple[str, str]]]:
             out.append((mark, f"{lord}, lord of your {_ordinal(k)} house, is {STRENGTH_WORDS[dignity]}"))
         elif kind == "lord_sits":
             lord, k, house = d
-            tail = "a supportive house" if mark == "+" else "a house that asks for care"
+            tail = "a good place for it" if mark == "+" else "a difficult place for it"
             out.append((mark, f"{lord}, lord of your {_ordinal(k)} house, sits in house {house}, {tail}"))
         elif kind == "inside":
             names, k = d
             out.append((mark, f"{_names(names)} in your {_ordinal(k)} house "
-                              + ("brings support" if mark == "+" else "asks for care")))
+                              + ("helps this area" if mark == "+" else "works against this area")))
         else:
-            out.append((mark, f"Jupiter looks at your {_ordinal(d[0])} house, which protects it"))
+            out.append((mark, f"Jupiter looks at your {_ordinal(d[0])} house, which helps and protects it"))
     return score, out
 
 
@@ -629,12 +630,13 @@ def _reason(chart: dict, planet: str, houses: list[int]) -> str | None:
             if code else None)
 
 
-LABELS = {"strong": "Supportive", "mixed": "Mixed", "patience": "Needs patience"}
+LABELS = {"strong": "Favourable", "mixed": "Mixed", "patience": "Difficult"}
 LABEL_TEXT = {
-    "strong": "Your chart gives this area good support.",
-    "mixed": "Your chart shows a mix here: some factors help and some ask for care.",
-    "patience": "Your chart suggests this area may ask for more patience and "
-                "effort. This is a tendency, not a fixed outcome.",
+    "strong": "Your chart supports this area well. Most of the signs are in your favour.",
+    "mixed": "Your chart is mixed here: some signs help you and some work against you.",
+    "patience": "Your chart is not favourable here. More signs work against you than "
+                "for you, so expect extra effort and delay. This is the pattern in "
+                "your chart, not a fixed outcome.",
 }
 
 
@@ -670,13 +672,13 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
             if spot == 2:
                 now_text = (f"Right now the {main['lord']} dasha {r_main} and the "
                             f"{sub['lord']} sub-period {r_sub}, so this area is "
-                            "strongly in front.")
+                            "strongly in focus.")
             elif spot == 1:
                 who = (f"{main['lord']} dasha {r_main}" if r_main
                        else f"{sub['lord']} sub-period {r_sub}")
-                now_text = f"Right now the {who}, so this area gets attention."
+                now_text = f"Right now the {who}, so this area is in focus."
             else:
-                now_text = "This area is in the background in your current period."
+                now_text = "Your current period does not put this area in focus."
             subs = main["antardashas"]
             i = subs.index(sub)
             if i + 1 < len(subs):
@@ -684,7 +686,7 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
                 r_next = _reason(chart, nxt["lord"], houses)
                 if r_next:
                     next_text = (f"From {nxt['start'][:10]}, the {nxt['lord']} "
-                                 f"sub-period {r_next}, which brings this area forward.")
+                                 f"sub-period {r_next}, so this area comes into focus.")
         areas.append({
             "key": key, "title": title, "level": level, "label": LABELS[level],
             "spotlight": spot, "about": about,
@@ -708,5 +710,6 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
         headline = ("Your birth time is not exact enough to say which period you "
                     "are in, but the support in each area below still holds.")
     return {"available": True, "areas": areas, "headline": headline, "note": "",
-            "status": "Draft rules, not yet reviewed by an astrologer. These are "
-                      "tendencies from traditional rules, not promises."}
+            "status": "These results come from traditional rules that an astrologer "
+                      "has not checked yet. They show what your chart points to, "
+                      "not what will certainly happen."}

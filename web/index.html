@@ -79,7 +79,7 @@
   <section class="reasons">
     <div>
       <svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-      <div><h3>துல்லியமான கணிதம்</h3><p>Precise calculations, tested against NASA data.</p></div>
+      <div><h3>சரிபார்க்கப்பட்ட கணிதம்</h3><p>Planet positions are checked against NASA's published data.</p></div>
     </div>
     <div>
       <svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>
@@ -159,8 +159,9 @@
   <div id="match-result" aria-live="polite"></div>
 </main>
 <main id="calendar" class="view" hidden>
-  <div class="card empty"><span class="soon">விரைவில் · Coming soon</span><h1>உங்கள் நாட்காட்டி</h1>
-  <p class="sub">Your timing calendar: which months look good, mixed or slow, and why.</p></div>
+  <div class="page-head"><h1>உங்கள் நாட்காட்டி <span class="en">· Your timing calendar</span></h1>
+  <p class="sub">Which months are good, average or difficult for each area of life, and why. Based on your running dasha and where Jupiter and Saturn are.</p></div>
+  <div id="cal-body"></div>
 </main>
 
 <footer>
@@ -169,5 +170,6 @@
 </footer>
 <script src="app.js"></script>
 <script src="match.js"></script>
+<script src="calendar.js"></script>
 </body>
 </html>
