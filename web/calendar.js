@@ -23,7 +23,7 @@ async function showCalendar() {
     box.replaceChildren(el("div", { className: "card empty" },
       el("h2", {}, T("முதலில் உங்கள் ஜாதகத்தை உருவாக்குங்கள்", "Create your kundli first")),
       el("p", { className: "sub" }, T("நாட்காட்டி உங்கள் ஜாதகத்திலிருந்து உருவாகிறது.", "The calendar is built from your chart.")),
-      el("a", { className: "primary", href: "#home" }, T("பிறந்த விவரங்களை உள்ளிடுங்கள்", "Enter birth details"))));
+      el("a", { className: "primary", href: "#start" }, T("பிறந்த விவரங்களை உள்ளிடுங்கள்", "Enter birth details"))));
     return;
   }
   const key = calendarKey();
@@ -52,7 +52,7 @@ function renderCalendar() {
       el("h2", {}, T("நாட்காட்டிக்கு உங்கள் பிறந்த நேரம் தேவை", "The calendar needs your birth time")),
       el("p", {}, T("தசைக் காலங்களைச் சொல்ல சந்திரனின் நட்சத்திரம் உறுதியாகத் தெரிய வேண்டும். திரும்பிச் சென்று நேரத்தை உள்ளிடுங்கள்.",
         "Dasha periods need the Moon's star to be certain. Go back and enter the time of birth.")),
-      el("a", { className: "primary", href: "#home" }, T("நேரத்தை உள்ளிடுங்கள்", "Enter the time"))));
+      el("a", { className: "primary", href: "#start" }, T("நேரத்தை உள்ளிடுங்கள்", "Enter the time"))));
     return;
   }
   const rate = r => CAL_RATING[r];

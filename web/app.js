@@ -19,10 +19,6 @@ const MONTHS = {
     "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"],
 };
 const MONTHS_SHORT_TA = ["ஜன", "பிப்", "மார்", "ஏப்", "மே", "ஜூன்", "ஜூலை", "ஆக", "செப்", "அக்", "நவ", "டிச"];
-const GREETING = {
-  ta: "வணக்கம். நான் AI அல்ல; உங்கள் ஜாதகத்தையும் நிலையான விதிகளையும் கொண்டு பதில் சொல்கிறேன். கீழே உள்ள கேள்விகளில் ஒன்றை முயலுங்கள், அல்லது உங்கள் கேள்வியை எழுதுங்கள்.",
-  en: "Hello. I answer from your chart and fixed rules, not AI, so I can explain what is on this page. Try a question below, or type your own.",
-};
 const FIRST_QUESTIONS = {
   ta: ["என் லக்னம் என்ன?", "என் ராசி என்ன?", "எந்த தசை நடக்கிறது?", "தசை என்றால் என்ன?"],
   en: ["What is my lagna?", "What is my Moon sign?", "What period am I in?", "What is a dasha?"],
@@ -107,9 +103,10 @@ function showView() {
   const id = views.some(v => v.id === asked) ? asked : "home";
   views.forEach(v => { v.hidden = v.id !== id; });
   document.querySelectorAll("nav a").forEach(a => {
-    if (a.hash === `#${id}`) a.setAttribute("aria-current", "page");
+    if (a.hash === `#${id === "start" ? "kundli" : id}`) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  $("go-kundli").href = current ? "#kundli" : "#start";
   showSection();
   scrollTo(0, 0);
 }
@@ -261,7 +258,6 @@ function showChips(questions) {
 
 function resetChat() {
   $("chat-log").replaceChildren();
-  say("bot", GREETING[lang]);
   showChips(FIRST_QUESTIONS[lang]);
 }
 
@@ -408,7 +404,7 @@ function renderSections() {
     timeUnknown() ? needsTime({ ta: "தசைக் காலங்களுக்கு", en: "Dasha periods need" }) : dashaList());
 }
 
-/* ---------- the profile page: summary strip and eight tiles ---------- */
+/* ---------- the profile page: summary strip and six tiles ---------- */
 
 const ICONS = {
   person: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7",
@@ -421,22 +417,22 @@ const ICONS = {
   book: "M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z",
 };
 const SECTIONS = [
-  { key: "overview", n: "01", icon: "person", ta: "பிறப்பு விவரம்", en: "Birth overview",
-    dta: "லக்னம், ராசி, நட்சத்திரம்", den: "Lagna, Rasi, Nakshatra" },
-  { key: "charts", n: "02", icon: "chart", ta: "பிறப்பு கட்டங்கள்", en: "Birth charts",
-    dta: "ராசி, நவாம்சம்", den: "Rasi and Navamsa" },
-  { key: "planets", n: "03", icon: "planets", ta: "கிரக நிலைகள்", en: "Planet positions",
-    dta: "9 கிரகங்களும் வீடுகளும்", den: "All 9 planets and houses" },
-  { key: "yogas", n: "04", icon: "sparkle", ta: "யோகம் & தோஷம்", en: "Yogas & Doshas",
-    dta: "பாரம்பரிய அமைப்புகள்", den: "Traditional combinations" },
-  { key: "life", n: "05", icon: "briefcase", ta: "வாழ்க்கைப் பகுப்பாய்வு", en: "Life analysis",
-    dta: "தொழில், திருமணம், பணம்", den: "Career, marriage, wealth" },
-  { key: "dasha", n: "06", icon: "calendar", ta: "தசை & காலம்", en: "Dasha & timing",
-    dta: "கடந்த, நடப்பு, வரும் காலம்", den: "Past, current and future" },
-  { key: "ask", n: "07", icon: "chat", ta: "தாராவிடம் கேளுங்கள்", en: "Ask Tara",
-    dta: "உங்கள் ஜாதகத்தைப் புரிந்துகொள்ள", den: "Understand your chart" },
-  { key: "learn", n: "08", icon: "book", ta: "ஜோதிடம் கற்க", en: "Learn astrology",
-    dta: "எளிய விளக்கங்கள்", den: "Simple explanations" },
+  { key: "overview", n: "01", icon: "person", tint: "#FCE8C0", group: 0, ta: "பிறப்பு விவரம்", en: "Birth overview",
+    chips: [["லக்னம்", "Lagna"], ["ராசி", "Rasi"], ["நட்சத்திரம்", "Nakshatra"]] },
+  { key: "charts", n: "02", icon: "chart", tint: "#F8DDD6", group: 0, ta: "பிறப்பு கட்டங்கள்", en: "Birth charts",
+    chips: [["ராசி கட்டம்", "Rasi chart"], ["நவாம்சம்", "Navamsa"]] },
+  { key: "planets", n: "03", icon: "planets", tint: "#DCEFE0", group: 0, ta: "கிரக நிலைகள்", en: "Planet positions",
+    chips: [["9 கிரகங்கள்", "9 planets"], ["வீடுகள்", "Houses"]] },
+  { key: "yogas", n: "04", icon: "sparkle", tint: "#EBDDF0", group: 1, ta: "யோகம் & தோஷம்", en: "Yogas & Doshas",
+    chips: [["பாரம்பரிய அமைப்புகள்", "Traditional combinations"]] },
+  { key: "life", n: "05", icon: "briefcase", tint: "#DCE4F5", group: 1, ta: "வாழ்க்கைப் பகுப்பாய்வு", en: "Life analysis",
+    chips: [["தொழில்", "Career"], ["திருமணம்", "Marriage"], ["பணம்", "Wealth"]] },
+  { key: "dasha", n: "06", icon: "calendar", tint: "#F8DADF", group: 1, ta: "தசை & காலம்", en: "Dasha & timing",
+    chips: [["கடந்த", "Past"], ["நடப்பு", "Current"], ["வரும் காலம்", "Future"]] },
+];
+const GROUPS = [
+  { ta: "உங்கள் ஜாதகம்", en: "Your chart", sta: "பிறந்த நேரத்தின் அடிப்படை விவரங்கள்", sen: "The basic facts from your birth time" },
+  { ta: "பலன்களும் காலமும்", en: "Results & timing", sta: "வாழ்க்கையில் என்ன, எப்போது என்று அறிய", sen: "To see what happens in life, and when" },
 ];
 
 function icon(path) {
@@ -453,23 +449,22 @@ function icon(path) {
 }
 
 function renderTiles() {
-  $("tiles").replaceChildren(...SECTIONS.map(s => {
-    const body = [el("div", { className: "ico" }, icon(ICONS[s.icon])),
-      el("b", {}, `${s.n}. ${T(s.ta, s.en)}`), el("span", { className: "en" }, T(s.en, s.ta)),
-      el("small", {}, T(s.dta, s.den))];
-    if (s.off) {
-      return el("div", { className: "tile off", "aria-disabled": "true" }, ...body,
-        el("span", { className: "soon" }, T("விரைவில்", "Soon")));
-    }
-    if (s.key === "ask") {   // the chat lives in the side column
-      return el("a", { className: "tile", href: "#chat", onclick: e => {
-        e.preventDefault();
-        $("chat").scrollIntoView({ behavior: "smooth", block: "center" });
-        $("chat-input").focus({ preventScroll: true });
-      } }, ...body);
-    }
-    return el("a", { className: "tile", href: `#kundli/${s.key}` }, ...body);
-  }));
+  const facts = [...$("facts").children].map(d => [d.firstChild.textContent, d.lastChild.textContent]);
+  const tile = (s, first) => el("a", { className: "tile", href: `#kundli/${s.key}` },
+    el("div", { className: "tile-top" },
+      el("span", { className: "ico", style: `background:${s.tint}` }, icon(ICONS[s.icon])),
+      first ? el("span", { className: "start-here" }, T("தொடங்க இங்கே", "Start here")) : null,
+      el("span", { className: "num" }, s.n)),
+    el("b", {}, T(s.ta, s.en)), el("span", { className: "en" }, T(s.en, s.ta)),
+    el("span", { className: "tile-chips" }, ...s.chips.map(c => el("em", {}, T(c[0], c[1])))));
+  $("tiles").replaceChildren(
+    el("section", { className: "hub-banner" },
+      el("div", {}, el("small", {}, T("உங்கள் ஜாதகம் · Your horoscope", "Your horoscope · உங்கள் ஜாதகம்")),
+        el("h2", {}, T("என்ன அறிய விரும்புகிறீர்கள்?", "What would you like to know?"))),
+      el("div", { className: "banner-facts" }, ...facts.map(([k, v]) => el("div", {}, el("small", {}, k), el("b", {}, v))))),
+    ...GROUPS.map((g, gi) => el("section", { className: "tile-group" },
+      el("h3", {}, T(g.ta, g.en), el("span", { className: "en" }, ` · ${T(g.en, g.ta)}`)),
+      el("div", { className: "tile-grid" }, ...SECTIONS.filter(s => s.group === gi).map(s => tile(s, s.key === "overview"))))));
 }
 
 function renderNow() {
@@ -486,6 +481,7 @@ function showSection() {
   const wanted = location.hash.slice(1).split("/")[1];
   const open = Boolean(current) && SECTIONS.some(s => s.key === wanted && !s.off && s.key !== "ask");
   $("hub").hidden = open;
+  $("facts").hidden = !open;   // the hub banner already shows these
   $("detail").hidden = !open;
   document.querySelectorAll("#detail > section").forEach(sec => { sec.hidden = sec.id !== `sec-${wanted}`; });
   $("back").textContent = T("← உங்கள் சுயவிவரத்துக்குத் திரும்ப", "← Back to your profile");

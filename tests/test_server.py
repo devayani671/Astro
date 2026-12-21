@@ -68,7 +68,7 @@ def test_place_search_without_matches():
 
 
 def test_pages_are_served():
-    assert "Create your free kundli" in client.get("/").text
+    assert "Know your birth chart and what it says about your life" in client.get("/").text
     assert client.get("/api/names").json()["Aries"] == "மேஷம்"
 
 
