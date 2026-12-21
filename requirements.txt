@@ -1,0 +1,9 @@
+# Python 3.11: pyswisseph has no ready-made Windows build for 3.12+
+pyswisseph==2.10.3.2
+tzdata==2026.6
+fastapi==0.168.3
+uvicorn==0.58.0
+geonamescache==3.0.2
+# for the tests
+pytest==9.2.0
+httpx==0.29.0
