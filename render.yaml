@@ -1,0 +1,16 @@
+# Render "Blueprint": tells Render how to build and start the site.
+# Free plan: the site sleeps after about 15 minutes with no visitors and
+# wakes on the next visit (30-60 seconds). Change plan to "starter" to keep it awake.
+services:
+  - type: web
+    name: tara
+    runtime: python
+    plan: free
+    region: singapore          # closest to India; other choices: oregon, frankfurt, ohio, virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    autoDeploy: true            # redeploys whenever you push to the main branch
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
