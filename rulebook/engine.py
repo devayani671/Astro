@@ -221,10 +221,10 @@ def get_rule(rule_id: str) -> dict:
 
 
 NOTES = {
-    "en": {"draft": "Worked out from {counted} rules (set {version}). An astrologer has not approved these rules yet, so treat this as a draft.",
-           "live": "Worked out from {counted} rules (set {version}), all approved by an astrologer."},
-    "ta": {"draft": "{counted} விதிகளிலிருந்து கணிக்கப்பட்டது (தொகுப்பு {version}). இந்த விதிகளை ஜோதிடர் இன்னும் ஒப்புக்கொள்ளவில்லை; எனவே இதை வரைவாகக் கருதுங்கள்.",
-           "live": "{counted} விதிகளிலிருந்து கணிக்கப்பட்டது (தொகுப்பு {version}); அனைத்தையும் ஜோதிடர் ஒப்புக்கொண்டுள்ளார்."},
+    "en": {"draft": "Worked out from {counted} rules (set {version}).",
+           "live": "Worked out from {counted} rules (set {version})."},
+    "ta": {"draft": "{counted} விதிகளிலிருந்து கணிக்கப்பட்டது (தொகுப்பு {version}).",
+           "live": "{counted} விதிகளிலிருந்து கணிக்கப்பட்டது (தொகுப்பு {version})."},
 }
 
 

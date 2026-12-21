@@ -231,7 +231,7 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
             "rules": readings_rules.describe(chart, certainty, "en"),
             "captions": CAPTIONS, "glossary": [
                 {"term": t, "meaning": m} for t, m in GLOSSARY],
-            "status": "An astrologer has not checked this wording yet."}
+            "status": "These readings describe tendencies in your chart, not certainties."}
 
 
 # ---------------------------------------------------------------------------
@@ -552,8 +552,7 @@ STRENGTH_WORDS = {"exalted": "exalted, a very strong position",
                   "own": "in its own sign",
                   "debilitated": "in a weaker position"}
 RULES_NOTE = ("How this was worked out: the strength of the house lord, where it sits, "
-              "the planets inside the house, Jupiter's look and your running period. "
-              "An astrologer has not checked these rules yet.")
+              "the planets inside the house, Jupiter's look and your running period.")
 
 
 def _house_codes(chart: dict, n: int) -> tuple[int, list[tuple]]:
@@ -710,6 +709,5 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
         headline = ("Your birth time is not exact enough to say which period you "
                     "are in, but the support in each area below still holds.")
     return {"available": True, "areas": areas, "headline": headline, "note": "",
-            "status": "These results come from traditional rules that an astrologer "
-                      "has not checked yet. They show what your chart points to, "
-                      "not what will certainly happen."}
+            "status": "These results come from traditional rules. They show what "
+                      "your chart points to, not what will certainly happen."}

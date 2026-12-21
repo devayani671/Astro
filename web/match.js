@@ -161,7 +161,7 @@ function renderMatch() {
         el("small", {}, matchResult.shown[key]));
     }),
     el("button", { type: "button", className: "ghost", onclick: () => {
-      document.getElementById("match-forms").scrollIntoView({ behavior: "smooth" }); } }, T("விவரங்களை மாற்ற · Edit", "Change details · மாற்ற")));
+      document.getElementById("match-forms").scrollIntoView({ behavior: "smooth" }); } }, T("விவரங்களை மாற்ற · Edit", "Change details")));
   const verdict = el("section", { className: `card verdict ${v.key}` }, matchRing(plain),
     el("div", { className: "vtext" },
       el("div", { className: `grade ${plain.grade.key}` },

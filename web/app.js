@@ -47,7 +47,7 @@ function rich(text) {
     part.startsWith("<b>") ? el("b", {}, part.slice(3, -4)) : part);
 }
 const T = (ta, en) => (lang === "ta" ? ta : en);
-const both = (ta, en) => `${ta} · ${en}`;
+const both = (ta, en) => (lang === "ta" ? `${ta} · ${en}` : en);
 const named = name => (tamil && tamilNames[name]) || name;
 const plainText = () => (lang === "ta" ? current.chart.plain_ta : current.chart.plain);
 const orList = new Intl.ListFormat("en", { type: "disjunction" });
@@ -417,17 +417,17 @@ const ICONS = {
   book: "M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z",
 };
 const SECTIONS = [
-  { key: "overview", n: "01", icon: "person", tint: "#FCE8C0", group: 0, ta: "பிறப்பு விவரம்", en: "Birth overview",
+  { key: "overview", n: "01", icon: "person", tint: "#F8DDD6", group: 0, ta: "பிறப்பு விவரம்", en: "Birth overview",
     chips: [["லக்னம்", "Lagna"], ["ராசி", "Rasi"], ["நட்சத்திரம்", "Nakshatra"]] },
   { key: "charts", n: "02", icon: "chart", tint: "#F8DDD6", group: 0, ta: "பிறப்பு கட்டங்கள்", en: "Birth charts",
     chips: [["ராசி கட்டம்", "Rasi chart"], ["நவாம்சம்", "Navamsa"]] },
-  { key: "planets", n: "03", icon: "planets", tint: "#DCEFE0", group: 0, ta: "கிரக நிலைகள்", en: "Planet positions",
+  { key: "planets", n: "03", icon: "planets", tint: "#F8DDD6", group: 0, ta: "கிரக நிலைகள்", en: "Planet positions",
     chips: [["9 கிரகங்கள்", "9 planets"], ["வீடுகள்", "Houses"]] },
-  { key: "yogas", n: "04", icon: "sparkle", tint: "#EBDDF0", group: 1, ta: "யோகம் & தோஷம்", en: "Yogas & Doshas",
+  { key: "yogas", n: "04", icon: "sparkle", tint: "#F8DDD6", group: 1, ta: "யோகம் & தோஷம்", en: "Yogas & Doshas",
     chips: [["பாரம்பரிய அமைப்புகள்", "Traditional combinations"]] },
-  { key: "life", n: "05", icon: "briefcase", tint: "#DCE4F5", group: 1, ta: "வாழ்க்கைப் பகுப்பாய்வு", en: "Life analysis",
+  { key: "life", n: "05", icon: "briefcase", tint: "#F8DDD6", group: 1, ta: "வாழ்க்கைப் பகுப்பாய்வு", en: "Life analysis",
     chips: [["தொழில்", "Career"], ["திருமணம்", "Marriage"], ["பணம்", "Wealth"]] },
-  { key: "dasha", n: "06", icon: "calendar", tint: "#F8DADF", group: 1, ta: "தசை & காலம்", en: "Dasha & timing",
+  { key: "dasha", n: "06", icon: "calendar", tint: "#F8DDD6", group: 1, ta: "தசை & காலம்", en: "Dasha & timing",
     chips: [["கடந்த", "Past"], ["நடப்பு", "Current"], ["வரும் காலம்", "Future"]] },
 ];
 const GROUPS = [
@@ -489,11 +489,7 @@ function showSection() {
 
 function ruleTag(f) {
   if (!f.id) return "";
-  const draft = f.status !== "approved";
-  return el("small", { className: `rule-tag ${draft ? "draft" : "ok"}`,
-    title: draft ? T("ஜோதிடர் இன்னும் ஒப்புதல் அளிக்கவில்லை", "Not yet approved by an astrologer")
-                 : T("ஜோதிடரால் ஒப்புதல் அளிக்கப்பட்டது", "Approved by an astrologer") },
-    `${f.id} · ${draft ? T("வரைவு", "Draft") : T("ஒப்புதல்", "Approved")}`);
+  return el("small", { className: "rule-tag ok", title: T("விதி எண்", "Rule number") }, f.id);
 }
 
 function factorsBox(area) {
@@ -631,6 +627,7 @@ function render() {
 function setLanguage(next) {
   lang = next;
   document.documentElement.lang = next;
+  applyStatic(next);
   document.querySelectorAll("[data-lang]").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === next)));
   if (current) resetChat();

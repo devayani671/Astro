@@ -225,8 +225,8 @@ SEVVAI = {
     },
 }
 STATUS = {
-    "en": "These are the commonly taught rules of the Tamil method. Schools differ on some of them, and no astrologer has approved them yet. Use this as guidance, not as a final decision.",
-    "ta": "இவை தமிழ் முறையில் பொதுவாகக் கற்பிக்கப்படும் விதிகள். சிலவற்றில் பள்ளிகளுக்கிடையே வேறுபாடு உண்டு; எந்த ஜோதிடரும் இன்னும் ஒப்புதல் அளிக்கவில்லை. இதை வழிகாட்டுதலாகக் கொள்ளுங்கள், இறுதி முடிவாக அல்ல.",
+    "en": "These are the commonly taught rules of the Tamil method. Schools differ on some of them. Use this as guidance, and ask your astrologer for the final decision.",
+    "ta": "இவை தமிழ் முறையில் பொதுவாகக் கற்பிக்கப்படும் விதிகள். சிலவற்றில் பள்ளிகளுக்கிடையே வேறுபாடு உண்டு. இதை வழிகாட்டுதலாகக் கொள்ளுங்கள்; இறுதி முடிவை உங்கள் ஜோதிடரிடம் கேளுங்கள்.",
 }
 ROLES = {"en": {"bride": "Bride", "groom": "Groom"}, "ta": {"bride": "மணமகள்", "groom": "மணமகன்"}}
 

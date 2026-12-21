@@ -47,7 +47,7 @@ DOSHAM = {
             "with_jupiter": "Jupiter is in the same sign as Mars",
             "jupiter_looks": "Jupiter looks at Mars",
             "with_moon": "The Moon is in the same sign as Mars"},
-        "note": "An astrologer has not checked this rule yet. Families and traditions "
+        "note": "Families and traditions "
                 "differ (some also count the 1st house, or give different reliefs), so "
                 "please confirm with an astrologer. The other person's chart matters "
                 "too, so this belongs with marriage matching.",
@@ -76,7 +76,7 @@ DOSHAM = {
             "with_jupiter": "குரு செவ்வாயுடன் ஒரே ராசியில் உள்ளது",
             "jupiter_looks": "குரு செவ்வாயைப் பார்க்கிறது",
             "with_moon": "சந்திரன் செவ்வாயுடன் ஒரே ராசியில் உள்ளது"},
-        "note": "இந்த விதியை ஜோதிடர் இன்னும் சரிபார்க்கவில்லை. மரபுகளுக்கும் குடும்பங்களுக்கும் ஏற்ப விதிகள் மாறும் (சிலர் "
+        "note": "மரபுகளுக்கும் குடும்பங்களுக்கும் ஏற்ப விதிகள் மாறும் (சிலர் "
                 "1-ஆம் வீட்டையும் சேர்ப்பர்; குறைப்புக் காரணிகளும் வேறுபடும்). ஜோதிடரிடம் "
                 "உறுதிசெய்யுங்கள். மற்றவரின் ஜாதகமும் முக்கியம்; எனவே இது திருமணப் "
                 "பொருத்தத்துடன் சேர்த்துப் பார்க்கப்பட வேண்டும்.",
@@ -192,7 +192,7 @@ YOGAS = {
            "none": "None of the yogas we check were found in your chart. We only check a "
                    "few well-known ones, so this does not mean your chart is weak.",
            "skipped": "Not checked, because they need a more exact birth time: {names}",
-           "note": "These are rules for a few well-known yogas. An astrologer has not checked them yet."},
+           "note": "These are rules for a few well-known yogas."},
     "ta": {"title": "யோகங்கள் (சிறப்பு அமைப்புகள்)",
            "intro": "யோகம் என்பது கிரகங்கள் சேரும் ஒரு அமைப்பு; மரபு நூல்கள் இதை ஒரு பலமாகப் படிக்கிறது. "
                     "உங்கள் ஜாதகத்தில் உள்ளவை கீழே. மரபு போக்குகளையே கூறுகிறது; பலன்களை "
@@ -200,7 +200,7 @@ YOGAS = {
            "none": "நாங்கள் சரிபார்க்கும் யோகங்களில் எதுவும் உங்கள் ஜாதகத்தில் இல்லை. நாங்கள் சில "
                    "பிரபல யோகங்களை மட்டுமே சரிபார்க்கிறோம்; எனவே உங்கள் ஜாதகம் பலவீனம் என்று பொருள் அல்ல.",
            "skipped": "பிறந்த நேரம் இன்னும் துல்லியமாக வேண்டியதால் சரிபார்க்கப்படாதவை: {names}",
-           "note": "சில பிரபல யோகங்களுக்கான விதிகள் இவை; ஜோதிடர் இன்னும் சரிபார்க்கவில்லை."},
+           "note": "சில பிரபல யோகங்களுக்கான விதிகள் இவை."},
 }
 
 

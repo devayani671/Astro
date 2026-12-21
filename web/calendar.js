@@ -83,8 +83,8 @@ function renderCalendar() {
     el("h3", { className: "cal-grid-title" }, T("எல்லா மாதங்களும் ஒரே பார்வையில்", "All months at a glance"), legend),
     el("div", { className: "cal-wrap" }, el("table", { className: "cal" }, el("thead", {}, head), el("tbody", {}, ...rows))),
     el("p", { className: "note status" }, T(
-      `இந்த மதிப்பீடுகள் ஜோதிடர் இன்னும் சரிபார்க்காத காலவிதிகளிலிருந்து வருகின்றன (தொகுப்பு ${cal.library_version}). ஒவ்வொரு மாதமும் அதன் நடு நாளுக்குக் கணக்கிடப்படுகிறது. உங்கள் ஜாதகம் எதைக் காட்டுகிறது என்பதையே இவை சொல்கின்றன; என்ன நடக்கும் என்று உறுதியாகச் சொல்லவில்லை.`,
-      `These ratings come from timing rules that an astrologer has not checked yet (set ${cal.library_version}). Each month is worked out for its middle day. They show what your chart points to, not what will certainly happen.`)));
+      `இந்த மதிப்பீடுகள் காலவிதிகளிலிருந்து வருகின்றன (தொகுப்பு ${cal.library_version}). ஒவ்வொரு மாதமும் அதன் நடு நாளுக்குக் கணக்கிடப்படுகிறது. உங்கள் ஜாதகம் எதைக் காட்டுகிறது என்பதையே இவை சொல்கின்றன; என்ன நடக்கும் என்று உறுதியாகச் சொல்லவில்லை.`,
+      `These ratings come from timing rules (set ${cal.library_version}). Each month is worked out for its middle day. They show what your chart points to, not what will certainly happen.`)));
 }
 
 /* ---- timeline: one lane per area, one bar per month ----
