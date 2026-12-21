@@ -149,30 +149,36 @@ function calTimeline(cal) {
     if (n > 12 && i % 2) return;
     const x = left + i * step + step / 2;
     chart.append(svg("text", { x, y: axis, class: "tl-axis", "text-anchor": "middle" }, label(i).split(" ")[0]));
-    if (i === 0 || m.month.endsWith("-01"))
-      chart.append(svg("text", { x, y: axis + 14, class: "tl-axis tl-year", "text-anchor": "middle" }, m.month.slice(0, 4)));
+    chart.append(svg("text", { x, y: axis + 14, class: "tl-axis tl-year", "text-anchor": "middle" }, m.month.slice(0, 4)));
     if (m.changes.length) chart.append(svg("line", { x1: left + i * step, x2: left + i * step, y1: 0, y2: axis - 14, class: "tl-change" }));
   });
 
   const span = run => run.start === run.end ? label(run.start) : `${label(run.start)} – ${label(run.end)}`;
-  const best = CAL_AREAS.map(([key, ta, en]) => {
-    const good = bestStretch(cal, key, "good"), hard = bestStretch(cal, key, "slow");
-    return el("li", {}, el("b", {}, T(ta, en)),
-      el("span", { className: good ? "yes" : "none" },
-        good ? `${T("நல்ல காலம்", "Good")}: ${span(good)}` : T("நல்ல காலம்: இந்த மாதங்களில் இல்லை", "Good: none in these months")),
-      el("span", { className: hard ? "bad" : "none" },
-        hard ? `${T("கடினமான காலம்", "Difficult")}: ${span(hard)}` : T("கடினமான காலம்: இல்லை", "Difficult: none")));
+  // one overall rating per month: the average score of all areas, same cut-offs as a single area
+  const overall = cal.months.map(m => {
+    const avg = CAL_AREAS.reduce((t, [k]) => t + m.areas[k].score, 0) / CAL_AREAS.length;
+    return avg >= 2 ? "good" : avg < 0 ? "slow" : "steady";
   });
+  // consecutive months with the same overall rating become one period, listed in date order
+  const periods = [];
+  overall.forEach((r, k) => {
+    const last = periods[periods.length - 1];
+    if (last && last.rating === r) last.end = k; else periods.push({ rating: r, start: k, end: k });
+  });
+  const CLS = { good: "yes", steady: "mid", slow: "bad" };
+  const best = el("div", { className: "pcards" },
+    ...periods.map(x => el("div", { className: `pcard ${CLS[x.rating]}` },
+      el("span", {}, T(CAL_RATING[x.rating][0], CAL_RATING[x.rating][1])),
+      el("b", {}, span(x)))));
   return el("div", { className: "card timeline" },
     el("h2", {}, T("காலவரிசை", "Timeline"), el("span", { className: "en" }, lang === "ta" ? " · Timeline" : "")),
-    el("p", { className: "sub" }, T("பச்சை மேலே = நல்ல மாதம்; சிவப்பு கீழே = கடினமான மாதம். ஒரு பட்டையைத் தொட்டால் காரணங்கள் கீழே தெரியும்.",
-      "Green above the line is a good month. Red below the line is a difficult month. Tap a bar to see the reasons below.")),
+    el("h3", {}, T(`அடுத்த ${n} மாதங்கள்: எல்லாத் துறைகளும் சேர்த்து`, `Next ${n} months: all areas together`)),
+    best,
     el("div", { className: "tl-scroll" }, chart),
     el("div", { className: "cal-legend" },
       ...["good", "steady", "slow"].map(r => el("span", { className: `rate ${r} static` }, el("b", {}, CAL_RATING[r][2]), T(CAL_RATING[r][0], CAL_RATING[r][1]))),
-      el("span", { className: "tl-key" }, T("┆ புக்தி மாறும் மாதம்", "┆ sub-period changes"))),
-    el("h3", {}, T("நல்ல, கடினமான காலங்கள்", "Good and difficult stretches")),
-    el("ul", { className: "tl-best" }, ...best));
+      el("span", { className: "tl-key" }, T("┆ புக்தி மாறும் மாதம்", "┆ sub-period changes")))
+  );
 }
 
 function calDetail(cal) {
