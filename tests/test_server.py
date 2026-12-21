@@ -230,3 +230,47 @@ def test_tamil_chat_answers_in_tamil(question, expected):
 
 def test_tamil_chat_admits_when_it_does_not_understand():
     assert "புரியவில்லை" in ask_ta("purple monkey dishwasher")["answer"]
+
+
+# ---- Stage 2 on the website ----------------------------------------------
+
+def test_stage_two_facts_reach_the_website():
+    body = post().json()
+    assert body["doshas"]["sevvai"]["status"] == "present"
+    assert body["panchangam"]["tithi"]["name"] == "Panchami"
+    for key in ("plain", "plain_ta"):
+        rules = body[key]["rules"]
+        assert rules["dosham"]["status"] == "present" and len(rules["dosham"]["facts"]) == 3
+        assert [y["key"] for y in rules["yogas"]["items"]] == ["yogakaraka"]
+        assert [i["key"] for i in rules["panchangam"]["items"]] == [
+            "vara", "tithi", "nakshatra", "yoga", "karana"]
+    assert body["plain_ta"]["rules"]["dosham"]["title"] == "செவ்வாய் தோஷம்"
+
+
+def test_stage_two_without_a_birth_time_does_not_guess():
+    rules = post(time=None, certainty="unknown").json()["plain"]["rules"]
+    assert rules["dosham"]["status"] == "unclear"
+    assert "Hamsa yoga" in rules["yogas"]["skipped"]
+    assert rules["panchangam"]["warning"]
+    assert any(i["note"] for i in rules["panchangam"]["items"])
+
+
+@pytest.mark.parametrize("question,expected", [
+    ("Do I have Sevvai dosham?", "dosham house"),
+    ("is mars dosham bad", "not a verdict"),
+    ("Which yogas do I have?", "Yogakaraka"),
+    ("what is my tithi", "Panchami"),
+    ("tell me my panchangam", "Taitila"),
+])
+def test_chat_answers_stage_two_questions(question, expected):
+    assert expected in ask(question)["answer"]
+
+
+@pytest.mark.parametrize("question,expected", [
+    ("எனக்குச் செவ்வாய் தோஷம் உள்ளதா?", "தோஷ வீடுகளில்"),
+    ("என் ஜாதகத்தில் என்ன யோகங்கள் உள்ளன?", "யோககாரகன்"),
+    ("என் திதி என்ன?", "பஞ்சமி"),
+    ("பஞ்சாங்கம் சொல்லுங்கள்", "தைதுலை"),
+])
+def test_tamil_chat_answers_stage_two_questions(question, expected):
+    assert expected in ask_ta(question)["answer"]

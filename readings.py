@@ -5,12 +5,13 @@ decides WHICH sentences appear. The wording is a first draft and must be
 reviewed by an astrologer before it is called reliable.
 """
 
+import rulebook
 from datetime import datetime
 
-from engine.constants import DASHA_YEARS, SIGNS
+import readings_rules
 
-SIGN_LORDS = ["Mars", "Venus", "Mercury", "Moon", "Sun", "Mercury", "Venus",
-              "Mars", "Jupiter", "Saturn", "Saturn", "Jupiter"]
+from engine.constants import DASHA_YEARS, SIGN_LORDS, SIGNS
+
 
 # What each sign tends to give a person whose lagna (rising sign) it is.
 LAGNA = {
@@ -227,6 +228,7 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
             placements.append(line)
     return {"sections": sections, "placements": placements,
             "life": life_areas(chart, certainty, now),
+            "rules": readings_rules.describe(chart, certainty, "en"),
             "captions": CAPTIONS, "glossary": [
                 {"term": t, "meaning": m} for t, m in GLOSSARY],
             "status": "Draft wording. It has not yet been reviewed by an astrologer."}
@@ -292,6 +294,7 @@ GREETING = ("Hello. I answer from your chart and a set of fixed rules, not AI, "
             "below, or type your own.")
 SUGGESTIONS = ["What is my lagna?", "What is my Moon sign?",
                "What period am I in?", "What is a dasha?",
+               "Do I have Sevvai dosham?", "Which yogas do I have?",
                "Tell me about my career house", "Tell me about Saturn",
                "What does the 7th house mean?", "Which planets are strong?",
                "When does my period end?", "What is a nakshatra?"]
@@ -316,6 +319,7 @@ class _Chart:
         plain = explain(chart, certainty, now, lang)
         self.sections = {s["key"]: s for s in plain["sections"]}
         self.life = plain["life"]
+        self.rules = plain["rules"]
 
     def house(self, n: int) -> dict:
         sign = SIGNS[(SIGNS.index(self.chart["lagna"]["sign"]) + n - 1) % 12]
@@ -436,6 +440,9 @@ class _English:
     SUGGESTIONS = SUGGESTIONS
     greeting = staticmethod(lambda: {"answer": GREETING, "why": None})
     house = staticmethod(lambda c, n: _answer_house(c, n))
+    dosham = staticmethod(lambda c: readings_rules.chat_dosham(c.rules, "en"))
+    yogas = staticmethod(lambda c: readings_rules.chat_yogas(c.rules, "en"))
+    panchangam = staticmethod(lambda c: readings_rules.chat_panchangam(c.rules, "en"))
     planet = staticmethod(lambda c, name, q: _answer_planet(c, name, q))
     topic = staticmethod(lambda c, t, h, f: _answer_topic(c, t, h, f))
     strength = staticmethod(lambda c: _answer_strength(c))
@@ -483,6 +490,12 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
 
     if not q or _first(r"^(hi|hello|hey|vanakkam|help)\b|what can (i|you)", q):
         result = out.greeting()
+    elif _first(r"dosham|dosha\b|sevvai|chevvai|\bkuja\b|mangal dosh", q):
+        result = out.dosham(c)
+    elif _first(r"\byogas?\b|yogam", q):
+        result = out.yogas(c)
+    elif _first(r"panchang|\btithi\b|\bkarana\b|\bvara\b|weekday|day of the week", q):
+        result = out.panchangam(c)
     elif (m := HOUSE_NUMBER.search(q)):
         n = int(m.group(1) or m.group(2) or ORDINAL_WORDS[m.group(3)])
         result = out.house(c, n)
@@ -641,6 +654,10 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
             score, reasons = score + s, reasons + r
         average = score / len(houses)
         level = "strong" if average >= 2 else "mixed" if average >= 0 else "patience"
+        view = rulebook.area_view(chart, key, "en")
+        if view:
+            level = view["level"]
+            reasons = [(f["mark"], f["text"], f["id"], f["status"]) for f in view["factors"]]
         about = (f"{title} looks at your {_names([_ordinal(n) for n in houses])} "
                  f"house{'s' if len(houses) > 1 else ''} "
                  f"({_names([HOUSES[n] for n in houses])}).")
@@ -672,8 +689,11 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
             "key": key, "title": title, "level": level, "label": LABELS[level],
             "spotlight": spot, "about": about,
             "text": " ".join(t for t in (LABEL_TEXT[level], now_text, next_text) if t),
-            "factors": [{"mark": m, "text": t} for m, t in reasons],
-            "rules": RULES_NOTE})
+            "factors": [({"mark": r[0], "text": r[1]} if len(r) == 2 else
+                         {"mark": r[0], "text": r[1], "id": r[2], "status": r[3]})
+                        for r in reasons],
+            "themes": view["themes"] if view else [],
+            "rules": view["note"] if view else RULES_NOTE})
 
     if period:
         main, sub = period

@@ -360,7 +360,40 @@ function dashaList() {
 const heading = (ta, en) => el("h2", {}, T(ta, en),
   lang === "ta" ? el("span", { className: "en" }, ` · ${en}`) : null);
 
+const DOSHAM_PILL = { present: "pill-mixed", reduced: "pill-mixed", none: "pill-strong", unclear: "pill-patience" };
+
+function renderYogas() {
+  const { dosham, yogas } = plainText().rules;
+  const parts = [heading("யோகம் & தோஷம்", "Yogas & Doshas")];
+  parts.push(el("div", { className: "dosh" },
+    el("div", { className: "row" }, el("h3", {}, dosham.title),
+      el("span", { className: `pill ${DOSHAM_PILL[dosham.status]}` }, dosham.label)),
+    el("p", {}, dosham.text),
+    el("ul", {}, ...dosham.facts.map(f => el("li", {}, f))),
+    ...dosham.reliefs.map(r => el("div", { className: "factor plus" }, el("b", {}, "+"), el("span", {}, r))),
+    el("p", { className: "note" }, dosham.note)));
+  parts.push(el("div", {}, el("h3", {}, yogas.title), el("p", { className: "note" }, yogas.intro)));
+  parts.push(...yogas.items.map(y => el("div", { className: "yoga" }, el("b", {}, y.name),
+    el("p", {}, y.meaning), el("p", { className: "note" }, `${T("ஏன்?", "Why?")} ${y.why}`))));
+  if (yogas.none) parts.push(el("p", { className: "muted" }, yogas.none));
+  if (yogas.skipped) parts.push(el("p", { className: "note" }, yogas.skipped));
+  parts.push(el("p", { className: "note" }, yogas.note));
+  $("sec-yogas").replaceChildren(...parts);
+}
+
+function panchangamCard() {
+  const p = plainText().rules.panchangam;
+  return el("div", { className: "stack", style: "gap:12px" },
+    el("h3", {}, p.title), el("p", { className: "note" }, p.intro),
+    p.warning ? el("div", { className: "status" }, p.warning) : null,
+    el("div", { className: "panch" }, ...p.items.map(i =>
+      el("div", {}, el("small", {}, i.label), el("b", {}, i.value),
+        i.note ? el("span", {}, i.note) : null))),
+    el("p", { className: "note" }, p.note));
+}
+
 function renderSections() {
+  renderYogas();
   const { captions } = plainText();
   $("sec-charts").replaceChildren(heading("பிறப்பு கட்டங்கள்", "Birth charts"),
     el("p", { className: "caption" }, captions.charts),
@@ -395,7 +428,7 @@ const SECTIONS = [
   { key: "planets", n: "03", icon: "planets", ta: "கிரக நிலைகள்", en: "Planet positions",
     dta: "9 கிரகங்களும் வீடுகளும்", den: "All 9 planets and houses" },
   { key: "yogas", n: "04", icon: "sparkle", ta: "யோகம் & தோஷம்", en: "Yogas & Doshas",
-    dta: "பாரம்பரிய அமைப்புகள்", den: "Traditional combinations", off: true },
+    dta: "பாரம்பரிய அமைப்புகள்", den: "Traditional combinations" },
   { key: "life", n: "05", icon: "briefcase", ta: "வாழ்க்கைப் பகுப்பாய்வு", en: "Life analysis",
     dta: "தொழில், திருமணம், பணம்", den: "Career, marriage, wealth" },
   { key: "dasha", n: "06", icon: "calendar", ta: "தசை & காலம்", en: "Dasha & timing",
@@ -458,11 +491,24 @@ function showSection() {
   $("back").textContent = T("← உங்கள் சுயவிவரத்துக்குத் திரும்ப", "← Back to your profile");
 }
 
+function ruleTag(f) {
+  if (!f.id) return "";
+  const draft = f.status !== "approved";
+  return el("small", { className: `rule-tag ${draft ? "draft" : "ok"}`,
+    title: draft ? T("ஜோதிடர் இன்னும் ஒப்புதல் அளிக்கவில்லை", "Not yet approved by an astrologer")
+                 : T("ஜோதிடரால் ஒப்புதல் அளிக்கப்பட்டது", "Approved by an astrologer") },
+    `${f.id} · ${draft ? T("வரைவு", "Draft") : T("ஒப்புதல்", "Approved")}`);
+}
+
 function factorsBox(area) {
   return el("div", { className: "why" },
     el("div", { className: "title" }, T("ஏன்? ஜாதகக் காரணிகள்", "Why? The chart factors")),
     ...area.factors.map(f => el("div", { className: `factor ${f.mark === "+" ? "plus" : "minus"}` },
-      el("b", {}, f.mark), el("span", {}, f.text))),
+      el("b", {}, f.mark), el("span", {}, f.text), ruleTag(f))),
+    ...(area.themes && area.themes.length ? [
+      el("div", { className: "title theme-title" }, T("இந்தத் துறையின் அடையாளங்கள்", "Themes in this area")),
+      ...area.themes.map(f => el("div", { className: "factor theme" },
+        el("b", {}, "•"), el("span", {}, f.text), ruleTag(f)))] : []),
     el("p", { className: "note" }, area.rules));
 }
 
@@ -506,6 +552,7 @@ function renderPlain() {
     parts.push(el("details", {}, el("summary", {}, T("கிரகம் வாரியாக", "Planet by planet")),
       ...placements.map(t => el("p", { className: "placement" }, t))));
   }
+  parts.push(panchangamCard());
   $("sec-overview").replaceChildren(...parts);
   $("sec-learn").replaceChildren(heading("ஜோதிடம் கற்க", "Learn astrology"),
     el("p", { className: "caption" }, T("இந்தப் பக்கத்தில் வரும் சொற்களின் பொருள்.", "What the words on these pages mean.")),
@@ -592,6 +639,7 @@ function setLanguage(next) {
     b.setAttribute("aria-pressed", String(b.dataset.lang === next)));
   if (current) resetChat();
   render();
+  if (typeof renderMatch === "function") renderMatch();
 }
 document.querySelectorAll("[data-lang]").forEach(b =>
   b.addEventListener("click", () => setLanguage(b.dataset.lang)));

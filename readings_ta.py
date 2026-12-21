@@ -11,9 +11,11 @@ word. This keeps the text correct without a Tamil grammar engine.
 """
 
 import re
+import rulebook
 from datetime import datetime
 
 import readings as en
+import readings_rules
 from engine.constants import DASHA_YEARS, NAKSHATRAS, NAKSHATRAS_TA, PLANETS_TA, SIGNS, SIGNS_TA
 
 SIGN = dict(zip(SIGNS, SIGNS_TA))
@@ -207,6 +209,9 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
             score, codes = score + s, codes + c
         average = score / len(houses)
         level = "strong" if average >= 2 else "mixed" if average >= 0 else "patience"
+        view = rulebook.area_view(chart, key, "ta")
+        if view:
+            level = view["level"]
         about = (f"இந்தத் துறை உங்கள் {houses_of(houses)}ப் பார்க்கிறது "
                  f"({'; '.join(HOUSES[n] for n in houses)}).")
         spot, now_text, next_text = 0, "", ""
@@ -238,8 +243,10 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
             "key": key, "title": title, "title_en": title_en, "level": level,
             "label": LABELS[level], "spotlight": spot, "about": about,
             "text": " ".join(t for t in (LABEL_TEXT[level], now_text, next_text) if t),
-            "factors": [{"mark": m, "text": _fact(m, k, d)} for m, k, d in codes],
-            "rules": RULES_NOTE})
+            "factors": (view["factors"] if view else
+                        [{"mark": m, "text": _fact(m, k, d)} for m, k, d in codes]),
+            "themes": view["themes"] if view else [],
+            "rules": view["note"] if view else RULES_NOTE})
 
     if period:
         main, sub = period
@@ -317,6 +324,7 @@ def explain(chart: dict, certainty: str, now: datetime) -> dict:
             placements.append(line)
     return {"sections": sections, "placements": placements,
             "life": life_areas(chart, certainty, now),
+            "rules": readings_rules.describe(chart, certainty, "ta"),
             "captions": CAPTIONS,
             "glossary": [{"term": t, "meaning": m} for _, t, m in GLOSSARY],
             "status": STATUS}
@@ -360,6 +368,11 @@ KEYWORDS = [
     (r"எப்போது|நடக்குமா|வருமா|கிடைக்குமா|ஆகுமா|எதிர்காலம்|பலிக்குமா", " when will "),
     (r"நல்லதா|நல்ல|கெட்ட|கெடுதல்", " good "),
     (r"வணக்கம்", " hello "),
+    (r"தோஷம்|தோஷ", " dosham "),
+    (r"யோகங்கள்|யோகம்", " yoga "),
+    (r"பஞ்சாங்கம்", " panchangam "),
+    (r"திதி", " tithi "),
+    (r"கரணம்", " karana "),
 ]
 
 
@@ -377,7 +390,8 @@ TOPIC_NAMES = {"career": "தொழில்", "marriage": "திருமண�
                "education": "கல்வி", "children": "குழந்தைகள்", "health": "உடல்நலம்",
                "home": "இல்லம்", "travel": "பயணம்", "fortune": "அதிர்ஷ்டம்"}
 SUGGESTIONS = ["என் லக்னம் என்ன?", "என் ராசி என்ன?", "எந்த தசை நடக்கிறது?",
-               "தசை என்றால் என்ன?", "தொழில் எப்படி?", "சனி பற்றிச் சொல்லுங்கள்",
+               "தசை என்றால் என்ன?", "எனக்குச் செவ்வாய் தோஷம் உள்ளதா?",
+               "என் ஜாதகத்தில் என்ன யோகங்கள் உள்ளன?", "தொழில் எப்படி?", "சனி பற்றிச் சொல்லுங்கள்",
                "7-ஆம் வீடு என்றால் என்ன?", "எந்தக் கிரகங்கள் வலுவானவை?",
                "என் காலம் எப்போது முடிகிறது?", "நட்சத்திரம் என்றால் என்ன?"]
 
@@ -509,6 +523,18 @@ def section(c, key: str) -> dict:
         return {"answer": NEEDS_TIME, "why": None}
     return {"answer": "உங்கள் பிறந்த நேரத்துக்கு அருகில் சந்திரன் ராசி மாறுகிறது; சரியான நேரம் "
                       "தெரியும் வரை எது என்று என்னால் சொல்ல முடியாது.", "why": None}
+
+
+def dosham(c) -> dict:
+    return readings_rules.chat_dosham(c.rules, "ta")
+
+
+def yogas(c) -> dict:
+    return readings_rules.chat_yogas(c.rules, "ta")
+
+
+def panchangam(c) -> dict:
+    return readings_rules.chat_panchangam(c.rules, "ta")
 
 
 # The English matcher calls these names.

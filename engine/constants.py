@@ -43,3 +43,7 @@ OWN = {"Sun": {4}, "Moon": {3}, "Mars": {0, 7}, "Mercury": {2, 5},
 MOOLATRIKONA = {"Sun": (4, 0, 20), "Moon": (1, 3, 30), "Mars": (0, 0, 12),
                 "Mercury": (5, 15, 20), "Jupiter": (8, 0, 10),
                 "Venus": (6, 0, 15), "Saturn": (10, 0, 20)}
+
+# Ruler of each sign, in zodiac order.
+SIGN_LORDS = ["Mars", "Venus", "Mercury", "Moon", "Sun", "Mercury", "Venus",
+              "Mars", "Jupiter", "Saturn", "Saturn", "Jupiter"]

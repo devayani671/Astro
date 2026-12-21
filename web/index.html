@@ -118,6 +118,7 @@
           <section id="sec-overview" class="card plain" hidden></section>
           <section id="sec-charts" class="card plain" hidden></section>
           <section id="sec-planets" class="card plain" hidden></section>
+          <section id="sec-yogas" class="card plain" hidden></section>
           <section id="sec-life" class="card life" hidden></section>
           <section id="sec-dasha" class="card plain" hidden></section>
           <section id="sec-learn" class="card plain" hidden></section>
@@ -148,8 +149,14 @@
   <p class="sub">Ask Tara: get an answer from your own chart, with the reasons shown.</p></div>
 </main>
 <main id="match" class="view" hidden>
-  <div class="card empty"><span class="soon">விரைவில் · Coming soon</span><h1>திருமணப் பொருத்தம்</h1>
-  <p class="sub">Marriage matching: compare two charts with the Tamil 10 Porutham method.</p></div>
+  <div class="page-head"><h1>திருமணப் பொருத்தம் <span class="en">· Marriage matching</span></h1>
+  <p class="sub">Compare two charts with the Tamil 10 Porutham method. Enter both birth details; nothing is saved.</p></div>
+  <form id="match-form" novalidate>
+    <div id="match-forms" class="match-forms"></div>
+    <p id="match-error" class="note error" role="alert"></p>
+    <button id="match-submit" class="primary" type="submit">பொருத்தம் பார்க்க · Check matching</button>
+  </form>
+  <div id="match-result" aria-live="polite"></div>
 </main>
 <main id="calendar" class="view" hidden>
   <div class="card empty"><span class="soon">விரைவில் · Coming soon</span><h1>உங்கள் நாட்காட்டி</h1>
@@ -161,5 +168,6 @@
   <p>இடத் தரவு: <a href="https://www.geonames.org/">GeoNames</a> · CC BY 4.0</p>
 </footer>
 <script src="app.js"></script>
+<script src="match.js"></script>
 </body>
 </html>

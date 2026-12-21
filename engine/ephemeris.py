@@ -49,3 +49,11 @@ def ascendant(jd: float, latitude: float, longitude: float) -> float:
 def ayanamsa(jd: float) -> float:
     swe.set_sid_mode(swe.SIDM_LAHIRI)
     return swe.get_ayanamsa_ex_ut(jd, EPHEMERIS)[1]
+
+
+def sunrise(jd_after: float, latitude: float, longitude: float) -> float | None:
+    """Julian day (UT) of the first sunrise after jd_after, or None if the Sun
+    does not rise (polar day or night)."""
+    found, times = swe.rise_trans(jd_after, swe.SUN, swe.CALC_RISE,
+                                  (longitude, latitude, 0), 1013.25, 15.0, EPHEMERIS)
+    return times[0] if found == 0 else None

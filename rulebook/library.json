@@ -1,0 +1,910 @@
+{
+ "name": "Tara rule library",
+ "mode": "draft",
+ "note": "mode 'draft' counts every rule. Set it to 'live' to count only rules whose status is 'approved'. A rule becomes approved only after an astrologer has checked its condition, wording and source.",
+ "levels": {
+  "strong_at": 2,
+  "patience_below": 0
+ },
+ "rules": [
+  {
+   "id": "CAR-001",
+   "area": "career",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "lord_in_houses",
+    "args": [
+     10,
+     [
+      1,
+      4,
+      5,
+      7,
+      9,
+      10
+     ]
+    ]
+   },
+   "text": {
+    "en": "{lord}, lord of your 10th house, sits in house {lh}, a supportive house",
+    "ta": "10-ஆம் வீட்டு அதிபதி {lord} {lh}-ஆம் வீட்டில் இருக்கிறது; இது ஆதரவான வீடு"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-002",
+   "area": "career",
+   "polarity": "against",
+   "weight": 1,
+   "when": {
+    "op": "lord_in_houses",
+    "args": [
+     10,
+     [
+      6,
+      8,
+      12
+     ]
+    ]
+   },
+   "text": {
+    "en": "{lord}, lord of your 10th house, sits in house {lh}, a house that asks for care",
+    "ta": "10-ஆம் வீட்டு அதிபதி {lord} {lh}-ஆம் வீட்டில் இருக்கிறது; இது கவனம் தேவைப்படும் வீடு"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-003",
+   "area": "career",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "lord_dignity_in",
+    "args": [
+     10,
+     [
+      "own",
+      "exalted",
+      "moolatrikona"
+     ]
+    ]
+   },
+   "text": {
+    "en": "{lord}, lord of your 10th house, is in a strong position (own, exalted or moolatrikona sign)",
+    "ta": "10-ஆம் வீட்டு அதிபதி {lord} வலுவான நிலையில் உள்ளது (ஆட்சி, உச்சம் அல்லது மூலத்திரிகோணம்)"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-004",
+   "area": "career",
+   "polarity": "against",
+   "weight": 1,
+   "when": {
+    "op": "lord_dignity_in",
+    "args": [
+     10,
+     [
+      "debilitated"
+     ]
+    ]
+   },
+   "text": {
+    "en": "{lord}, lord of your 10th house, is in a weaker position (debilitated)",
+    "ta": "10-ஆம் வீட்டு அதிபதி {lord} பலவீனமான நிலையில் (நீசம்) உள்ளது"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-005",
+   "area": "career",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "benefic_in",
+    "args": [
+     10
+    ]
+   },
+   "text": {
+    "en": "{planets} in your 10th house brings support",
+    "ta": "10-ஆம் வீட்டில் {planets} இருப்பது ஆதரவு தருகிறது"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-006",
+   "area": "career",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "jupiter_aspects",
+    "args": [
+     10
+    ]
+   },
+   "text": {
+    "en": "Jupiter looks at your 10th house, which protects it",
+    "ta": "குரு 10-ஆம் வீட்டைப் பார்ப்பதால் அது காக்கப்படுகிறது"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-007",
+   "area": "career",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "yoga_present",
+    "args": [
+     "raja"
+    ]
+   },
+   "text": {
+    "en": "A Raja yoga is present (a kendra lord and a trikona lord together), which tradition links with rising status",
+    "ta": "ராஜ யோகம் உள்ளது (கேந்திர அதிபதியும் திரிகோண அதிபதியும் ஒன்றாக); மரபு இதை நிலை உயர்வுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-008",
+   "area": "career",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "any": [
+     {
+      "op": "yoga_present",
+      "args": [
+       "ruchaka"
+      ]
+     },
+     {
+      "op": "yoga_present",
+      "args": [
+       "bhadra"
+      ]
+     },
+     {
+      "op": "yoga_present",
+      "args": [
+       "hamsa"
+      ]
+     },
+     {
+      "op": "yoga_present",
+      "args": [
+       "malavya"
+      ]
+     },
+     {
+      "op": "yoga_present",
+      "args": [
+       "sasa"
+      ]
+     }
+    ]
+   },
+   "text": {
+    "en": "A Mahapurusha yoga is present (a strong planet in a kendra), which tradition links with standing and reputation",
+    "ta": "மஹாபுருஷ யோகம் உள்ளது (வலுவான கிரகம் கேந்திரத்தில்); மரபு இதை மதிப்புடனும் புகழுடனும் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-009",
+   "area": "career",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "lord_in_houses",
+    "args": [
+     1,
+     [
+      10
+     ]
+    ]
+   },
+   "text": {
+    "en": "Your lagna lord {lord} sits in the 10th house, so work is central to who you are",
+    "ta": "உங்கள் லக்னாதிபதி {lord} 10-ஆம் வீட்டில் உள்ளது; வேலை உங்கள் அடையாளத்தின் மையம்"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-101",
+   "area": "career",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "planet_in_house",
+    "args": [
+     "Sun",
+     10
+    ]
+   },
+   "text": {
+    "en": "Sun in the 10th house: tradition links this with authority, leadership or government-type roles",
+    "ta": "10-ஆம் வீட்டில் சூரியன்: மரபு இதை அதிகாரம், தலைமை அல்லது அரசுத் துறை சார்ந்த பணிகள் என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-102",
+   "area": "career",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "planet_in_house",
+    "args": [
+     "Moon",
+     10
+    ]
+   },
+   "text": {
+    "en": "Moon in the 10th house: tradition links this with work with the public, caring roles or travel",
+    "ta": "10-ஆம் வீட்டில் சந்திரன்: மரபு இதை மக்களுடன் தொடர்பான, பிறரைக் கவனிக்கும் அல்லது பயணம் சார்ந்த பணிகள் என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-103",
+   "area": "career",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "planet_in_house",
+    "args": [
+     "Mars",
+     10
+    ]
+   },
+   "text": {
+    "en": "Mars in the 10th house: tradition links this with technical, action-oriented or protective fields",
+    "ta": "10-ஆம் வீட்டில் செவ்வாய்: மரபு இதை தொழில்நுட்பம், செயல் சார்ந்த அல்லது பாதுகாப்புத் துறைகள் என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-104",
+   "area": "career",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "planet_in_house",
+    "args": [
+     "Mercury",
+     10
+    ]
+   },
+   "text": {
+    "en": "Mercury in the 10th house: tradition links this with business, communication, writing or accounts",
+    "ta": "10-ஆம் வீட்டில் புதன்: மரபு இதை வணிகம், தொடர்பு, எழுத்து அல்லது கணக்குப் பணிகள் என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-105",
+   "area": "career",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "planet_in_house",
+    "args": [
+     "Jupiter",
+     10
+    ]
+   },
+   "text": {
+    "en": "Jupiter in the 10th house: tradition links this with teaching, advising, law or finance",
+    "ta": "10-ஆம் வீட்டில் குரு: மரபு இதை கற்பித்தல், ஆலோசனை, சட்டம் அல்லது நிதித் துறை என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-106",
+   "area": "career",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "planet_in_house",
+    "args": [
+     "Venus",
+     10
+    ]
+   },
+   "text": {
+    "en": "Venus in the 10th house: tradition links this with the arts, design, hospitality or comfort-related work",
+    "ta": "10-ஆம் வீட்டில் சுக்கிரன்: மரபு இதை கலை, வடிவமைப்பு, விருந்தோம்பல் அல்லது வசதி சார்ந்த பணிகள் என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-107",
+   "area": "career",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "planet_in_house",
+    "args": [
+     "Saturn",
+     10
+    ]
+   },
+   "text": {
+    "en": "Saturn in the 10th house: tradition links this with service, labour-intensive or structured, long-term work",
+    "ta": "10-ஆம் வீட்டில் சனி: மரபு இதை சேவை, உழைப்பு மிகுந்த அல்லது கட்டமைக்கப்பட்ட நீண்டகாலப் பணிகள் என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-108",
+   "area": "career",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "planet_in_house",
+    "args": [
+     "Rahu",
+     10
+    ]
+   },
+   "text": {
+    "en": "Rahu in the 10th house: tradition links this with technology, foreign links or unconventional paths",
+    "ta": "10-ஆம் வீட்டில் ராகு: மரபு இதை தொழில்நுட்பம், வெளிநாட்டுத் தொடர்பு அல்லது வழக்கத்துக்கு மாறிய பாதைகள் என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "CAR-109",
+   "area": "career",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "planet_in_house",
+    "args": [
+     "Ketu",
+     10
+    ]
+   },
+   "text": {
+    "en": "Ketu in the 10th house: tradition links this with research, specialised or behind-the-scenes work",
+    "ta": "10-ஆம் வீட்டில் கேது: மரபு இதை ஆராய்ச்சி, சிறப்புத் துறை அல்லது திரைக்குப் பின்னான பணிகள் என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-001",
+   "area": "relationships",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "lord_in_houses",
+    "args": [
+     7,
+     [
+      1,
+      4,
+      5,
+      7,
+      9,
+      10
+     ]
+    ]
+   },
+   "text": {
+    "en": "{lord}, lord of your 7th house, sits in house {lh}, a supportive house",
+    "ta": "7-ஆம் வீட்டு அதிபதி {lord} {lh}-ஆம் வீட்டில் இருக்கிறது; இது ஆதரவான வீடு"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-002",
+   "area": "relationships",
+   "polarity": "against",
+   "weight": 1,
+   "when": {
+    "op": "lord_in_houses",
+    "args": [
+     7,
+     [
+      6,
+      8,
+      12
+     ]
+    ]
+   },
+   "text": {
+    "en": "{lord}, lord of your 7th house, sits in house {lh}, a house that asks for care",
+    "ta": "7-ஆம் வீட்டு அதிபதி {lord} {lh}-ஆம் வீட்டில் இருக்கிறது; இது கவனம் தேவைப்படும் வீடு"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-003",
+   "area": "relationships",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "lord_dignity_in",
+    "args": [
+     7,
+     [
+      "own",
+      "exalted",
+      "moolatrikona"
+     ]
+    ]
+   },
+   "text": {
+    "en": "{lord}, lord of your 7th house, is in a strong position (own, exalted or moolatrikona sign)",
+    "ta": "7-ஆம் வீட்டு அதிபதி {lord} வலுவான நிலையில் உள்ளது (ஆட்சி, உச்சம் அல்லது மூலத்திரிகோணம்)"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-004",
+   "area": "relationships",
+   "polarity": "against",
+   "weight": 1,
+   "when": {
+    "op": "lord_dignity_in",
+    "args": [
+     7,
+     [
+      "debilitated"
+     ]
+    ]
+   },
+   "text": {
+    "en": "{lord}, lord of your 7th house, is in a weaker position (debilitated)",
+    "ta": "7-ஆம் வீட்டு அதிபதி {lord} பலவீனமான நிலையில் (நீசம்) உள்ளது"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-005",
+   "area": "relationships",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "benefic_in",
+    "args": [
+     7
+    ]
+   },
+   "text": {
+    "en": "{planets} in your 7th house brings support",
+    "ta": "7-ஆம் வீட்டில் {planets} இருப்பது ஆதரவு தருகிறது"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-006",
+   "area": "relationships",
+   "polarity": "against",
+   "weight": 1,
+   "when": {
+    "op": "malefic_in",
+    "args": [
+     7
+    ]
+   },
+   "text": {
+    "en": "{planets} in your 7th house asks for care",
+    "ta": "7-ஆம் வீட்டில் {planets} இருப்பதால் கவனம் தேவை"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-007",
+   "area": "relationships",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "jupiter_aspects",
+    "args": [
+     7
+    ]
+   },
+   "text": {
+    "en": "Jupiter looks at your 7th house, which protects it",
+    "ta": "குரு 7-ஆம் வீட்டைப் பார்ப்பதால் அது காக்கப்படுகிறது"
+   },
+   "source": {
+    "work": "Brihat Parashara Hora Shastra",
+    "locator": "",
+    "checked": false,
+    "note": "General Parashari principle. Chapter and verse to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-008",
+   "area": "relationships",
+   "polarity": "against",
+   "weight": 1,
+   "when": {
+    "op": "saturn_aspects",
+    "args": [
+     7
+    ]
+   },
+   "text": {
+    "en": "Saturn looks at your 7th house, which tradition links with delay or a need for patience in marriage",
+    "ta": "சனி 7-ஆம் வீட்டைப் பார்க்கிறது; மரபு இதைத் திருமணத்தில் தாமதம் அல்லது பொறுமை தேவை என்பதுடன் இணைக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-009",
+   "area": "relationships",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "planet_dignity_in",
+    "args": [
+     "Venus",
+     [
+      "own",
+      "exalted",
+      "moolatrikona"
+     ]
+    ]
+   },
+   "text": {
+    "en": "Venus, the planet of marriage and partnership, is in a strong position",
+    "ta": "திருமணம், கூட்டுறவின் காரகனான சுக்கிரன் வலுவான நிலையில் உள்ளது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-010",
+   "area": "relationships",
+   "polarity": "against",
+   "weight": 1,
+   "when": {
+    "op": "planet_dignity_in",
+    "args": [
+     "Venus",
+     [
+      "debilitated"
+     ]
+    ]
+   },
+   "text": {
+    "en": "Venus, the planet of marriage and partnership, is in a weaker position (debilitated)",
+    "ta": "திருமணம், கூட்டுறவின் காரகனான சுக்கிரன் பலவீனமான நிலையில் (நீசம்) உள்ளது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-011",
+   "area": "relationships",
+   "polarity": "against",
+   "weight": 1,
+   "when": {
+    "op": "planet_in_houses",
+    "args": [
+     "Venus",
+     [
+      6,
+      8,
+      12
+     ]
+    ]
+   },
+   "text": {
+    "en": "Venus, the planet of marriage, sits in house {h}, a house that asks for care",
+    "ta": "திருமணக் காரகனான சுக்கிரன் {h}-ஆம் வீட்டில் இருக்கிறது; இது கவனம் தேவைப்படும் வீடு"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-012",
+   "area": "relationships",
+   "polarity": "for",
+   "weight": 1,
+   "when": {
+    "op": "d9_strong",
+    "args": [
+     "Venus"
+    ]
+   },
+   "text": {
+    "en": "Venus is in its own or exalted sign in the Navamsa chart, which tradition reads as strength for marriage",
+    "ta": "நவாம்சத்தில் சுக்கிரன் சொந்த அல்லது உச்ச ராசியில் உள்ளது; மரபு இதைத் திருமண வலிமையாகப் படிக்கிறது"
+   },
+   "source": {
+    "work": "Classical house and planet significations (Parashari tradition)",
+    "locator": "",
+    "checked": false,
+    "note": "Common teaching. Source and wording to be confirmed by the reviewer."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-013",
+   "area": "relationships",
+   "polarity": "against",
+   "weight": 1,
+   "when": {
+    "op": "dosham_status_in",
+    "args": [
+     [
+      "present"
+     ]
+    ]
+   },
+   "text": {
+    "en": "Sevvai dosham is present with no traditional reduction (see Yogas & Doshas)",
+    "ta": "செவ்வாய் தோஷம் உள்ளது; பாரம்பரியக் குறைப்புக் காரணி எதுவும் இல்லை (யோகம் & தோஷம் பகுதியைப் பார்க்கவும்)"
+   },
+   "source": {
+    "work": "Common Tamil and South Indian practice for marriage matching",
+    "locator": "",
+    "checked": false,
+    "note": "Practice varies between families and astrologers. Reviewer to settle which version Tara follows."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  },
+  {
+   "id": "MAR-014",
+   "area": "relationships",
+   "polarity": "theme",
+   "weight": 0,
+   "when": {
+    "op": "dosham_status_in",
+    "args": [
+     [
+      "reduced"
+     ]
+    ]
+   },
+   "text": {
+    "en": "Sevvai dosham is present, but a traditional reduction applies (see Yogas & Doshas)",
+    "ta": "செவ்வாய் தோஷம் உள்ளது; ஆனால் ஒரு பாரம்பரியக் குறைப்புக் காரணி பொருந்துகிறது (யோகம் & தோஷம் பகுதியைப் பார்க்கவும்)"
+   },
+   "source": {
+    "work": "Common Tamil and South Indian practice for marriage matching",
+    "locator": "",
+    "checked": false,
+    "note": "Practice varies between families and astrologers. Reviewer to settle which version Tara follows."
+   },
+   "status": "draft",
+   "reviewer": null,
+   "approved_on": null
+  }
+ ]
+}

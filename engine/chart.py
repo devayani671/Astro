@@ -1,12 +1,14 @@
 """Birth details in, complete JSON-ready chart facts out."""
 
+import rulebook
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from . import ephemeris
+from . import ephemeris, panchangam
 from .constants import PLANETS, PLANETS_TA, SIGNS, SIGNS_TA
 from .dasha import YEAR_DAYS, vimshottari
+from .yogas import sevvai_dosham, yogas
 from .zodiac import (dasamsa_index, dignity, nakshatra, navamsa_index,
                      sign_index)
 
@@ -97,7 +99,7 @@ def compute_chart(birth: BirthDetails, node: str = "mean") -> dict:
         return out
 
     birth_utc = moment.astimezone(timezone.utc)
-    return {
+    chart = {
         "settings": {"zodiac": "sidereal", "ayanamsa": "Lahiri",
                      "ayanamsa_degrees": round(ephemeris.ayanamsa(jd), 6),
                      "houses": "whole sign", "node": node,
@@ -111,4 +113,10 @@ def compute_chart(birth: BirthDetails, node: str = "mean") -> dict:
         "dashas": [dated(p) for p in
                    vimshottari(positions["Moon"][0], birth_utc)],
         "birth_time": _time_sensitivity(birth, moment),
+        "panchangam": panchangam.with_uncertainty(
+            moment, birth.latitude, birth.longitude, birth.uncertainty_minutes),
     }
+    chart["doshas"] = {"sevvai": sevvai_dosham(chart)}
+    chart["yogas"] = yogas(chart)
+    chart["rulebook"] = rulebook.evaluate(chart)
+    return chart

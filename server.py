@@ -15,7 +15,8 @@ from pydantic import BaseModel, Field
 
 import places
 import readings
-from engine import BirthDetails, compute_chart
+import readings_porutham
+from engine import BirthDetails, compute_chart, porutham
 from engine.constants import (NAKSHATRAS, NAKSHATRAS_TA, PLANETS_TA, SIGNS,
                               SIGNS_TA)
 
@@ -91,6 +92,27 @@ def chart(request: ChartRequest) -> dict:
     return {"certainty": request.certainty, **result,
             "plain": readings.explain(result, request.certainty, now),
             "plain_ta": readings.explain(result, request.certainty, now, "ta")}
+
+
+class MatchRequest(BaseModel):
+    bride: ChartRequest
+    groom: ChartRequest
+
+
+# Names are not sent: the page adds them, so they stay in the browser.
+@app.post("/api/match")
+def match_charts(request: MatchRequest) -> dict:
+    charts = []
+    for role, person in (("bride", request.bride), ("groom", request.groom)):
+        try:
+            charts.append(calculate(person)[0])
+        except HTTPException as error:
+            who = "மணமகள் / bride" if role == "bride" else "மணமகன் / groom"
+            raise HTTPException(error.status_code, f"{who}: {error.detail}")
+    result = porutham.match(*charts)
+    return {"result": result,
+            "plain": readings_porutham.render(result, {}, "en"),
+            "plain_ta": readings_porutham.render(result, {}, "ta")}
 
 
 @app.post("/api/ask")
