@@ -14,12 +14,12 @@
 
   const open = make("button", { type: "button", className: "sg-open" });
   open.innerHTML = icon + "<span></span>";
-  // a small × beside the button hides it for the rest of this visit
+  // a small × beside the button tucks it away on this page; it is back at the bottom right
+  // on the next page, after a reload, or once the suggestion box is closed
   const hide = make("button", { type: "button", className: "sg-hide" }, "×");
   const dock = make("div", { className: "sg-dock" }, open, hide);
-  const hidden = () => { try { return sessionStorage.getItem("aj.sg-hide") === "1"; } catch { return false; } };
-  dock.hidden = hidden();
-  hide.onclick = () => { dock.hidden = true; try { sessionStorage.setItem("aj.sg-hide", "1"); } catch {} };
+  hide.onclick = () => { dock.hidden = true; };
+  addEventListener("hashchange", () => { if (panel.hidden) dock.hidden = false; });
   const panel = make("div", { className: "sg-panel", hidden: true, role: "dialog" });
   panel.setAttribute("aria-modal", "false");
   document.body.append(dock, panel);
@@ -33,7 +33,7 @@
   label();
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  function close() { panel.hidden = true; dock.hidden = hidden(); if (!dock.hidden) open.focus(); }
+  function close() { panel.hidden = true; dock.hidden = false; open.focus(); }
 
   function show() {
     const box = make("textarea", { maxLength: 1000, rows: 4,
