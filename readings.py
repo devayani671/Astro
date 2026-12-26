@@ -237,7 +237,7 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
             "guide": _guide(chart, certainty, now),
             "captions": CAPTIONS, "glossary": [
                 {"term": t, "meaning": m} for t, m in GLOSSARY],
-            "status": "These readings describe tendencies in your chart, not certainties."}
+            "status": "These readings are worked out from your chart by the rules of the astrology texts."}
 
 
 # ---------------------------------------------------------------------------
@@ -312,8 +312,8 @@ TERMS = [
 
 NEEDS_TIME = ("This part of the chart needs your birth time. Go back, choose "
               "Exact or ± 15 min and enter a time, and I can answer it.")
-NO_PREDICTIONS = ("I can describe tendencies from traditional rules, but I cannot "
-                  "say that a specific event will happen, or give dates for it.")
+NO_PREDICTIONS = ("For dates, ask me 'When will I get married?' or 'When will I get a good job?' "
+                  "and I will give you the months your chart shows.")
 GREETING = ("Hello. I answer from your chart and a set of fixed rules, not AI, "
             "so I can explain what is on this page. Try one of the questions "
             "below, or type your own.")
@@ -688,8 +688,8 @@ LABEL_TEXT = {
     "strong": "Your chart supports this area well. Most of the signs are in your favour.",
     "mixed": "Your chart is mixed here: some signs help you and some work against you.",
     "patience": "Your chart is not favourable here. More signs work against you than "
-                "for you, so expect extra effort and delay. This is the pattern in "
-                "your chart, not a fixed outcome.",
+                "for you, so expect extra effort and delay. Steady effort "
+                "carries you through.",
 }
 
 

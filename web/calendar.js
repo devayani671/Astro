@@ -91,8 +91,8 @@ function renderCalendar() {
     el("h3", { className: "cal-grid-title" }, T("எல்லா மாதங்களும் ஒரே பார்வையில்", "All months at a glance"), legend),
     el("div", { className: "cal-wrap" }, el("table", { className: "cal" }, el("thead", {}, head), el("tbody", {}, ...rows))),
     el("p", { className: "note status" }, T(
-      `இவை ஜோதிடக் கால விதிகளின்படி கணித்தவை (தொகுப்பு ${cal.library_version}). ஒவ்வொரு மாதத்தையும் அதன் நடு நாளை வைத்துக் கணக்கிட்டிருக்கிறோம். உங்கள் ஜாதகம் எந்தப் பக்கம் சாய்கிறது என்பதை இவை காட்டுகின்றன; நடக்கப்போவதை உறுதியாகச் சொல்பவை அல்ல.`,
-      `These ratings come from timing rules (set ${cal.library_version}). Each month is worked out for its middle day. They show what your chart points to, not what will certainly happen.`)));
+      `இவை ஜோதிடக் கால விதிகளின்படி கணித்தவை (தொகுப்பு ${cal.library_version}). ஒவ்வொரு மாதத்தையும் அதன் நடு நாளை வைத்துக் கணக்கிட்டிருக்கிறோம்.`,
+      `These ratings come from timing rules (set ${cal.library_version}). Each month is worked out for its middle day.`)));
   const strip = box.querySelector(".tl-scroll");
   if (strip) strip.scrollLeft = scroll;
   if (calPick.pop) calPopup(cal);

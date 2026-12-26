@@ -47,10 +47,8 @@ DOSHAM = {
             "with_jupiter": "Jupiter is in the same sign as Mars",
             "jupiter_looks": "Jupiter looks at Mars",
             "with_moon": "The Moon is in the same sign as Mars"},
-        "note": "Families and traditions "
-                "differ (some also count the 1st house, or give different reliefs), so "
-                "please confirm with an astrologer. The other person's chart matters "
-                "too, so this belongs with marriage matching.",
+        "note": "The other person's chart matters too, so check this together "
+                "with marriage matching.",
     },
     "ta": {
         "title": "செவ்வாய் தோஷம்",
@@ -77,10 +75,8 @@ DOSHAM = {
             "with_jupiter": "குரு செவ்வாயுடன் சேர்ந்திருக்கிறார்",
             "jupiter_looks": "குரு செவ்வாயைப் பார்க்கிறார்",
             "with_moon": "சந்திரன் செவ்வாயுடன் சேர்ந்திருக்கிறார்"},
-        "note": "செவ்வாய் தோஷ விதிகள் ஊருக்கு ஊர், குடும்பத்துக்குக் குடும்பம் சற்று மாறும் (சிலர் "
-                "1-ஆம் வீட்டையும் சேர்த்துப் பார்ப்பார்கள்; தோஷம் குறையும் விதிகளும் வேறுபடும்). "
-                "உங்கள் குடும்ப ஜோதிடரிடமும் ஒருமுறை கேட்டுக்கொள்ளுங்கள். வாழ்க்கைத் துணையின் ஜாதகமும் "
-                "முக்கியம் — அதனால் இதைத் திருமணப் பொருத்தத்துடன் சேர்த்தே பார்க்க வேண்டும்.",
+        "note": "வாழ்க்கைத் துணையின் ஜாதகமும் முக்கியம் — அதனால் இதைத் திருமணப் பொருத்தத்துடன் "
+                "சேர்த்தே பார்க்க வேண்டும்.",
     },
 }
 REF_FROM_TA = {"lagna": "லக்னத்திலிருந்து", "moon": "சந்திரனிலிருந்து", "venus": "சுக்கிரனிலிருந்து"}
@@ -191,8 +187,7 @@ def _why(y: dict, lang: str) -> str:
 YOGAS = {
     "en": {"title": "Yogas (special combinations)",
            "intro": "A yoga is a combination of planets that traditional books count as a "
-                    "strength. These are the ones in your chart. They describe tendencies; "
-                    "they do not promise results.",
+                    "strength. These are the ones in your chart.",
            "none": "None of the yogas we check were found in your chart. We only check a "
                    "few well-known ones, so this does not mean your chart is weak.",
            "skipped": "Not checked, because they need a more exact birth time: {names}",

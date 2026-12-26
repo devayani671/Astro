@@ -142,7 +142,7 @@ def test_chat_admits_when_it_does_not_understand():
 def test_chat_gives_dates_for_life_events_but_not_for_vague_questions():
     for q in ("Will I be rich?", "when will I get a job"):
         assert "Straight answer" in ask(q)["answer"], q
-    assert "cannot say that a specific event" in ask("is 2027 a good year")["answer"]
+    assert "For dates, ask me" in ask("is 2027 a good year")["answer"]
 
 
 def test_chat_without_a_birth_time():

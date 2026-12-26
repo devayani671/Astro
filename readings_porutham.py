@@ -29,25 +29,25 @@ CRITICAL = ("rajju", "vedha")
 NOTES = {
     "en": {
         ("rajju", True): "This is the most important check, and it is fine.",
-        ("rajju", False): "This is the most important check and it does not match. Many families treat this seriously. Talk to your astrologer before going ahead.",
+        ("rajju", False): "This is the most important check and it does not match. Many families treat this seriously.",
         ("vedha", True): "This is also a key check, and nothing blocks it.",
-        ("vedha", False): "This is a key check and it does not match. Many families treat this seriously. Talk to your astrologer before going ahead.",
-        ("gana", False): "Temperaments may differ. Some astrologers accept this when the other checks are good. Ask your astrologer.",
+        ("vedha", False): "This is a key check and it does not match. Many families treat this seriously.",
+        ("gana", False): "Temperaments may differ. When the other checks are good, this is not usually treated as a big flaw.",
         ("mahendra", False): "This is a supporting check. A miss on this alone is not usually treated as a big flaw.",
         ("rasi_adhipati", False): "Enmity between the ruling planets can show a different outlook on life. Read it together with the other checks.",
         ("vasya", False): "This is a supporting check. A miss on this alone is not usually treated as a big flaw.",
-        "default": "Ask your astrologer how much weight to give this.",
+        "default": "Read this together with the other checks.",
     },
     "ta": {
         ("rajju", True): "பொருத்தங்களிலேயே மிக முக்கியமானது இதுதான் — நல்ல செய்தி, இது உங்கள் இருவருக்கும் சரியாகப் பொருந்துகிறது.",
-        ("rajju", False): "பொருத்தங்களிலேயே மிக முக்கியமானது இதுதான்; ஆனால் இது பொருந்தவில்லை. பெரும்பாலான குடும்பங்கள் ரஜ்ஜுவை மிகத் தீவிரமாகப் பார்ப்பார்கள். முடிவெடுக்கும் முன் உங்கள் குடும்ப ஜோதிடரிடம் ஒருமுறை கலந்து பேசுங்கள்.",
+        ("rajju", False): "பொருத்தங்களிலேயே மிக முக்கியமானது இதுதான்; ஆனால் இது பொருந்தவில்லை. பெரும்பாலான குடும்பங்கள் ரஜ்ஜுவை மிகத் தீவிரமாகப் பார்ப்பார்கள்.",
         ("vedha", True): "இதுவும் முக்கியமான பொருத்தம் — இதில் உங்கள் இருவருக்கும் எந்தத் தடையும் இல்லை.",
-        ("vedha", False): "இதுவும் முக்கியமான பொருத்தம்; ஆனால் இது பொருந்தவில்லை. பல குடும்பங்கள் வேதையைத் தீவிரமாகப் பார்ப்பார்கள். முடிவெடுக்கும் முன் உங்கள் குடும்ப ஜோதிடரிடம் கலந்து பேசுங்கள்.",
-        ("gana", False): "இருவரின் குணங்களிலும் கொஞ்சம் வேறுபாடு இருக்கலாம். மற்ற பொருத்தங்கள் நன்றாக இருந்தால் பல ஜோதிடர்கள் இதைப் பெரிதாக எடுக்க மாட்டார்கள். உங்கள் ஜோதிடரிடம் கேட்டுக்கொள்ளுங்கள்.",
+        ("vedha", False): "இதுவும் முக்கியமான பொருத்தம்; ஆனால் இது பொருந்தவில்லை. பல குடும்பங்கள் வேதையைத் தீவிரமாகப் பார்ப்பார்கள்.",
+        ("gana", False): "இருவரின் குணங்களிலும் கொஞ்சம் வேறுபாடு இருக்கலாம். மற்ற பொருத்தங்கள் நன்றாக இருந்தால் இதைப் பெரிதாக எடுக்க வேண்டியதில்லை.",
         ("mahendra", False): "இது ஒரு துணைப் பொருத்தம்தான். இது ஒன்று மட்டும் இல்லை என்பதற்காகக் கவலைப்பட வேண்டாம்; பொதுவாக இதைப் பெரிய குறையாகப் பார்ப்பதில்லை.",
         ("rasi_adhipati", False): "இரு ராசி அதிபதிகளும் பகை என்பதால், சில விஷயங்களில் இருவரின் எண்ணங்களும் வேறுபடலாம். மற்ற பொருத்தங்களுடன் சேர்த்தே இதைப் பாருங்கள்.",
         ("vasya", False): "இது ஒரு துணைப் பொருத்தம்தான்; இது மட்டும் இல்லாததைப் பெரிதாக எடுக்க வேண்டியதில்லை.",
-        "default": "இதற்கு எவ்வளவு முக்கியத்துவம் கொடுக்கலாம் என்று உங்கள் ஜோதிடரிடம் கேட்டுக்கொள்ளுங்கள்.",
+        "default": "மற்ற பொருத்தங்களுடன் சேர்த்தே இதைப் பாருங்கள்.",
     },
 }
 HEADLINE = {
@@ -59,12 +59,12 @@ HEADLINE = {
 GRADE = {
     "en": {"best": ("Best match", "This marriage can proceed."),
            "fair": ("Fair match", "This marriage can proceed."),
-           "acceptable": ("Acceptable match", "This marriage can proceed, after your astrologer checks the misses."),
+           "acceptable": ("Acceptable match", "This marriage can proceed; keep the checks that do not match in mind."),
            "not_acceptable": ("Not acceptable", "This marriage should not proceed on these poruthams."),
            "unknown": ("Cannot say yet", "We cannot say whether this marriage can proceed.")},
     "ta": {"best": ("மிகச் சிறந்த பொருத்தம்", "தாராளமாக இந்தத் திருமணத்தைப் பேசி முடிக்கலாம்."),
            "fair": ("நல்ல பொருத்தம்", "இந்தத் திருமணத்தைப் பேசி முடிக்கலாம்."),
-           "acceptable": ("ஏற்கக்கூடிய பொருத்தம்", "பொருந்தாதவற்றை ஜோதிடரிடம் ஒருமுறை காட்டிவிட்டு, இந்தத் திருமணத்தைப் பேசலாம்."),
+           "acceptable": ("ஏற்கக்கூடிய பொருத்தம்", "பொருந்தாதவற்றைக் கவனத்தில் வைத்து, இந்தத் திருமணத்தைப் பேசலாம்."),
            "not_acceptable": ("பொருத்தம் இல்லை", "இந்தப் பொருத்தங்களின்படி, இந்தத் திருமணத்தைத் தொடர வேண்டாம் என்றே சொல்ல வேண்டியிருக்கிறது."),
            "unknown": ("இப்போது சொல்ல முடியாது", "இந்தத் திருமணத்தைத் தொடரலாமா என்று இப்போதைக்குச் சொல்ல முடியவில்லை.")},
 }
@@ -95,12 +95,12 @@ SUMMARY = {
            "critical_bad": "{names} do not match, and these are the two most important checks.",
            "critical_unknown": "Rajju and Vedha, the two most important checks, cannot be checked yet.",
            "others_bad": "{names} do not match.", "others_ok": "All the other checks match.",
-           "ask": "Ask your astrologer for the final decision.", "join": " and "},
+           "join": " and "},
     "ta": {"critical_ok": "மிக முக்கியமான ரஜ்ஜுவும் வேதையும் உங்கள் இருவருக்கும் நன்றாகப் பொருந்துகின்றன.",
            "critical_bad": "மிக முக்கியமான பொருத்தமான {names} பொருந்தவில்லை.",
            "critical_unknown": "மிக முக்கியமான ரஜ்ஜு, வேதையை இப்போதைக்குப் பார்க்க முடியவில்லை.",
            "others_bad": "{names} பொருந்தவில்லை.", "others_ok": "மற்ற எல்லாப் பொருத்தங்களும் பொருந்துகின்றன.",
-           "ask": "இறுதி முடிவை எடுக்கும் முன் உங்கள் குடும்ப ஜோதிடரிடமும் ஒருமுறை கலந்து பேசுங்கள்.", "join": ", "},
+           "join": ", "},
 }
 
 GANA = {"deva": ("Deva (gentle)", "தேவ (சாந்தம்)"),
@@ -194,14 +194,14 @@ NEEDS = {"dina": "star", "gana": "star", "mahendra": "star", "stree_deergha": "s
 VERDICT = {
     "en": {
         "good": ("Advised: good match", "{n} of 10 Poruthams match, and the two most important ones, Rajju and Vedha, are fine."),
-        "acceptable": ("Acceptable: can go ahead, but check the misses", "{n} of 10 Poruthams match, and Rajju and Vedha are fine. Many families accept this. Ask your astrologer about the ones that do not match."),
-        "needs_review": ("Not advised on these poruthams", "{n} of 10 Poruthams match. Either too few match, or one of the two most important ones (Rajju or Vedha) does not. On these poruthams alone, we do not advise this marriage. Do not decide on this result alone; ask your astrologer."),
+        "acceptable": ("Acceptable: can go ahead, but check the misses", "{n} of 10 Poruthams match, and Rajju and Vedha are fine. Many families accept this."),
+        "needs_review": ("Not advised on these poruthams", "{n} of 10 Poruthams match. Either too few match, or one of the two most important ones (Rajju or Vedha) does not. On these poruthams, we do not advise this marriage."),
         "incomplete": ("Cannot say yet", "{n} of 10 Poruthams match so far. The rest cannot be checked because one birth time is not exact enough to know the Moon's star or sign. Enter the exact birth time to finish."),
     },
     "ta": {
         "good": ("நல்ல பொருத்தம் — தாராளமாகப் பேசலாம்", "10 பொருத்தங்களில் {n} உங்கள் இருவருக்கும் பொருந்துகின்றன. மிக முக்கியமான ரஜ்ஜுவும் வேதையும் சரியாக இருக்கின்றன."),
-        "acceptable": ("ஏற்கலாம் — சில குறைகளைப் பாருங்கள்", "10 பொருத்தங்களில் {n} உங்கள் இருவருக்கும் பொருந்துகின்றன; ரஜ்ஜுவும் வேதையும் சரியாக இருக்கின்றன. பல குடும்பங்கள் இப்படிப்பட்ட பொருத்தத்தை ஏற்றுக்கொள்வார்கள். பொருந்தாதவற்றைப் பற்றி உங்கள் ஜோதிடரிடம் ஒருமுறை கேட்டுக்கொள்ளுங்கள்."),
-        "needs_review": ("இந்தப் பொருத்தங்களின்படி சரியாக அமையவில்லை", "10 பொருத்தங்களில் {n} மட்டுமே பொருந்துகின்றன. போதுமான பொருத்தங்கள் இல்லை, அல்லது மிக முக்கியமான ரஜ்ஜு, வேதையில் ஒன்று பொருந்தவில்லை. நேர்மையாகச் சொன்னால், இந்தப் பொருத்தங்களின்படி இந்தத் திருமணத்தைப் பரிந்துரைக்க முடியாது. இருந்தாலும் இதை மட்டும் வைத்து முடிவெடுக்காமல், உங்கள் ஜோதிடரிடம் முழு ஜாதகத்தையும் காட்டிக் கேளுங்கள்."),
+        "acceptable": ("ஏற்கலாம் — சில குறைகளைப் பாருங்கள்", "10 பொருத்தங்களில் {n} உங்கள் இருவருக்கும் பொருந்துகின்றன; ரஜ்ஜுவும் வேதையும் சரியாக இருக்கின்றன. பல குடும்பங்கள் இப்படிப்பட்ட பொருத்தத்தை ஏற்றுக்கொள்வார்கள்."),
+        "needs_review": ("இந்தப் பொருத்தங்களின்படி சரியாக அமையவில்லை", "10 பொருத்தங்களில் {n} மட்டுமே பொருந்துகின்றன. போதுமான பொருத்தங்கள் இல்லை, அல்லது மிக முக்கியமான ரஜ்ஜு, வேதையில் ஒன்று பொருந்தவில்லை. நேர்மையாகச் சொன்னால், இந்தப் பொருத்தங்களின்படி இந்தத் திருமணத்தைப் பரிந்துரைக்க முடியாது."),
         "incomplete": ("இப்போது சொல்ல முடியாது", "இதுவரை பார்த்ததில் 10 பொருத்தங்களில் {n} பொருந்துகின்றன. மீதியைப் பார்க்க முடியவில்லை — ஒருவரின் பிறந்த நேரம் அவரது நட்சத்திரத்தையோ ராசியையோ உறுதியாகச் சொல்லுமளவுக்குத் துல்லியமாக இல்லை. சரியான நேரத்தைக் கொடுத்தால் முழுமையாகப் பார்த்துவிடலாம்."),
     },
 }
@@ -210,23 +210,23 @@ SEVVAI = {
     "en": {
         "none": "Neither chart has Sevvai dosham.",
         "balanced": "Both charts have Sevvai dosham (full or reduced). Tradition says the two balance each other.",
-        "bride_only": "Only the bride's chart has Sevvai dosham. Tradition treats this as a real concern in marriage matching. Please talk to your astrologer.",
-        "groom_only": "Only the groom's chart has Sevvai dosham. Tradition treats this as a real concern in marriage matching. Please talk to your astrologer.",
+        "bride_only": "Only the bride's chart has Sevvai dosham. Tradition treats this as a real concern in marriage matching.",
+        "groom_only": "Only the groom's chart has Sevvai dosham. Tradition treats this as a real concern in marriage matching.",
         "mild": "Sevvai dosham appears only in a weaker form, so it is a small concern.",
         "unclear": "Cannot say yet: one birth time is not exact enough to check Sevvai dosham fully.",
     },
     "ta": {
         "none": "இரு ஜாதகங்களிலும் செவ்வாய் தோஷம் இல்லை.",
         "balanced": "இருவர் ஜாதகத்திலும் செவ்வாய் தோஷம் இருக்கிறது. நல்ல செய்தி — மரபுப்படி தோஷத்துக்குத் தோஷம் சமமாகி, ஒன்றையொன்று சரிசெய்துவிடும்.",
-        "bride_only": "மணமகள் ஜாதகத்தில் மட்டும் செவ்வாய் தோஷம் இருக்கிறது. திருமணப் பொருத்தத்தில் மரபு இதை முக்கியமான குறையாகப் பார்க்கிறது. உங்கள் ஜோதிடரிடம் கலந்து பேசுங்கள்.",
-        "groom_only": "மணமகன் ஜாதகத்தில் மட்டும் செவ்வாய் தோஷம் இருக்கிறது. திருமணப் பொருத்தத்தில் மரபு இதை முக்கியமான குறையாகப் பார்க்கிறது. உங்கள் ஜோதிடரிடம் கலந்து பேசுங்கள்.",
+        "bride_only": "மணமகள் ஜாதகத்தில் மட்டும் செவ்வாய் தோஷம் இருக்கிறது. திருமணப் பொருத்தத்தில் மரபு இதை முக்கியமான குறையாகப் பார்க்கிறது.",
+        "groom_only": "மணமகன் ஜாதகத்தில் மட்டும் செவ்வாய் தோஷம் இருக்கிறது. திருமணப் பொருத்தத்தில் மரபு இதை முக்கியமான குறையாகப் பார்க்கிறது.",
         "mild": "செவ்வாய் தோஷம் இருந்தாலும் அதன் வீரியம் குறைவு; அதனால் பெரிதாகக் கவலைப்பட வேண்டாம்.",
         "unclear": "இப்போதைக்குச் சொல்ல முடியவில்லை: ஒருவரின் பிறந்த நேரம் துல்லியமாக இல்லாததால், செவ்வாய் தோஷத்தை முழுமையாகப் பார்க்க முடியவில்லை.",
     },
 }
 STATUS = {
-    "en": "These are the commonly taught rules of the Tamil method. Schools differ on some of them. Use this as guidance, and ask your astrologer for the final decision.",
-    "ta": "இவை தமிழ் முறையில் பொதுவாகப் பின்பற்றப்படும் பொருத்த விதிகள். சில விதிகள் ஊருக்கு ஊர், ஜோதிடருக்கு ஜோதிடர் சற்று மாறும். இதை ஒரு வழிகாட்டியாக எடுத்துக்கொள்ளுங்கள்; இறுதி முடிவை உங்கள் குடும்ப ஜோதிடரிடம் கேட்டு எடுங்கள்.",
+    "en": "These are the ten poruthams as the Tamil method checks them.",
+    "ta": "இவை தமிழ் முறைப்படி பார்க்கப்படும் பத்துப் பொருத்தங்கள்.",
 }
 ROLES = {"en": {"bride": "Bride", "groom": "Groom"}, "ta": {"bride": "மணமகள்", "groom": "மணமகன்"}}
 
@@ -280,7 +280,7 @@ def _summary(items: list, sevvai_text: str, lang: str) -> str:
     others = [i["short"] for i in items if i["ok"] is False and not i["critical"]]
     listed = (", ".join(others[:-1]) + t["join"] + others[-1]) if len(others) > 1 and lang == "en" else ", ".join(others)
     parts.append(t["others_bad"].format(names=listed) if others else t["others_ok"])
-    parts += [sevvai_text, t["ask"]]
+    parts.append(sevvai_text)
     return " ".join(parts)
 
 

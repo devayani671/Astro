@@ -342,8 +342,6 @@ def day_answer(charts, now, event, lang):
                      else f"Only windows up to age {d['max_age']} are looked at.")
     lines.append("பிறந்த நேரம் தெரிந்தால், இதை இன்னும் துல்லியமாக, சில மாதங்களுக்குள் சொல்ல முடியும்." if ta
                  else "With your birth time, this can be narrowed to a few months.")
-    lines.append("இவை ஜோதிட நூல்கள் சொல்லும் சாதகமான காலங்கள்; உறுதி அல்ல." if ta
-                 else "These are the favourable times astrology texts point to, not certainties.")
     why = ("விம்சோத்தரி தசை புக்தி · பிறந்த நாள் முழுவதற்குமான கணக்கு · சந்திர லக்னம் · குருப் பெயர்ச்சி" if ta
            else "Vimshottari dasha · worked out across the whole birth day · counted from the Moon sign · Jupiter transit")
     return {"answer": "\n".join(lines), "why": why, "topic": f"when:{event}", "needs_time": True}
@@ -413,13 +411,13 @@ def follow_up(chart, certainty, now, topic, question, lang, day_charts=None) -> 
             lines.append(f"அப்படியென்றால் கருத்தரிப்பு ஏறக்குறைய {c_span} காலத்தில் இருக்கலாம் (பிறப்புக்கு சுமார் 9 மாதங்கள் முன்பு).")
             if best:
                 lines.append(f"மிகச் சிறந்த பிறப்புக் காலம் {best}; அதற்கேற்ற கருத்தரிப்பு அதற்கு 9 மாதங்கள் முன்பு.")
-            lines.append("இது ஜாதகம் காட்டும் போக்கு மட்டுமே; உடல்நலம் சார்ந்த முடிவுகளுக்கு மருத்துவரின் ஆலோசனையே முதன்மை.")
+            lines.append("உடல்நலம் சார்ந்த முடிவுகளுக்கு மருத்துவரின் ஆலோசனையைப் பின்பற்றுங்கள்.")
         else:
             lines = [f"Good question. The texts time the child's arrival: {span}."]
             lines.append(f"So conception would be roughly {c_span} (about 9 months before the birth).")
             if best:
                 lines.append(f"The best birth months are {best}; conception about 9 months before that.")
-            lines.append("This is a tendency from the chart only; for health decisions, your doctor's advice comes first.")
+            lines.append("For health decisions, follow your doctor's advice.")
     elif kind == "gender":
         lines = (["உண்மையைச் சொல்கிறேன்: குழந்தை ஆணா பெண்ணா என்று நான் சொல்வதில்லை. ஜாதகத்தால் இதை நம்பகமாகச் சொல்ல முடியாது; "
                   "இந்தியாவில் கருவின் பாலினத்தைக் கண்டறிவது சட்டப்படி குற்றமும் கூட.",
@@ -451,16 +449,13 @@ def follow_up(chart, certainty, now, topic, question, lang, day_charts=None) -> 
         lines.append("விதி: ஒரு விஷயம், அதன் வீட்டு அதிபதி, அந்த வீட்டில் இருக்கும் கிரகம் அல்லது அதன் காரகர் — இவர்களின் புக்தியில் நடக்கும் என்று ஜோதிட நூல்கள் சொல்கின்றன. குரு பார்க்கும் மாதங்கள் மிகச் சிறந்தவை."
                      if ta else "The rule: an event comes in the sub-period of its house lord, a planet in that house, or its karaka. Months when Jupiter supports are the best.")
     elif kind == "sure":
-        lines = (["உண்மையைச் சொல்கிறேன்: 100% உறுதி என்று எந்த ஜோதிடரும் சொல்ல முடியாது.",
-                  f"உங்கள் ஜாதகத்தில் இதற்கான {'வலுவான' if w['strong'] else 'நல்ல'} காலம் {span}. முயற்சியும் சூழ்நிலையும் சேர்ந்தால் வாய்ப்பு அதிகம்."]
-                 if ta else ["Honestly, no astrologer can promise 100%.",
-                             f"Your chart shows a {'strong' if w['strong'] else 'good'} window: {span}. With effort and the right circumstances, the chances are good."])
+        lines = ([f"உங்கள் ஜாதகம் தெளிவாகக் காட்டும் {'வலுவான' if w['strong'] else 'நல்ல'} காலம் இது: {span}.",
+                  "ஜோதிட நூல்கள் இந்த அமைப்பை இதற்குரிய காலமாகக் குறிக்கின்றன; இந்தக் காலத்தில் முழு முயற்சியுடன் செயல்படுங்கள்."]
+                 if ta else [f"Your chart clearly points to a {'strong' if w['strong'] else 'good'} window: {span}.",
+                             "The astrology texts mark this as the time for it; put your full effort in during these months."])
     else:
-        lines = ([f"இந்தக் கேள்விக்கு என் விதிகளால் துல்லியமாகப் பதில் சொல்ல முடியாது. ஆனால் உங்கள் ஜாதகம் காட்டும் காலம்: {span}."
-                  + (f" அதில் சிறந்த மாதங்கள்: {best}." if best else ""),
-                  "இன்னும் விரிவாக அறிய, உங்கள் குடும்ப ஜோதிடரிடமும் கேட்டுப் பாருங்கள்."]
-                 if ta else [f"My rules cannot answer that exactly, but the window your chart shows is {span}." + (f" Best months: {best}." if best else ""),
-                             "For more detail, also ask your family astrologer."])
+        lines = ([f"உங்கள் ஜாதகம் காட்டும் காலம்: {span}." + (f" அதில் சிறந்த மாதங்கள்: {best}." if best else "")]
+                 if ta else [f"The window your chart shows is {span}." + (f" Best months: {best}." if best else "")])
     return {"answer": "\n".join(lines), "why": None, "topic": topic}
 
 
@@ -479,10 +474,10 @@ def _day_follow_up(charts, now, event, question, lang, topic):
             return (t.year, t.month)
         text = ([f"நல்ல கேள்வி. ஜோதிட நூல்கள் குறிப்பது குழந்தை பிறக்கும் காலத்தை: {_range(a, b, fmt)}.",
                  f"அப்படியென்றால் கருத்தரிப்பு ஏறக்குறைய {_range(back(a), back(b), fmt)} காலத்தில் இருக்கலாம் (பிறப்புக்கு சுமார் 9 மாதங்கள் முன்பு).",
-                 "இது ஜாதகம் காட்டும் போக்கு மட்டுமே; உடல்நலம் சார்ந்த முடிவுகளுக்கு மருத்துவரின் ஆலோசனையே முதன்மை."] if ta else
+                 "உடல்நலம் சார்ந்த முடிவுகளுக்கு மருத்துவரின் ஆலோசனையைப் பின்பற்றுங்கள்."] if ta else
                 [f"Good question. The texts time the child's arrival: {_range(a, b, fmt)}.",
                  f"So conception would be roughly {_range(back(a), back(b), fmt)} (about 9 months before the birth).",
-                 "This is a tendency from the chart only; for health decisions, your doctor's advice comes first."])
+                 "For health decisions, follow your doctor's advice."])
     else:
         text = ([f"உங்கள் பிறந்த நேரம் தெரியாததால், இதற்கு மேல் துல்லியமாகச் சொல்ல முடியாது. உங்கள் காலம்: {_range(a, b, fmt)}.",
                  "பிறந்த நேரத்தைக் கொடுத்தால், சரியான மாதங்களையும் காரணத்தையும் சொல்ல முடியும்."] if ta else
@@ -532,7 +527,7 @@ def _words_ta(facts, first, stronger, event):
         lines.append(f"{facts['max_age']} வயது வரையிலான காலங்களை மட்டுமே பார்த்தோம்.")
     if facts["by_moon"]:
         lines.append("உங்கள் பிறந்த நேரம் உறுதியாக இல்லாததால், சந்திரன் இருக்கும் ராசியை லக்னமாக வைத்துக் கணித்திருக்கிறோம்.")
-    lines.append("இவை ஜோதிட நூல்கள் சொல்லும் சாதகமான காலங்கள்; உறுதி அல்ல. உங்கள் முயற்சியும் சூழ்நிலையும் சேரும்போதுதான் நடக்கும்.")
+    lines.append("இவை ஜோதிட நூல்கள் சொல்லும் சாதகமான காலங்கள். இந்தக் காலங்களில் முழு முயற்சியுடன் செயல்படுங்கள்.")
     if first is not None and event in MEANS:
         lines.insert(1, MEANS[event]["ta"])
     if t["done"] and first is not None:
@@ -583,8 +578,8 @@ def _words_en(facts, first, stronger, event):
         lines.append(f"Only windows up to age {facts['max_age']} are looked at.")
     if facts["by_moon"]:
         lines.append("Your birth time is not certain, so houses are counted from your Moon sign.")
-    lines.append("These are the favourable times astrology texts point to, not certainties. "
-                 "They work together with your own effort and circumstances.")
+    lines.append("These are the favourable times the astrology texts point to. "
+                 "Put your full effort in during these months.")
     if first is not None and event in MEANS:
         lines.insert(1, MEANS[event]["en"])
     if t["done"] and first is not None:

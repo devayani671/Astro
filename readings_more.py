@@ -85,7 +85,7 @@ def good_now(chart, certainty, now, lang):
             lines.append(f"இப்போது நடப்பது: {ta._dasha_name(this['main'], this['antar'])}.")
         if rating != "good":
             lines.append(f"அடுத்த நல்ல மாதம்: {ym(nxt)}." if nxt else "அடுத்த 12 மாதங்களில் தனியாக நல்ல மாதம் என்று எதுவும் தெரியவில்லை; நிதானமாக முயற்சி செய்யுங்கள்.")
-        lines.append("ஒவ்வொரு மாதத்தையும் 'எதிர்காலப் பலன்' பக்கத்தில் விரிவாகப் பாருங்கள். இவை ஜோதிட நூல்கள் சொல்லும் போக்கு; உறுதி அல்ல.")
+        lines.append("ஒவ்வொரு மாதத்தையும் 'எதிர்காலப் பலன்' பக்கத்தில் விரிவாகப் பாருங்கள்.")
         return {"answer": "\n".join(lines), "why": f"விம்சோத்தரி தசை புக்தி · குரு, சனி பெயர்ச்சி · {cal['library_version']}"}
     head = {"good": "Yes! This month is a good time for you.",
             "steady": "This month is an average time for you: no big rise, no big fall.",
@@ -99,7 +99,7 @@ def good_now(chart, certainty, now, lang):
         lines.append(f"Running period: {this['main']} – {this['antar']}.")
     if rating != "good":
         lines.append(f"Your next good month: {ym(nxt)}." if nxt else "No month in the next 12 stands out as good; keep going steadily.")
-    lines.append("See every month on the Future Forecast page. These are tendencies astrology texts point to, not certainties.")
+    lines.append("See every month on the Future Forecast page.")
     return {"answer": "\n".join(lines), "why": f"Vimshottari dasha · Jupiter and Saturn transits · {cal['library_version']}"}
 
 
@@ -170,7 +170,7 @@ def sade_sati(chart, certainty, now, lang):
                 lines.append(f"அடுத்த {names[k]}: {_span(r['start'], r['end'], lang)}.")
         g = GRAHAS["Saturn"]
         lines.append(f"சனியின் சிரமம் குறைய, ஜோதிட நூல்கள் சொல்லும் பரிகாரம்: {g['deity']['ta']} வழிபாடு, {g['grain']['ta']} தானம்.")
-        lines.append(f"உங்கள் ராசி {rasi}; சனியின் பெயர்ச்சியை அதிலிருந்து எண்ணிப் பார்த்தோம். இவை போக்குகள்; உறுதி அல்ல.")
+        lines.append(f"உங்கள் ராசி {rasi}; சனியின் பெயர்ச்சியை அதிலிருந்து எண்ணிப் பார்த்தோம்.")
         return {"answer": "\n".join(lines), "why": "சனிப் பெயர்ச்சி, ராசியிலிருந்து · பலதீபிகை 26-ஆம் அத்தியாயம்"}
     if current:
         lead = "yes, you are in" if current["kind"] == "sade" else "no Sade Sati now, but you are in"
@@ -186,7 +186,7 @@ def sade_sati(chart, certainty, now, lang):
             lines.append(f"Next {names[k]}: {_span(r['start'], r['end'], lang)}.")
     g = GRAHAS["Saturn"]
     lines.append(f"To ease Saturn, the texts advise worship of {g['deity']['en']} and giving {g['grain']['en']}.")
-    lines.append(f"Counted from your Moon sign, {chart['planets']['Moon']['sign']}. These are tendencies, not certainties.")
+    lines.append(f"Counted from your Moon sign, {chart['planets']['Moon']['sign']}.")
     return {"answer": "\n".join(lines), "why": "Saturn transit from the Moon sign · Phaladeepika ch. 26"}
 
 
@@ -259,7 +259,7 @@ def career(chart, certainty, now, lang):
                  else "Your chart says you are likely to earn away from your home town, or abroad.")
     if by_moon:
         lines.append("Your birth time is not certain, so this is counted from your Moon sign.")
-    lines.append("This is guidance from the texts; your own interest and skill should decide. For timing, ask 'When will I get a good job?'.")
+    lines.append("The texts point to these fields; pick the one that suits your interest and skill. For timing, ask 'When will I get a good job?'.")
     return {"answer": "\n".join(lines), "why": f"10th lord {lord} · navamsa lord {nav_lord} · Phaladeepika ch. 5"}
 
 
