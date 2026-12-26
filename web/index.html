@@ -3,72 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>தாரா · Tara</title>
+<title>AstroJothidam · பாரம்பரிய வேத ஜோதிடம்</title>
+<meta name="description" content="இலவச தமிழ் ஜாதகம், திருமணப் பொருத்தம், ராசிப் பொருத்தம், ராசி பலன், இன்றைய பஞ்சாங்கம், உங்கள் நல்ல காலம் — எளிய தமிழில், காரணத்துடன். Free Tamil horoscope, marriage matching, rasi palan and daily panchangam.">
+<meta name="theme-color" content="#6B0F1A">
+<link rel="canonical" href="%BASE%">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AstroJothidam">
+<meta property="og:title" content="AstroJothidam · பாரம்பரிய வேத ஜோதிடம்">
+<meta property="og:description" content="இலவச தமிழ் ஜாதகம், திருமணப் பொருத்தம், ராசிப் பொருத்தம், ராசி பலன், இன்றைய பஞ்சாங்கம், உங்கள் நல்ல காலம் — எளிய தமிழில், காரணத்துடன்.">
+<meta property="og:url" content="%BASE%">
+<meta property="og:image" content="%BASE%img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ta_IN">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23A4161A' stroke-width='2'%3E%3Cpath d='M20 6C26 13 26 22 20 30 14 22 14 13 20 6Z'/%3E%3Cpath d='M20 30C12 28 7 22 6 14c7 1 12 6 14 16Z'/%3E%3Cpath d='M20 30c8-2 13-8 14-16-7 1-12 6-14 16Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rasi.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="palan.css">
+<link rel="stylesheet" href="temple.css">
+<link rel="stylesheet" href="ads.css">
+<link rel="stylesheet" href="charts.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs><pattern id="kolam" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M16 1 L25 8 L16 15 L7 8 Z" fill="none" stroke="#F2C14E" stroke-width="1.2"/><circle cx="16" cy="8" r="1.6" fill="#F2C14E"/><circle cx="0" cy="8" r="1.4" fill="#F2C14E"/><circle cx="32" cy="8" r="1.4" fill="#F2C14E"/></pattern></defs>
 </svg>
 
-<header>
-  <svg class="kolam" aria-hidden="true"><rect width="100%" height="16" fill="url(#kolam)"/></svg>
-  <div class="bar-inner">
-    <a class="brand" href="#home">
-      <svg width="36" height="36" viewBox="0 0 40 40" stroke-width="1.6" aria-hidden="true"><path d="M20 6C26 13 26 22 20 30 14 22 14 13 20 6Z"/><path d="M20 30C12 28 7 22 6 14c7 1 12 6 14 16Z"/><path d="M20 30c8-2 13-8 14-16-7 1-12 6-14 16Z"/><path d="M6 33h28"/></svg>
-      <b>தாரா</b><i>Tara</i>
-    </a>
-    <nav aria-label="முதன்மை · Main">
-      <a href="#home">முகப்பு</a>
-      <a href="#kundli">ஜாதகம்</a>
-      <a href="#match">பொருத்தம்</a>
-      <a href="#calendar">நாட்காட்டி</a>
+<header class="av-header av-s">
+  <div class="av-bar">
+    <a class="av-logo" href="#home" data-link="home"><svg class="av-lotus" width="60" height="55" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 5C41 16 42 29 32 41C22 29 23 16 32 5z"/><path d="M24 17.5Q19 14.5 14.5 13.5C13.5 27 20 37 32 41.5C44 37 50.5 27 49.5 13.5Q45 14.5 40 17.5"/><path d="M14.5 23.5Q9 22.5 4 24C8 39 19 47.5 32 47.5C45 47.5 56 39 60 24Q55 22.5 49.5 23.5"/><path d="M22 52.5Q32 56 42 52.5"/></svg><span><b>AstroJothidam</b><small data-t="tagline">பாரம்பரிய வேத ஜோதிடம்</small></span></a>
+    <nav class="av-nav" data-label="menu" aria-label="முதன்மை மெனு">
+      <a class="is-current" aria-current="page" href="#home" data-link="home" data-t="home">முகப்பு</a>
+      <a href="#panchangam" data-link="panchangam" data-t="panchangam">பஞ்சாங்கம்</a>
+      <a href="#palan" data-link="palan" data-t="palan">ராசி பலன்</a>
+      <a href="jathagam.html" data-link="horoscope" data-t="horoscope">ஜாதகம்</a>
+      <div class="av-drop">
+        <button type="button" aria-expanded="false" aria-controls="av-menu"><span data-t="match">பொருத்தம்</span><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L7 7L12.5 1.5"/></svg></button>
+        <div class="av-menu" id="av-menu" hidden><a href="thirumana-porutham.html" data-link="marriage" data-t="marriage">திருமணப் பொருத்தம்</a><a href="rasi-porutham.html" data-link="rasi" data-t="rasi">ராசிப் பொருத்தம்</a></div>
+      </div>
+      <a href="naatkaati.html" data-link="calendar" data-t="calendar">நல்ல காலம்</a>
     </nav>
-    <div class="lang" role="group" aria-label="மொழி · Reading language">
-      <button type="button" id="lang-ta" data-lang="ta" aria-pressed="true">தமிழ்</button>
-      <button type="button" id="lang-en" data-lang="en" aria-pressed="false">English</button>
-    </div>
+    <div class="av-lang"><button type="button" lang="ta" data-lang="ta" aria-pressed="true">தமிழ்</button><button type="button" lang="en" data-lang="en" aria-pressed="false">English</button></div>
   </div>
 </header>
 
-<main id="home" class="view home">
-  <div class="intro">
-    <span class="tamil-tag">தமிழ் மரபு · Tamil tradition</span>
-    <h1>காரணத்துடன் சொல்லும் ஜோதிடம்</h1>
-    <p class="script pair-en">Astrology that shows its reasoning.</p>
-    <p class="lead">துல்லியமான ஜாதகம். ஒவ்வொரு பலனுக்கும் காரணம் சொல்லப்படும். அச்சமும் இல்லை, அவசரமும் இல்லை.</p>
-    <p class="sub pair-en">Precise charts. Every reading explained. No fear, no pressure.</p>
-    <ul class="checks"><li>இலவசம்</li><li>பதிவு தேவையில்லை</li><li>விவரங்கள் சேமிக்கப்படுவதில்லை</li></ul>
-    <p class="verified"><b>NASA தரவுடன் சோதிக்கப்பட்டது</b><span>The Sun, Moon and planet positions match NASA's JPL Horizons figures.</span></p>
+<main id="home" class="view home2 av-s">
+<section class="av-hero" data-label="features" aria-label="சேவைகள்">
+  <div class="av-art is-on"><img src="img/hero-marriage.webp" alt="" width="2880" height="640"></div>
+    <div class="av-art"><img src="img/hero-horoscope.webp" alt="" width="2880" height="640"></div>
+    <div class="av-art"><img src="img/hero-rasi.webp" alt="" width="2880" height="640"></div>
+    <div class="av-art av-zodiac"><img src="img/hero-plain.webp" alt="" width="2880" height="640"><svg id="av-good" viewBox="0 0 2880 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+    <div class="av-art av-zodiac"><img src="img/hero-plain.webp" alt="" width="2880" height="640"><svg id="av-wheel" viewBox="0 0 2880 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+    <button type="button" class="av-arrowbtn prev" data-label="prev" aria-label="முந்தைய படம்"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="av-arrowbtn next" data-label="next" aria-label="அடுத்த படம்"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="av-copy">
+    <h1 id="av-title">திருமணப் பொருத்தம்</h1>
+    <div class="av-rule" aria-hidden="true"><svg class="av-lotus" width="44" height="40" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 5C41 16 42 29 32 41C22 29 23 16 32 5z"/><path d="M24 17.5Q19 14.5 14.5 13.5C13.5 27 20 37 32 41.5C44 37 50.5 27 49.5 13.5Q45 14.5 40 17.5"/><path d="M14.5 23.5Q9 22.5 4 24C8 39 19 47.5 32 47.5C45 47.5 56 39 60 24Q55 22.5 49.5 23.5"/><path d="M22 52.5Q32 56 42 52.5"/></svg></div>
+    <strong id="av-sub" class="av-sub">உங்கள் ஜோடி பொருந்துமா?</strong>
+    <p id="av-text">இருவருடைய ஜாதகங்களையும்<br>தமிழ் முறைப்படிப் பொருத்திப் பாருங்கள்.</p>
+    <a class="av-cta" id="av-cta" href="thirumana-porutham.html"><span>பொருத்தம் பாருங்கள்</span><svg class="av-arrow" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9H24M16.5 1.5L24 9L16.5 16.5"/></svg></a>
+    <div class="av-dots"><button type="button" data-label="marriage" aria-label="திருமணப் பொருத்தம்" aria-current=true></button><button type="button" data-label="horoscope" aria-label="ஜாதகம்"></button><button type="button" data-label="rasi" aria-label="ராசிப் பொருத்தம்"></button><button type="button" data-label="calendar" aria-label="நல்ல காலம்"></button><button type="button" data-label="palan" aria-label="ராசி பலன்"></button></div>
   </div>
+</section>
 
-  <div class="home-side">
-    <section class="card match-cta">
-      <h2>திருமணப் பொருத்தம்</h2>
-      <div class="couple-icons" aria-hidden="true">
-        <span class="avatar"><svg width="26" height="26" viewBox="0 0 24 24" stroke-width="1.6"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg><i>மணமகள்</i></span>
-        <span class="link">- - - - ♥ - - - -</span>
-        <span class="avatar"><svg width="26" height="26" viewBox="0 0 24 24" stroke-width="1.6"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg><i>மணமகன்</i></span>
-      </div>
-      <p class="cta-tags"><span>10 பொருத்தங்கள்</span><span>ஒவ்வொன்றுக்கும் காரணம்</span></p>
-      <a class="primary gold" href="#match">பொருத்தம் பார்க்க →</a>
-    </section>
-    <div class="mini-cards">
-      <a class="card mini-card" id="go-kundli" href="#start">
-        <svg class="ico-grid" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="15" y="15" width="14" height="14" fill="#FAE8BF" stroke="none"/><rect x="1.5" y="1.5" width="41" height="41" rx="2" fill="none" stroke="#A4161A" stroke-width="1.8"/><path d="M15 1.5v41M29 1.5v41M1.5 15h41M1.5 29h41" stroke="#A4161A" stroke-width="1.8" fill="none"/></svg>
-        <b>என் ஜாதகம்</b><small>கட்டம், தசை, வாழ்க்கைப் பலன்</small><span>ஜாதகம் பார்க்க →</span>
-      </a>
-      <a class="card mini-card" id="go-calendar" href="#calendar">
-        <svg class="ico-bars" width="104" height="44" viewBox="0 0 104 44" aria-hidden="true" stroke="none"><rect x="2" y="24" width="12" height="7" rx="2" fill="#D9B66B"/><rect x="18" y="14" width="12" height="17" rx="2" fill="#3F7D3F"/><rect x="34" y="4" width="12" height="27" rx="2" fill="#3F7D3F"/><rect x="50" y="34" width="10" height="6" rx="2" fill="#A4161A"/><rect x="62" y="34" width="10" height="6" rx="2" fill="#A4161A"/><rect x="66" y="24" width="12" height="7" rx="2" fill="#D9B66B" transform="translate(8 0)"/><rect x="82" y="12" width="10" height="19" rx="2" fill="#3F7D3F" transform="translate(6 0)"/><rect x="94" y="24" width="10" height="7" rx="2" fill="#D9B66B" transform="translate(0 0)"/><path d="M0 32h104" stroke="#D9B66B" stroke-width="1.5"/></svg>
-        <b>உங்கள் நாட்காட்டி</b><small>எந்த மாதம் நல்லது? தொழில், பணம், திருமணம் · 24 மாதங்கள்</small><span>நல்ல காலம் பார்க்க →</span>
-      </a>
-    </div>
+<!-- TILES -->
+<h2 class="av-services av-wrap"><span data-t="services">எங்கள் சேவைகள்</span><small data-u="services">Our services</small></h2>
+<div class="av-tiles av-wrap">
+  <a class="av-tile is-on" href="thirumana-porutham.html" data-link="marriage"><svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="#D4691A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="38" r="17"/><circle cx="42" cy="38" r="17"/><path d="M32 17.5C24 12 26 5.5 29.5 5.5Q31.5 5.5 32 8Q32.5 5.5 34.5 5.5C38 5.5 40 12 32 17.5z" fill="#F7C35A"/></svg><span><b data-t="marriage">திருமணப் பொருத்தம்</b><small data-u="marriage">Marriage Match</small></span></a>
+  <a class="av-tile" id="go-kundli" href="jathagam.html" data-link="horoscope"><svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="#D4691A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12H52V52H12z" fill="#FBE3AE"/><rect x="5" y="6" width="54" height="7" rx="3.5" fill="#F7C35A"/><rect x="5" y="51" width="54" height="7" rx="3.5" fill="#F7C35A"/><circle cx="32" cy="32" r="6"/><path d="M41.5 32.0L45.0 32.0M38.7 38.7L41.2 41.2M32.0 41.5L32.0 45.0M25.3 38.7L22.8 41.2M22.5 32.0L19.0 32.0M25.3 25.3L22.8 22.8M32.0 22.5L32.0 19.0M38.7 25.3L41.2 22.8"/><path d="M17 19h4M43 19h4M17 45h4M43 45h4"/></svg><span><b data-t="horoscope">ஜாதகம்</b><small data-u="horoscope">Horoscope</small></span></a>
+  <a class="av-tile" href="rasi-porutham.html" data-link="rasi"><svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="#D4691A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#FBE3AE"/><circle cx="32" cy="32" r="19"/><circle cx="32" cy="32" r="7" fill="#F7C35A"/><path d="M51.0 32.0L60.0 32.0M48.5 41.5L56.2 46.0M41.5 48.5L46.0 56.2M32.0 51.0L32.0 60.0M22.5 48.5L18.0 56.2M15.5 41.5L7.8 46.0M13.0 32.0L4.0 32.0M15.5 22.5L7.8 18.0M22.5 15.5L18.0 7.8M32.0 13.0L32.0 4.0M41.5 15.5L46.0 7.8M48.5 22.5L56.2 18.0"/><path d="M39.0 32.0L51.0 32.0M36.9 36.9L45.4 45.4M32.0 39.0L32.0 51.0M27.1 36.9L18.6 45.4M25.0 32.0L13.0 32.0M27.1 27.1L18.6 18.6M32.0 25.0L32.0 13.0M36.9 27.1L45.4 18.6"/></svg><span><b data-t="rasi">ராசிப் பொருத்தம்</b><small data-u="rasi">Rasi Match</small></span></a>
+  <a class="av-tile" href="naatkaati.html" data-link="calendar"><svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="#D4691A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="52" height="47" rx="6" fill="#FFF3DC"/><path d="M6 25V17a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v8z" fill="#F7B545"/><path d="M19 5v11M45 5v11"/><path d="M19 35h4M30 35h4M41 35h4M19 46h4M30 46h4" stroke-width="5" stroke="#E8962E"/></svg><span><b data-t="calendar">நல்ல காலம்</b><small data-u="calendar">Good Times</small></span></a>
+  <a class="av-tile" href="#palan" data-link="palan"><svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="#D4691A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 8A24 24 0 1 0 56 40A19 19 0 0 1 40 8z" fill="#FBE3AE"/><path d="M47 9l2.2 4.8L54 16l-4.8 2.2L47 23l-2.2-4.8L40 16l4.8-2.2z" fill="#F7C35A"/><path d="M56 25l1.2 2.8 2.8 1.2-2.8 1.2L56 33l-1.2-2.8-2.8-1.2 2.8-1.2z"/><circle cx="24" cy="34" r="2.5" fill="#F7C35A"/><circle cx="32" cy="45" r="2" fill="#F7C35A"/></svg><span><b data-t="palan">ராசி பலன்</b><small data-u="palan">Rasi Palan</small></span></a>
+</div>
+
+<!-- TODAY'S PANCHANGAM -->
+<section class="av-today av-wrap">
+  <div class="av-head"><h2 data-t="today">இன்றைய பஞ்சாங்கம்</h2><i aria-hidden="true"></i></div>
+  <div class="av-today-grid">
+    <div class="pj" id="av-day" aria-live="polite"></div>
+    <div class="av-share" id="home-share"></div>
   </div>
-
+</section>
+  <div class="h-in">
   <section id="testimonials" class="testimonials" hidden aria-roledescription="carousel">
-    <div class="t-head">
-      <div><h2>மக்கள் சொல்வது</h2><p class="sub pair-en">What people say</p></div>
+    <div class="av-head t-head">
+      <h2>மக்கள் சொல்வது</h2><i aria-hidden="true"></i>
       <div class="t-nav">
         <button type="button" id="t-prev" aria-label="Previous">‹</button>
         <button type="button" id="t-next" aria-label="Next">›</button>
@@ -78,29 +99,37 @@
   </section>
 
   <section class="faq">
-    <h2>அடிக்கடி கேட்கப்படும் கேள்விகள்</h2>
-    <p class="sub pair-en">Common questions</p>
-    <details open><summary>ரஜ்ஜு பொருத்தம் இல்லையென்றால் திருமணம் செய்யக்கூடாதா?</summary>
-      <p>பாரம்பரியத்தில் ரஜ்ஜு முக்கியமாகக் கருதப்படுகிறது. ஆனால் ஒரு பொருத்தம் மட்டும் வைத்து முடிவு செய்யாமல், இருவரின் முழு ஜாதகத்தையும் பாருங்கள். தாரா ஒவ்வொன்றுக்கும் காரணம் காட்டும்.</p>
-      <p class="en pair-en">Rajju is treated as one of the two most important checks. Even so, do not decide on one porutham alone; look at both full charts. Tara shows the reason for each.</p></details>
-    <details><summary>எத்தனை பொருத்தம் இருந்தால் போதும்?</summary>
-      <p>தாராவின் விதி: ரஜ்ஜுவும் வேதையும் பொருந்த வேண்டும்; 10-ல் குறைந்தது 6 பொருந்த வேண்டும். பள்ளிகளுக்கு இடையே இது மாறுபடலாம்; இறுதி முடிவு உங்கள் ஜோதிடருடையது.</p>
-      <p class="en pair-en">Tara's rule: Rajju and Vedha must match, and at least 6 of 10. Schools differ on this. The final call is your astrologer's.</p></details>
-    <details><summary>பிறந்த நேரம் தெரியாவிட்டால் பொருத்தம் பார்க்க முடியுமா?</summary>
-      <p>அன்று சந்திரன் நட்சத்திரம், ராசி மாறாவிட்டால் பார்க்கலாம். மாறினால், தாரா யூகிக்காது; "இன்னும் சொல்ல முடியாது" என்று நேர்மையாகச் சொல்லும்.</p>
-      <p class="en pair-en">If the Moon stays in one star and sign all day, yes. If not, Tara will not guess; it says "cannot say yet".</p></details>
-    <details><summary>என் விவரங்கள் சேமிக்கப்படுமா?</summary>
-      <p>இல்லை. நீங்கள் உள்ளிடும் விவரங்கள் இந்தக் கணக்கீட்டுக்கு மட்டுமே பயன்படுகின்றன; சேமிக்கப்படுவதில்லை.</p>
-      <p class="en pair-en">No. Your details are used only for this calculation and are not saved.</p></details>
+    <div class="av-head"><h2>அடிக்கடி கேட்கப்படும் கேள்விகள்</h2><i aria-hidden="true"></i></div>
+    <details open><summary>என் ஜாதகத்திலிருந்து என்னென்ன தெரிந்துகொள்ளலாம்?</summary>
+      <p>நிறைய இருக்கிறது! உங்கள் லக்னம் என்ன, ராசி என்ன, எந்த நட்சத்திரத்தில் பிறந்தீர்கள் என்பதில் தொடங்கி, ராசிக் கட்டம், நவாம்சம், ஒவ்வொரு கிரகமும் எந்த வீட்டில் அமர்ந்திருக்கிறது என்பது வரை எல்லாவற்றையும் பார்க்கலாம். உங்கள் ஜாதகத்தில் என்னென்ன யோகங்கள் இருக்கின்றன, செவ்வாய் தோஷம் உண்டா, தொழில், பணம், திருமணம், இல்லம், கல்வி பற்றி உங்கள் ஜாதகம் என்ன சொல்கிறது, இப்போது நடக்கும் தசை புக்தி எது என்பதையும் ஒரே இடத்தில் சொல்கிறோம். வேண்டுமென்றால் முழு ஜாதகத்தையும் PDF-ஆக எடுத்து வைத்துக்கொள்ளுங்கள்.</p>
+      <p class="en pair-en">Quite a lot! Starting with your lagna, Moon sign and birth star, you can see your rasi and navamsa charts and the house each planet sits in. We also tell you which yogas you have, whether there is Sevvai dosham, what your chart says about career, money, marriage, home and education, and which dasha period you are running now, all in one place. If you like, keep the whole horoscope as a PDF.</p></details>
+    <details><summary>திருமணம், குழந்தை, வேலை எப்போது என்று சொல்வீர்களா?</summary>
+      <p>சொல்கிறோம், அதுவும் சுற்றி வளைக்காமல் நேரடியாக. உங்கள் ஜாதகப் பக்கத்தில் உள்ள கேள்வி-பதில் பகுதியில் "எனக்கு எப்போது திருமணம் நடக்கும்?" என்று கேட்டுப் பாருங்கள். திருமணம், குழந்தை, வேலை, சொந்த வீடு, வாகனம், வெளிநாடு, சொந்தத் தொழில் — எதுவானாலும் எந்த மாதம், எந்த வருடம் என்று காலத்தைச் சொல்வோம்; ஏன் அந்தக் காலம் என்ற காரணத்தையும் காட்டுவோம். ஏழரைச் சனி எப்போது, உங்களுக்கு எந்தத் தொழில் ஏற்றது என்றும் தயங்காமல் கேளுங்கள்.</p>
+      <p class="en pair-en">We do, and straight, without going round in circles. In the question box on your horoscope page, try asking "When will I get married?". Marriage, a child, a job, your own house, a vehicle, going abroad or your own business: we give you the window by month and year, and show why it is that window. Feel free to ask when Sade Sati comes, or which career suits you.</p></details>
+    <details><summary>ஜோதிடம் தெரியாமலேயே என் ஜாதகத்தைப் புரிந்துகொள்ள முடியுமா?</summary>
+      <p>தாராளமாக! ஜோதிடம் தெரிந்திருக்க வேண்டிய அவசியமே இல்லை. குடும்ப ஜோதிடர் எதிரில் உட்கார்ந்து பேசுவது போல, ஒவ்வொன்றையும் எளிய தமிழில் சொல்கிறோம் — 'நல்ல காலம்', 'சாதாரண காலம்', 'கடினமான காலம்' என்று நேரடியாக. ஏதாவது ஜோதிடச் சொல் வந்தால், அதன் பொருளையும் அங்கேயே விளக்குகிறோம். ஆங்கிலத்தில் படிக்க விரும்பினால் அதுவும் உண்டு.</p>
+      <p class="en pair-en">Absolutely. You don't need to know any astrology. Like a family astrologer sitting across from you, we say everything in plain words, Good, Average or Difficult, straight out. When an astrology term comes up, we explain it right there. Prefer English? That's there too.</p></details>
+    <details><summary>இப்போது நடக்கும் தசையையும் வரப்போகும் காலங்களையும் அறிய முடியுமா?</summary>
+      <p>முடியும். உங்கள் ஜாதகத்தின் 'தசா புக்தி' பகுதியைத் திறந்தால், வாழ்நாள் முழுவதற்குமான தசைகளும் புக்திகளும் தேதிகளுடன் இருக்கும்; இப்போது எந்தக் காலத்தில் இருக்கிறீர்கள் என்பதும் தெரியும். அடுத்து என்ன வரப்போகிறது என்று அறிய 'நல்ல காலம்' பக்கத்துக்குப் போங்கள்: அடுத்த 12 அல்லது 24 மாதங்களில், மாதம் மாதமாகத் தொழில், பணம், திருமணம், இல்லம், கல்வி எப்படி இருக்கும் என்று சொல்கிறோம்.</p>
+      <p class="en pair-en">You can. Open the Dasha section of your horoscope and you'll find every period and sub-period of your life with dates, so you can see exactly where you stand now. To know what's coming, go to the Good Times page: month by month for the next 12 or 24 months, we tell you how career, money, marriage, home and education look.</p></details>
   </section>
+  </div>
 </main>
 
 <main id="start" class="view start" hidden>
+  <div class="start-scene">
   <form id="birth-form" class="card form" novalidate>
-    <h2>உங்கள் ஜாதகத்தையும் வாழ்க்கைப் பலனையும் அறியுங்கள்</h2>
+    <h1>உங்கள் ஜாதகத்தையும் வாழ்க்கைப் பலனையும் அறியுங்கள்</h1>
     <p class="sub centre pair-en">Know your birth chart and what it says about your life</p>
     <label><span>பெயர் · Name (optional)</span>
       <input id="name" type="text" autocomplete="off" maxlength="60">
+    </label>
+    <label><span>பாலினம் · Gender (optional)</span>
+      <select id="gender">
+        <option value="">சொல்ல விரும்பவில்லை · Prefer not to say</option>
+        <option value="female">பெண் · Female</option>
+        <option value="male">ஆண் · Male</option>
+      </select>
     </label>
     <div class="two">
       <label><span>பிறந்த தேதி · Date</span>
@@ -117,7 +146,7 @@
         <label><input type="radio" name="certainty" value="approx"><span>± 15 நிமிடம்</span></label>
         <label><input type="radio" name="certainty" value="unknown"><span>தெரியாது</span></label>
       </div>
-      <p id="unsure-note" class="note warn" hidden>பரவாயில்லை. கிரகங்களும் ராசியும் தெரியும். லக்னம், நவாம்சம், தசைக்கு நேரம் தேவை. · You'll still see planets and Moon sign. Lagna, Navamsa and Dasha need a time.</p>
+      <p id="unsure-note" class="note warn" hidden>பரவாயில்லை! கிரகங்களையும் உங்கள் ராசியையும் காட்டுவோம். லக்னம், நவாம்சம், தசைக்கு மட்டும் பிறந்த நேரம் தேவை. · You'll still see planets and Moon sign. Lagna, Navamsa and Dasha need a time.</p>
     </fieldset>
     <div class="place">
       <label for="place">பிறந்த ஊர் · Place of birth</label>
@@ -126,16 +155,18 @@
     </div>
     <p id="place-note" class="note" aria-live="polite"></p>
     <p id="form-error" class="note error" role="alert"></p>
+    <label class="consent"><input type="checkbox" id="save-ok"><span><b>நினைவில் வைக்கவும்</b> <a href="#privacy" class="consent-more">எப்படிச் சேமிக்கிறோம்?</a></span></label>
     <button id="submit" class="primary">ஜாதகம் பார்க்க</button>
-    <p class="note centre">உங்கள் விவரங்கள் இந்த ஜாதகத்திற்கு மட்டுமே; சேமிக்கப்படுவதில்லை. · Your details are not saved.</p>
+    <button type="button" id="forget" class="forget" hidden></button>
   </form>
+  </div>
 </main>
 
 <main id="kundli" class="view" hidden>
   <div id="no-chart" class="card empty">
-    <h1>இன்னும் ஜாதகம் இல்லை</h1>
+    <h1>இன்னும் உங்கள் ஜாதகத்தைக் கணிக்கவில்லை</h1>
     <p class="sub pair-en">No kundli yet. Enter your birth details to see your chart.</p>
-    <a class="primary" href="#start">பிறந்த விவரங்களை உள்ளிடுங்கள்</a>
+    <a class="primary" href="#start">பிறந்த விவரங்களைக் கொடுங்கள்</a>
   </div>
   <div id="chart" class="stack" hidden>
     <div class="row title-row">
@@ -143,7 +174,7 @@
         <h1 id="chart-title"></h1>
         <p id="chart-birth" class="muted"></p>
       </div>
-      <button id="names" type="button" class="pill-button"></button>
+      <div class="title-actions"><button id="pdf" type="button" class="pill-button pdf-btn"></button><button id="names" type="button" class="pill-button"></button></div>
     </div>
     <div id="uncertain" class="note-box" hidden></div>
     <div class="columns">
@@ -167,49 +198,145 @@
         <div id="facts" class="facts"></div>
         <div id="period" class="period"></div>
         <section id="chat" class="card chat" aria-labelledby="chat-title">
-          <h2 id="chat-title">உங்கள் ஜாதகம் பற்றிக் கேளுங்கள்</h2>
+          <div class="chat-head">
+            <h2 id="chat-title">உங்கள் ஜாதகத்தைப் பற்றி எதுவும் கேளுங்கள்</h2>
+            <button type="button" id="chat-clear" class="chat-clear" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>உரையாடலை அழிக்க</span></button>
+          </div>
           <div id="chat-log" role="log" aria-live="polite" aria-label="உரையாடல் · Conversation"></div>
           <div id="chat-chips" class="chips"></div>
           <form id="chat-form" autocomplete="off">
             <label class="sr" for="chat-input">உங்கள் கேள்வி · Your question</label>
             <input id="chat-input" type="text" maxlength="200" placeholder="உங்கள் கேள்வி…">
-            <button id="chat-send" class="send" aria-label="அனுப்பு · Send"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button id="chat-send" class="send" aria-label="அனுப்புங்கள் · Send"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </form>
+          <p class="chat-foot"><span>உங்கள் கேள்விகள் பெயர், பிறந்த விவரங்கள் இல்லாமல் சேமிக்கப்படும்; பதில்களை மேம்படுத்த மட்டுமே.</span></p>
         </section>
-        <a class="secondary" href="#start">வேறொரு ஜாதகம் பார்க்க</a>
+        <a class="secondary" href="#start">வேறொருவர் ஜாதகத்தைப் பாருங்கள்</a>
       </aside>
     </div>
   </div>
 </main>
 
-<main id="ask" class="view" hidden>
-  <div class="card empty"><span class="soon">விரைவில் · Coming soon</span><h1>தாராவிடம் கேளுங்கள்</h1>
-  <p class="sub">Ask Tara: get an answer from your own chart, with the reasons shown.</p></div>
-</main>
 <main id="match" class="view" hidden>
   <div class="page-head"><h1>திருமணப் பொருத்தம் <span class="en">· Marriage matching</span></h1>
-  <p class="sub">Compare two charts with the Tamil 10 Porutham method. Enter both birth details; nothing is saved.</p></div>
+  <p class="sub">தமிழ் முறைப்படி பத்துப் பொருத்தங்களையும் பாருங்கள். இருவரின் பிறந்த விவரங்களையும் கொடுங்கள்; அவை உங்கள் சாதனத்தில் நினைவில் இருக்கும். கீழே டிக் செய்தால் மட்டுமே எங்கள் சர்வரிலும் சேமிக்கப்படும்.</p></div>
   <form id="match-form" novalidate>
     <div id="match-forms" class="match-forms"></div>
+    <label class="consent"><input type="checkbox" id="m-save-ok"><span><b>நினைவில் வைக்கவும்</b> <a href="#privacy" class="consent-more">எப்படிச் சேமிக்கிறோம்?</a></span></label>
     <p id="match-error" class="note error" role="alert"></p>
     <button id="match-submit" class="primary" type="submit">பொருத்தம் பார்க்க · Check matching</button>
+    <button type="button" id="m-forget" class="forget" hidden></button>
   </form>
   <div id="match-result" aria-live="polite"></div>
 </main>
+<main id="panchangam" class="view av-s pj-page" hidden>
+  <div class="pj-in">
+    <div class="av-head pj-head"><h2 data-t="today">இன்றைய பஞ்சாங்கம்</h2><i aria-hidden="true"></i></div>
+    <div id="pj-body"><p class="note" data-t="loading">சற்றுப் பொறுங்கள்…</p></div>
+  </div>
+</main>
+<main id="palan" class="view" hidden>
+  <div id="palan-body"></div>
+</main>
+<main id="rasi" class="view" hidden>
+  <div class="rasi-head">
+    <div id="rasi-toran"></div>
+    <h1>உங்கள் ராசிக்கு யார் பொருத்தம்?</h1>
+    <p class="sub">உங்கள் ராசியைத் தொடுங்கள் — சக்கரம் சுழன்று உங்களுக்குப் பொருந்தும் ராசிகளைக் காட்டும்</p>
+  </div>
+  <div id="rasi-body" aria-live="polite"></div>
+</main>
+<main id="privacy" class="view privacy" hidden>
+<article class="card legal">
+  <h1>தனியுரிமைக் கொள்கை</h1>
+  <p class="legal-date">நடைமுறைக்கு வந்த நாள்: 26 டிசம்பர் 2026</p>
+  <div class="legal-short"><h2>சுருக்கமாக</h2><ul><li>உங்கள் பெயரையும் பிறந்த விவரங்களையும், 'நினைவில் வைக்கவும்' பெட்டியை டிக் செய்தால் மட்டுமே சேமிக்கிறோம்.</li><li>உங்கள் விவரங்களை விற்பதில்லை; விளம்பரத்துக்குப் பயன்படுத்துவதில்லை.</li><li>'என் விவரங்களை மறந்துவிடுங்கள்' என்பதைத் தொட்டால், எப்போது வேண்டுமானாலும் உடனே அழிந்துவிடும்.</li></ul></div>
+  <nav class="legal-toc" aria-label="இந்தப் பக்கத்தில்"><h2>இந்தப் பக்கத்தில்</h2><ol><li><button type="button" data-goto="pv-1">எங்களைப் பற்றி</button></li><li><button type="button" data-goto="pv-2">நாங்கள் சேகரிக்கும் தகவல்கள்</button></li><li><button type="button" data-goto="pv-3">உங்கள் சாதனத்தில் சேமிக்கப்படுபவை</button></li><li><button type="button" data-goto="pv-4">தகவல்களை எதற்காகப் பயன்படுத்துகிறோம்</button></li><li><button type="button" data-goto="pv-5">பகிர்வு</button></li><li><button type="button" data-goto="pv-6">பாதுகாப்பு</button></li><li><button type="button" data-goto="pv-7">எவ்வளவு காலம் வைத்திருப்போம்</button></li><li><button type="button" data-goto="pv-8">உங்கள் உரிமைகள்</button></li><li><button type="button" data-goto="pv-9">குழந்தைகள்</button></li><li><button type="button" data-goto="pv-10">மற்றவர்களின் விவரங்கள்</button></li><li><button type="button" data-goto="pv-11">இந்தக் கொள்கையில் மாற்றங்கள்</button></li><li><button type="button" data-goto="pv-12">தொடர்புக்கு</button></li></ol></nav>
+  <section id="pv-1"><h2><span class="legal-n">1</span>எங்களைப் பற்றி</h2>
+    <p>AstroJothidam ஒரு இலவச வேத ஜோதிட இணையதளம். இந்த இணையதளத்தைப் பயன்படுத்தும்போது உங்கள் தனிப்பட்ட தரவை நாங்கள் எப்படிச் சேகரிக்கிறோம், பயன்படுத்துகிறோம், பாதுகாக்கிறோம் என்பதை இந்தக் கொள்கை விளக்குகிறது.</p>
+    <p>டிஜிட்டல் தனிநபர் தரவுப் பாதுகாப்புச் சட்டம், 2023, அதன் விதிகள், 2025 ஆகியவற்றின்படி, உங்கள் தரவுக்கு நாங்களே பொறுப்பாளர் (Data Fiduciary).</p>
+  </section>
+  <section id="pv-2"><h2><span class="legal-n">2</span>நாங்கள் சேகரிக்கும் தகவல்கள்</h2>
+    <h3>உங்கள் சம்மதத்துடன் மட்டும்</h3>
+    <p>ஜாதகப் படிவத்திலோ திருமணப் பொருத்தப் படிவத்திலோ 'நினைவில் வைக்கவும்' பெட்டியை டிக் செய்தால் மட்டுமே இவற்றைச் சேமிக்கிறோம்:</p>
+    <ul><li>பெயர் (கொடுத்திருந்தால்)</li><li>பிறந்த தேதி, பிறந்த நேரம், நேரம் எவ்வளவு உறுதி என்பது</li><li>பிறந்த ஊர், அதன் அட்சரேகை, தீர்க்கரேகை, நேர மண்டலம்</li><li>திருமணப் பொருத்தத்தில், மணமகள் அல்லது மணமகன் என்பது (இதிலிருந்து பாலினம்)</li></ul>
+    <h3>கணக்கிட மட்டும், சேமிக்காதவை</h3>
+    <p>பெட்டியை டிக் செய்யாவிட்டால், உங்கள் பிறந்த விவரங்கள் ஜாதகம், பொருத்தம், கேள்வி-பதில் ஆகியவற்றைக் கணக்கிட மட்டுமே எங்கள் சர்வருக்கு அனுப்பப்படும். கணக்கு முடிந்ததும் அவை சேமிக்கப்படுவதில்லை.</p>
+    <h3>தானாகச் சேகரிக்கப்படுபவை</h3>
+    <p>இணையதளத்தை மேம்படுத்த, பெயர் இல்லாத பயன்பாட்டுத் தகவல்களைச் சேகரிக்கிறோம்:</p>
+    <ul><li>நீங்கள் பார்க்கும் பக்கங்கள், ஒவ்வொரு பக்கத்திலும் செலவிடும் நேரம், பக்கத்தை எவ்வளவு கீழே பார்க்கிறீர்கள்</li><li>நீங்கள் தொடும் பொத்தான்களும் இணைப்புகளும் (படிவங்களில் நீங்கள் எழுதுவது அல்ல)</li><li>திரையின் அகலம், மொழி, எந்த இணையதளத்திலிருந்து வந்தீர்கள் என்பது</li><li>உங்கள் உலாவியில் உருவாக்கப்படும் ஒரு சீரற்ற அடையாள எண்; இது உங்கள் பெயருடன் இணைக்கப்படுவதில்லை</li><li>பக்கத்தில் ஏற்படும் பிழைகள்</li></ul>
+    <p>உங்கள் உலாவியில் 'Do Not Track' அல்லது 'Global Privacy Control' இயக்கியிருந்தால், இவை அனுப்பப்படாது. எங்கள் ஹோஸ்டிங் நிறுவனம், பாதுகாப்புக்காக IP முகவரி, நேரம் போன்ற வழக்கமான சர்வர் பதிவுகளைச் சிறிது காலம் வைத்திருக்கலாம்.</p>
+    <h3>நீங்களாக அனுப்புபவை</h3>
+    <ul><li>கேள்வி-பதில் பகுதியில் நீங்கள் கேட்கும் கேள்விகள் (உங்கள் பிறந்த விவரங்கள் இல்லாமல்)</li><li>பதில்களுக்கு நீங்கள் தரும் 👍 / 👎 மதிப்பீடும் குறிப்பும்</li><li>'கருத்து சொல்லுங்கள்' பெட்டியில் நீங்கள் எழுதுபவை</li></ul>
+    <p>இவற்றில் உங்கள் தொலைபேசி எண், முகவரி போன்ற தனிப்பட்ட விவரங்களை எழுத வேண்டாம்.</p>
+  </section>
+  <section id="pv-3"><h2><span class="legal-n">3</span>உங்கள் சாதனத்தில் சேமிக்கப்படுபவை</h2>
+    <p>அடுத்த முறை மீண்டும் எழுதத் தேவையில்லாமல் இருக்க, நீங்கள் கொடுத்த பிறந்த விவரங்கள், மொழித் தேர்வு, ராசி பலனில் நீங்கள் தேர்ந்தெடுத்த ராசி ஆகியவை உங்கள் உலாவியின் சேமிப்பில் (localStorage) இருக்கும். இவை உங்கள் சாதனத்தில் மட்டுமே இருக்கும்.</p>
+    <p>விளம்பரக் குக்கீகளையோ, உங்களைப் பின்தொடரும் குக்கீகளையோ, வெளி நிறுவனங்களின் பகுப்பாய்வுக் கருவிகளையோ நாங்கள் பயன்படுத்துவதில்லை.</p>
+  </section>
+  <section id="pv-4"><h2><span class="legal-n">4</span>தகவல்களை எதற்காகப் பயன்படுத்துகிறோம்</h2>
+    <ul><li>உங்கள் ஜாதகம், பொருத்தம், பலன்கள் ஆகியவற்றைக் காட்ட</li><li>நீங்கள் அனுமதித்தால், அடுத்த முறை உங்கள் விவரங்களை நினைவில் வைத்திருக்க</li><li>கேள்வி-பதிலின் பதில்களையும் இணையதளத்தையும் மேம்படுத்த</li><li>பிழைகளைக் கண்டறிந்து சரிசெய்யவும், தவறான பயன்பாட்டைத் தடுக்கவும்</li></ul>
+    <p>உங்கள் விவரங்களை விளம்பரத்துக்கோ சந்தைப்படுத்தலுக்கோ பயன்படுத்துவதில்லை.</p>
+  </section>
+  <section id="pv-5"><h2><span class="legal-n">5</span>பகிர்வு</h2>
+    <p>உங்கள் தனிப்பட்ட தரவை யாருக்கும் விற்பதோ வாடகைக்கு விடுவதோ இல்லை. கீழே உள்ள சூழல்களில் மட்டுமே பகிரப்படலாம்:</p>
+    <ul><li>இணையதளத்தை இயக்கும் ஹோஸ்டிங் நிறுவனம் (Render) எங்கள் சார்பில் தரவைச் சேமிக்கிறது; அதன் சர்வர்கள் சிங்கப்பூரில் உள்ளன.</li><li>சட்டப்படி அரசு அமைப்போ நீதிமன்றமோ கேட்டால்.</li></ul>
+    <p>'WhatsApp-இல் பகிருங்கள்' என்பதைத் தொட்டால், நீங்கள் அனுப்பும் படம் WhatsApp நிறுவனத்தின் தனியுரிமைக் கொள்கைப்படி கையாளப்படும்.</p>
+  </section>
+  <section id="pv-6"><h2><span class="legal-n">6</span>பாதுகாப்பு</h2>
+    <p>தரவு HTTPS மூலம் பாதுகாப்பாக அனுப்பப்படுகிறது. சேமித்த தரவை எங்கள் நிர்வாகி மட்டுமே, கடவுச்சொல்லுடன் பார்க்க முடியும்.</p>
+    <p>எந்த அமைப்பும் முழுமையாகப் பாதுகாப்பானது அல்ல. தரவு மீறல் ஏற்பட்டால், சட்டப்படி உங்களுக்கும் இந்தியத் தரவுப் பாதுகாப்பு வாரியத்துக்கும் தெரிவிப்போம்.</p>
+  </section>
+  <section id="pv-7"><h2><span class="legal-n">7</span>எவ்வளவு காலம் வைத்திருப்போம்</h2>
+    <ul><li>சேமித்த பெயரும் பிறந்த விவரங்களும்: நீங்கள் அழிக்கும் வரை, அதிகபட்சம் 3 வருடங்கள்</li><li>பயன்பாட்டுத் தகவல், கேள்விகள், கருத்துகள்: 1 வருடம்</li></ul>
+    <p>அந்தக் காலம் முடிந்ததும் தானாகவே அழிக்கப்படும்.</p>
+  </section>
+  <section id="pv-8"><h2><span class="legal-n">8</span>உங்கள் உரிமைகள்</h2>
+    <p>சட்டப்படி உங்களுக்கு இந்த உரிமைகள் உண்டு:</p>
+    <ul><li>உங்களைப் பற்றி என்ன தரவு உள்ளது என்று அறிய</li><li>தவறான தரவைத் திருத்த</li><li>உங்கள் தரவை அழிக்கச் சொல்ல</li><li>கொடுத்த சம்மதத்தை எப்போது வேண்டுமானாலும் திரும்பப் பெற</li><li>புகார் செய்து தீர்வு பெற</li><li>உங்கள் மறைவுக்குப் பிறகோ இயலாத நிலையிலோ இந்த உரிமைகளைப் பயன்படுத்த ஒருவரை நியமிக்க</li></ul>
+    <p>சம்மதத்தைத் திரும்பப் பெறவும் அழிக்கவும் எளிய வழி: படிவத்தின் கீழ் உள்ள 'என் விவரங்களை மறந்துவிடுங்கள்' என்பதைத் தொடுங்கள். உங்கள் சாதனத்திலும் எங்கள் சர்வரிலும் உடனே அழிந்துவிடும்.</p>
+    <p>மற்ற கோரிக்கைகளுக்கு, 'தொடர்புக்கு' பகுதியில் உள்ளபடி எழுதுங்கள். 30 நாட்களுக்குள் பதில் அளிப்போம்.</p>
+  </section>
+  <section id="pv-9"><h2><span class="legal-n">9</span>குழந்தைகள்</h2>
+    <p>18 வயதுக்குக் குறைவானவர்களின் விவரங்களைச் சேமிக்க, பெற்றோர் அல்லது சட்டப்படியான பாதுகாவலர் மட்டுமே பெட்டியை டிக் செய்ய வேண்டும். குழந்தைகளைப் பின்தொடர்வதோ, அவர்களுக்கு விளம்பரம் காட்டுவதோ இல்லை.</p>
+  </section>
+  <section id="pv-10"><h2><span class="legal-n">10</span>மற்றவர்களின் விவரங்கள்</h2>
+    <p>திருமணப் பொருத்தத்துக்கோ மற்றொருவரின் ஜாதகத்துக்கோ அவருடைய விவரங்களைக் கொடுத்து, பெட்டியை டிக் செய்தால், அதற்கு அவருடைய சம்மதம் உங்களிடம் இருக்க வேண்டும்.</p>
+  </section>
+  <section id="pv-11"><h2><span class="legal-n">11</span>இந்தக் கொள்கையில் மாற்றங்கள்</h2>
+    <p>இந்தக் கொள்கையை அவ்வப்போது மாற்றலாம். முக்கிய மாற்றம் இருந்தால், இந்தப் பக்கத்தின் மேலே உள்ள தேதியை மாற்றுவோம்; தேவைப்பட்டால் மீண்டும் உங்கள் சம்மதம் கேட்போம்.</p>
+  </section>
+  <section id="pv-12"><h2><span class="legal-n">12</span>தொடர்புக்கு</h2>
+    <p>இந்தக் கொள்கை பற்றிய கேள்விகள், கோரிக்கைகள், புகார்களுக்கு, ஒவ்வொரு பக்கத்தின் கீழ் வலது மூலையிலும் உள்ள 'கருத்து சொல்லுங்கள்' மூலம் எழுதுங்கள்.</p>
+    <p>எங்கள் பதில் திருப்தி தரவில்லை என்றால், இந்தியத் தரவுப் பாதுகாப்பு வாரியத்திடம் (Data Protection Board of India) புகார் செய்யலாம்.</p>
+    <p id="pv-email" hidden>மின்னஞ்சல்: <a href=""></a></p>
+  </section>
+  <p class="legal-credit">இடத் தரவு: <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> · CC BY 4.0</p>
+</article>
+</main>
 <main id="calendar" class="view" hidden>
-  <div class="page-head"><h1>உங்கள் நாட்காட்டி <span class="en">· Your timing calendar</span></h1>
-  <p class="sub">Which months are good, average or difficult for each area of life, and why. Based on your running dasha and where Jupiter and Saturn are.</p></div>
+  <div class="page-head"><h1>உங்கள் நல்ல காலம் <span class="en">· Your good times ahead</span></h1>
+  <p class="sub">அடுத்த 12 அல்லது 24 மாதங்களில், உங்கள் தொழில், பணம், திருமணம், குடும்பம், கல்வி — ஒவ்வொன்றுக்கும் எந்த மாதம் நல்ல காலம், எது சாதாரணம், எது கடினம் என்று இங்கே பார்க்கலாம்; ஏன் என்ற காரணத்துடன். இப்போது உங்களுக்கு நடக்கும் தசா–புக்தியையும், குரு, சனி எங்கே இருக்கிறார்கள் என்பதையும் வைத்துக் கணிக்கிறோம். இவை உங்கள் ஜாதகம் காட்டும் போக்குகள்; நடக்கப்போவதை உறுதியாகச் சொல்பவை அல்ல.</p></div>
   <div id="cal-body"></div>
 </main>
 
-<footer>
-  <svg class="kolam" aria-hidden="true"><rect width="100%" height="16" fill="url(#kolam)"/></svg>
-  <p>இடத் தரவு: <a href="https://www.geonames.org/">GeoNames</a> · CC BY 4.0</p>
+<footer class="av-footer av-s">
+  <div class="av-foot"><b>AstroJothidam</b><span class="av-rule" aria-hidden="true"><svg class="av-lotus" width="38" height="35" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 5C41 16 42 29 32 41C22 29 23 16 32 5z"/><path d="M24 17.5Q19 14.5 14.5 13.5C13.5 27 20 37 32 41.5C44 37 50.5 27 49.5 13.5Q45 14.5 40 17.5"/><path d="M14.5 23.5Q9 22.5 4 24C8 39 19 47.5 32 47.5C45 47.5 56 39 60 24Q55 22.5 49.5 23.5"/><path d="M22 52.5Q32 56 42 52.5"/></svg></span><nav data-label="footer" aria-label="அடிக்குறிப்பு"><a href="jathagam.html" data-link="horoscope" data-t="horoscope">ஜாதகம்</a><a href="thirumana-porutham.html" data-link="marriage" data-t="marriage">திருமணப் பொருத்தம்</a><a href="rasi-porutham.html" data-link="rasi" data-t="rasi">ராசிப் பொருத்தம்</a><a href="#palan" data-link="palan" data-t="palan">ராசி பலன்</a><a href="naatkaati.html" data-link="calendar" data-t="calendar">நல்ல காலம்</a><a href="#privacy">தனியுரிமை</a></nav></div>
 </footer>
+<script src="track.js"></script>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
 <script src="match.js"></script>
 <script src="calendar.js"></script>
+<script src="rasi-icons.js"></script>
+<script src="rasi.js"></script>
+<script src="palan-card.js"></script>
+<script src="palan.js"></script>
+<script src="home.js"></script>
+<script src="suggest.js"></script>
 <script src="testimonials.js"></script>
+<script src="temple.js"></script>
+<script src="ads.js"></script>
+<script src="charts.js"></script>
 </body>
 </html>

@@ -223,8 +223,8 @@ def get_rule(rule_id: str) -> dict:
 NOTES = {
     "en": {"draft": "Worked out from {counted} rules (set {version}).",
            "live": "Worked out from {counted} rules (set {version})."},
-    "ta": {"draft": "{counted} விதிகளிலிருந்து கணிக்கப்பட்டது (தொகுப்பு {version}).",
-           "live": "{counted} விதிகளிலிருந்து கணிக்கப்பட்டது (தொகுப்பு {version})."},
+    "ta": {"draft": "{counted} ஜோதிட விதிகளை வைத்துக் கணித்தது (விதித் தொகுப்பு {version}).",
+           "live": "{counted} ஜோதிட விதிகளை வைத்துக் கணித்தது (விதித் தொகுப்பு {version})."},
 }
 
 

@@ -1,5 +1,5 @@
 {
-  "name": "Tara rule library",
+  "name": "AstroJothidam rule library",
   "mode": "draft",
   "note": "mode 'draft' counts every rule. Set it to 'live' to count only rules whose status is 'approved'. A rule becomes approved only after an astrologer has checked its condition, wording and source.",
   "levels": {
@@ -28,7 +28,7 @@
       },
       "text": {
         "en": "{lord} rules your career house (10th). It sits in house {lh}, a good place for it. This helps your career.",
-        "ta": "{lord} உங்கள் தொழில் வீட்டின் (10-ஆம் வீடு) அதிபதி. அது {lh}-ஆம் வீட்டில் உள்ளது; இது நல்ல இடம். இது உங்கள் தொழிலுக்கு உதவும்."
+        "ta": "உங்கள் தொழில் ஸ்தானமான 10-ஆம் வீட்டுக்கு அதிபதி {lord}. அவர் {lh}-ஆம் வீட்டில் நல்ல இடத்தில் அமர்ந்திருக்கிறார். இது உங்கள் தொழிலுக்கு நல்ல பலம்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -58,7 +58,7 @@
       },
       "text": {
         "en": "{lord} rules your career house (10th). It sits in house {lh}, a difficult place for it. This works against your career.",
-        "ta": "{lord} உங்கள் தொழில் வீட்டின் (10-ஆம் வீடு) அதிபதி. அது {lh}-ஆம் வீட்டில் உள்ளது; இது கடினமான இடம். இது உங்கள் தொழிலுக்கு எதிராக உள்ளது."
+        "ta": "உங்கள் தொழில் ஸ்தானமான 10-ஆம் வீட்டுக்கு அதிபதி {lord}. அவர் {lh}-ஆம் வீட்டில், சற்றுச் சிரமமான இடத்தில் இருக்கிறார். அதனால் தொழிலில் நீங்கள் கொஞ்சம் கூடுதலாக உழைக்க வேண்டியிருக்கும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -88,7 +88,7 @@
       },
       "text": {
         "en": "{lord}, which rules your career house (10th), is strong (in its own, exalted or moolatrikona sign). This helps your career.",
-        "ta": "உங்கள் தொழில் வீட்டின் (10-ஆம் வீடு) அதிபதியான {lord} வலுவாக உள்ளது (ஆட்சி, உச்சம் அல்லது மூலத்திரிகோணம்). இது உங்கள் தொழிலுக்கு உதவும்."
+        "ta": "உங்கள் தொழில் ஸ்தானாதிபதி {lord} பலமாக இருக்கிறார் (ஆட்சி, உச்சம் அல்லது மூலத்திரிகோணம்). தொழிலில் உங்களுக்கு இது பெரிய பலம்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -116,7 +116,7 @@
       },
       "text": {
         "en": "{lord}, which rules your career house (10th), is weak (in its lowest sign, called debilitated). This works against your career.",
-        "ta": "உங்கள் தொழில் வீட்டின் (10-ஆம் வீடு) அதிபதியான {lord} பலவீனமாக உள்ளது (நீசம்). இது உங்கள் தொழிலுக்கு எதிராக உள்ளது."
+        "ta": "உங்கள் தொழில் ஸ்தானாதிபதி {lord} நீசம் பெற்று பலவீனமாக இருக்கிறார். அதனால் தொழிலில் முன்னேற நீங்கள் பொறுமையுடன் கூடுதலாக உழைக்க வேண்டியிருக்கும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -141,7 +141,7 @@
       },
       "text": {
         "en": "Helpful planet in your career house (10th): {planets}. This helps your career.",
-        "ta": "உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ள உதவும் கிரகம்: {planets}. இது உங்கள் தொழிலுக்கு உதவும்."
+        "ta": "உங்கள் தொழில் ஸ்தானமான 10-ஆம் வீட்டில் சுப கிரகம் இருக்கிறது ({planets}). இது உங்கள் தொழிலுக்கு நல்ல ஆதரவு."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -166,7 +166,7 @@
       },
       "text": {
         "en": "Jupiter, the planet of growth, looks at your career house (10th). This helps and protects your career.",
-        "ta": "வளர்ச்சியின் கிரகமான குரு உங்கள் தொழில் வீட்டை (10-ஆம் வீடு) பார்க்கிறது. இது உங்கள் தொழிலுக்கு உதவியும் பாதுகாப்பும் தரும்."
+        "ta": "வளர்ச்சிக்குக் காரகரான குரு உங்கள் தொழில் ஸ்தானத்தைப் பார்க்கிறார். குரு பார்க்கக் கோடி நன்மை என்பார்கள் — தொழிலில் இது உங்களுக்குப் பாதுகாப்பும் வளர்ச்சியும் தரும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -191,7 +191,7 @@
       },
       "text": {
         "en": "Your chart has a Raja yoga (the ruler of a key house and the ruler of a luck house are together). Traditional books link this with rising status. It is not a promise.",
-        "ta": "உங்கள் ஜாதகத்தில் ராஜ யோகம் உள்ளது (முக்கிய வீட்டின் அதிபதியும் அதிர்ஷ்ட வீட்டின் அதிபதியும் ஒன்றாக உள்ளனர்). மரபு நூல்கள் இதை நிலை உயர்வுடன் தொடர்புபடுத்துகின்றன. இது உறுதிமொழி அல்ல."
+        "ta": "உங்கள் ஜாதகத்தில் ராஜ யோகம் இருக்கிறது (கேந்திராதிபதியும் திரிகோணாதிபதியும் இணைந்திருக்கிறார்கள்). இந்த யோகம் வாழ்க்கையில் நல்ல நிலைக்கு உயர உதவும் என்று ஜோதிட நூல்கள் சொல்கின்றன; உங்கள் உழைப்பும் சேர்ந்தால் பலன் இன்னும் கூடும்."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -244,7 +244,7 @@
       },
       "text": {
         "en": "Your chart has a Mahapurusha yoga (a strong planet in a key house of the chart). Traditional books link this with standing and a good name. It is not a promise.",
-        "ta": "உங்கள் ஜாதகத்தில் மஹாபுருஷ யோகம் உள்ளது (ஜாதகத்தின் முக்கிய வீட்டில் வலுவான கிரகம்). மரபு நூல்கள் இதை மதிப்பு, நற்பெயருடன் தொடர்புபடுத்துகின்றன. இது உறுதிமொழி அல்ல."
+        "ta": "உங்கள் ஜாதகத்தில் மஹாபுருஷ யோகம் இருக்கிறது (கேந்திரத்தில் ஒரு கிரகம் மிகப் பலமாக இருக்கிறது). இது மதிப்பையும் நற்பெயரையும் தரும் யோகம் என்று ஜோதிட நூல்கள் சொல்கின்றன."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -272,7 +272,7 @@
       },
       "text": {
         "en": "Your lagna lord {lord} sits in the 10th house, so work is a big part of who you are. This helps your career.",
-        "ta": "உங்கள் லக்னாதிபதி {lord} 10-ஆம் வீட்டில் உள்ளது; வேலை உங்கள் அடையாளத்தின் பெரும் பகுதி. இது உங்கள் தொழிலுக்கு உதவும்."
+        "ta": "உங்கள் லக்னாதிபதி {lord} தொழில் ஸ்தானமான 10-ஆம் வீட்டில் இருக்கிறார். உங்கள் வேலைதான் உங்கள் அடையாளம் — தொழிலில் நீங்கள் தனி முத்திரை பதிப்பீர்கள்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -298,7 +298,7 @@
       },
       "text": {
         "en": "Sun is in your career house (10th). Traditionally this is linked with leadership, authority or government work.",
-        "ta": "சூரியன் உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ளது. மரபுப்படி இது தலைமை, அதிகாரம் அல்லது அரசுப் பணிகளுடன் தொடர்புடையது."
+        "ta": "சூரியன் உங்கள் தொழில் ஸ்தானத்தில் இருக்கிறார். தலைமைப் பொறுப்பு, அதிகாரம் உள்ள பதவிகள், அரசுப் பணிகள் உங்களுக்குப் பொருந்தும் என்று மரபு சொல்கிறது."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -324,7 +324,7 @@
       },
       "text": {
         "en": "Moon is in your career house (10th). Traditionally this is linked with work with the public, caring roles or travel.",
-        "ta": "சந்திரன் உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ளது. மரபுப்படி இது மக்களுடன் தொடர்புடைய, பிறரைக் கவனிக்கும் அல்லது பயணம் சார்ந்த பணிகளுடன் தொடர்புடையது."
+        "ta": "சந்திரன் உங்கள் தொழில் ஸ்தானத்தில் இருக்கிறார். மக்களுடன் பழகும் வேலைகள், மற்றவர்களைக் கவனித்துக்கொள்ளும் பணிகள், பயணம் சார்ந்த தொழில்கள் உங்களுக்குப் பொருந்தும் என்று மரபு சொல்கிறது."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -350,7 +350,7 @@
       },
       "text": {
         "en": "Mars is in your career house (10th). Traditionally this is linked with technical, action-oriented or protective fields.",
-        "ta": "செவ்வாய் உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ளது. மரபுப்படி இது தொழில்நுட்பம், செயல் சார்ந்த அல்லது பாதுகாப்புத் துறைகளுடன் தொடர்புடையது."
+        "ta": "செவ்வாய் உங்கள் தொழில் ஸ்தானத்தில் இருக்கிறார். தொழில்நுட்பம், செயல் வேகம் தேவைப்படும் வேலைகள், காவல்-பாதுகாப்புத் துறைகள் உங்களுக்குப் பொருந்தும் என்று மரபு சொல்கிறது."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -376,7 +376,7 @@
       },
       "text": {
         "en": "Mercury is in your career house (10th). Traditionally this is linked with business, communication, writing or accounts.",
-        "ta": "புதன் உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ளது. மரபுப்படி இது வணிகம், தொடர்பு, எழுத்து அல்லது கணக்குப் பணிகளுடன் தொடர்புடையது."
+        "ta": "புதன் உங்கள் தொழில் ஸ்தானத்தில் இருக்கிறார். வியாபாரம், பேச்சு-தொடர்புத் துறை, எழுத்து, கணக்குச் சார்ந்த வேலைகள் உங்களுக்குப் பொருந்தும் என்று மரபு சொல்கிறது."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -402,7 +402,7 @@
       },
       "text": {
         "en": "Jupiter is in your career house (10th). Traditionally this is linked with teaching, advising, law or finance.",
-        "ta": "குரு உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ளது. மரபுப்படி இது கற்பித்தல், ஆலோசனை, சட்டம் அல்லது நிதியுடன் தொடர்புடையது."
+        "ta": "குரு உங்கள் தொழில் ஸ்தானத்தில் இருக்கிறார். ஆசிரியர் பணி, ஆலோசனை, சட்டம், நிதித் துறைகள் உங்களுக்குப் பொருந்தும் என்று மரபு சொல்கிறது."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -428,7 +428,7 @@
       },
       "text": {
         "en": "Venus is in your career house (10th). Traditionally this is linked with the arts, design, hospitality or comfort-related work.",
-        "ta": "சுக்கிரன் உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ளது. மரபுப்படி இது கலை, வடிவமைப்பு, விருந்தோம்பல் அல்லது வசதி சார்ந்த பணிகளுடன் தொடர்புடையது."
+        "ta": "சுக்கிரன் உங்கள் தொழில் ஸ்தானத்தில் இருக்கிறார். கலை, வடிவமைப்பு, விருந்தோம்பல், அழகு-வசதி சார்ந்த தொழில்கள் உங்களுக்குப் பொருந்தும் என்று மரபு சொல்கிறது."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -454,7 +454,7 @@
       },
       "text": {
         "en": "Saturn is in your career house (10th). Traditionally this is linked with service, labour-intensive or long-term structured work.",
-        "ta": "சனி உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ளது. மரபுப்படி இது சேவை, உழைப்பு மிகுந்த அல்லது நீண்டகாலக் கட்டமைக்கப்பட்ட பணிகளுடன் தொடர்புடையது."
+        "ta": "சனி உங்கள் தொழில் ஸ்தானத்தில் இருக்கிறார். சேவைத் துறை, கடின உழைப்பு தேவைப்படும் வேலைகள், நீண்ட காலம் கட்டி எழுப்பும் பணிகள் உங்களுக்குப் பொருந்தும் என்று மரபு சொல்கிறது."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -480,7 +480,7 @@
       },
       "text": {
         "en": "Rahu is in your career house (10th). Traditionally this is linked with technology, foreign links or unusual paths.",
-        "ta": "ராகு உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ளது. மரபுப்படி இது தொழில்நுட்பம், வெளிநாட்டுத் தொடர்பு அல்லது வழக்கத்துக்கு மாறிய பாதைகளுடன் தொடர்புடையது."
+        "ta": "ராகு உங்கள் தொழில் ஸ்தானத்தில் இருக்கிறார். தொழில்நுட்பம், வெளிநாட்டுத் தொடர்புகள், வழக்கத்துக்கு மாறான புதிய துறைகள் உங்களுக்குப் பொருந்தும் என்று மரபு சொல்கிறது."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -506,7 +506,7 @@
       },
       "text": {
         "en": "Ketu is in your career house (10th). Traditionally this is linked with research, specialised or behind-the-scenes work.",
-        "ta": "கேது உங்கள் தொழில் வீட்டில் (10-ஆம் வீடு) உள்ளது. மரபுப்படி இது ஆராய்ச்சி, சிறப்புத் துறை அல்லது திரைக்குப் பின்னான பணிகளுடன் தொடர்புடையது."
+        "ta": "கேது உங்கள் தொழில் ஸ்தானத்தில் இருக்கிறார். ஆராய்ச்சி, ஒரு துறையில் ஆழ்ந்த நிபுணத்துவம், திரைக்குப் பின்னால் இருந்து செய்யும் வேலைகள் உங்களுக்குப் பொருந்தும் என்று மரபு சொல்கிறது."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -539,7 +539,7 @@
       },
       "text": {
         "en": "{lord} rules your marriage house (7th). It sits in house {lh}, a good place for it. This helps your marriage.",
-        "ta": "{lord} உங்கள் திருமண வீட்டின் (7-ஆம் வீடு) அதிபதி. அது {lh}-ஆம் வீட்டில் உள்ளது; இது நல்ல இடம். இது உங்கள் திருமணத்துக்கு உதவும்."
+        "ta": "உங்கள் களத்திர ஸ்தானமான 7-ஆம் வீட்டுக்கு அதிபதி {lord}. அவர் {lh}-ஆம் வீட்டில் நல்ல இடத்தில் அமர்ந்திருக்கிறார். திருமண வாழ்க்கைக்கு இது நல்ல அம்சம்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -569,7 +569,7 @@
       },
       "text": {
         "en": "{lord} rules your marriage house (7th). It sits in house {lh}, a difficult place for it. This works against your marriage.",
-        "ta": "{lord} உங்கள் திருமண வீட்டின் (7-ஆம் வீடு) அதிபதி. அது {lh}-ஆம் வீட்டில் உள்ளது; இது கடினமான இடம். இது உங்கள் திருமணத்துக்கு எதிராக உள்ளது."
+        "ta": "உங்கள் களத்திர ஸ்தானமான 7-ஆம் வீட்டுக்கு அதிபதி {lord}. அவர் {lh}-ஆம் வீட்டில், சற்றுச் சிரமமான இடத்தில் இருக்கிறார். திருமண விஷயத்தில் நீங்கள் பொறுமையாகவும் கவனமாகவும் இருக்க வேண்டும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -599,7 +599,7 @@
       },
       "text": {
         "en": "{lord}, which rules your marriage house (7th), is strong (in its own, exalted or moolatrikona sign). This helps your marriage.",
-        "ta": "உங்கள் திருமண வீட்டின் (7-ஆம் வீடு) அதிபதியான {lord} வலுவாக உள்ளது (ஆட்சி, உச்சம் அல்லது மூலத்திரிகோணம்). இது உங்கள் திருமணத்துக்கு உதவும்."
+        "ta": "உங்கள் களத்திர ஸ்தானாதிபதி {lord} பலமாக இருக்கிறார் (ஆட்சி, உச்சம் அல்லது மூலத்திரிகோணம்). திருமண வாழ்க்கைக்கு இது நல்ல பலம்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -627,7 +627,7 @@
       },
       "text": {
         "en": "{lord}, which rules your marriage house (7th), is weak (in its lowest sign, called debilitated). This works against your marriage.",
-        "ta": "உங்கள் திருமண வீட்டின் (7-ஆம் வீடு) அதிபதியான {lord} பலவீனமாக உள்ளது (நீசம்). இது உங்கள் திருமணத்துக்கு எதிராக உள்ளது."
+        "ta": "உங்கள் களத்திர ஸ்தானாதிபதி {lord} நீசம் பெற்று பலவீனமாக இருக்கிறார். திருமண வாழ்க்கையில் புரிதலுக்காக நீங்கள் கொஞ்சம் கூடுதலாக முயற்சி செய்ய வேண்டியிருக்கும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -652,7 +652,7 @@
       },
       "text": {
         "en": "Helpful planet in your marriage house (7th): {planets}. This helps your marriage.",
-        "ta": "உங்கள் திருமண வீட்டில் (7-ஆம் வீடு) உள்ள உதவும் கிரகம்: {planets}. இது உங்கள் திருமணத்துக்கு உதவும்."
+        "ta": "உங்கள் களத்திர ஸ்தானமான 7-ஆம் வீட்டில் சுப கிரகம் இருக்கிறது ({planets}). திருமண வாழ்க்கைக்கு இது நல்ல ஆதரவு."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -677,7 +677,7 @@
       },
       "text": {
         "en": "Harsh planet in your marriage house (7th): {planets}. This works against a smooth marriage.",
-        "ta": "உங்கள் திருமண வீட்டில் (7-ஆம் வீடு) உள்ள கடினமான கிரகம்: {planets}. இது சுமூகமான திருமணத்துக்கு எதிராக உள்ளது."
+        "ta": "உங்கள் களத்திர ஸ்தானமான 7-ஆம் வீட்டில் கடுமையான கிரகம் இருக்கிறது ({planets}). இதனால் திருமண வாழ்க்கை சில நேரங்களில் சுமூகமாக இல்லாமல் போகலாம்; விட்டுக்கொடுத்துப் போவது நல்லது."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -702,7 +702,7 @@
       },
       "text": {
         "en": "Jupiter, the planet of growth, looks at your marriage house (7th). This helps and protects your marriage.",
-        "ta": "வளர்ச்சியின் கிரகமான குரு உங்கள் திருமண வீட்டை (7-ஆம் வீடு) பார்க்கிறது. இது உங்கள் திருமணத்துக்கு உதவியும் பாதுகாப்பும் தரும்."
+        "ta": "வளர்ச்சிக்குக் காரகரான குரு உங்கள் களத்திர ஸ்தானத்தைப் பார்க்கிறார். திருமண வாழ்க்கைக்கு இது பெரிய பாதுகாப்பு."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -727,7 +727,7 @@
       },
       "text": {
         "en": "Saturn looks at your marriage house (7th). Traditional books link this with delay in marriage and a need for patience. This works against you.",
-        "ta": "சனி உங்கள் திருமண வீட்டை (7-ஆம் வீடு) பார்க்கிறது. மரபு நூல்கள் இதைத் திருமணத் தாமதம், பொறுமை தேவை என்பதுடன் தொடர்புபடுத்துகின்றன. இது உங்களுக்கு எதிராக உள்ளது."
+        "ta": "சனி உங்கள் களத்திர ஸ்தானத்தைப் பார்க்கிறார். இதனால் திருமணம் சற்றுத் தாமதமாகலாம்; பொறுமை தேவை என்று ஜோதிட நூல்கள் சொல்கின்றன."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -757,7 +757,7 @@
       },
       "text": {
         "en": "Venus, the planet of marriage, is strong in your chart. This helps your marriage.",
-        "ta": "திருமணத்தின் கிரகமான சுக்கிரன் உங்கள் ஜாதகத்தில் வலுவாக உள்ளது. இது உங்கள் திருமணத்துக்கு உதவும்."
+        "ta": "களத்திரக் காரகரான சுக்கிரன் உங்கள் ஜாதகத்தில் பலமாக இருக்கிறார். திருமண வாழ்க்கைக்கு இது நல்ல அம்சம்."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -785,7 +785,7 @@
       },
       "text": {
         "en": "Venus, the planet of marriage, is weak in your chart (debilitated). This works against your marriage.",
-        "ta": "திருமணத்தின் கிரகமான சுக்கிரன் உங்கள் ஜாதகத்தில் பலவீனமாக உள்ளது (நீசம்). இது உங்கள் திருமணத்துக்கு எதிராக உள்ளது."
+        "ta": "களத்திரக் காரகரான சுக்கிரன் உங்கள் ஜாதகத்தில் நீசம் பெற்று பலவீனமாக இருக்கிறார். திருமண வாழ்க்கையில் நீங்கள் கொஞ்சம் கூடுதல் அக்கறை காட்ட வேண்டியிருக்கும்."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -815,7 +815,7 @@
       },
       "text": {
         "en": "Venus, the planet of marriage, sits in house {h}, a difficult place for it. This works against your marriage.",
-        "ta": "திருமணத்தின் கிரகமான சுக்கிரன் {h}-ஆம் வீட்டில் உள்ளது; இது கடினமான இடம். இது உங்கள் திருமணத்துக்கு எதிராக உள்ளது."
+        "ta": "களத்திரக் காரகரான சுக்கிரன் உங்கள் {h}-ஆம் வீட்டில், சற்றுச் சிரமமான இடத்தில் இருக்கிறார். திருமண விஷயத்தில் இது ஒரு குறை."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -840,7 +840,7 @@
       },
       "text": {
         "en": "Venus is strong in your Navamsa chart (the chart traditionally used for marriage). This helps your marriage.",
-        "ta": "திருமணத்துக்குப் பாரம்பரியமாகப் பார்க்கப்படும் நவாம்சத்தில் சுக்கிரன் வலுவாக உள்ளது. இது உங்கள் திருமணத்துக்கு உதவும்."
+        "ta": "திருமணத்தைப் பார்க்கும் நவாம்சக் கட்டத்தில் சுக்கிரன் பலமாக இருக்கிறார். திருமண வாழ்க்கைக்கு இது நல்ல அம்சம்."
       },
       "source": {
         "work": "Classical house and planet significations (Parashari tradition)",
@@ -867,13 +867,13 @@
       },
       "text": {
         "en": "You have Sevvai dosham (Mars is in a sensitive place), and no traditional relief applies. Traditional books say this can cause friction in marriage, so it must be checked against your partner's chart. See the Yogas and Doshas page.",
-        "ta": "உங்களுக்குச் செவ்வாய் தோஷம் உள்ளது (செவ்வாய் உணர்திறன் மிக்க இடத்தில் உள்ளது); பாரம்பரியக் குறைப்புக் காரணி எதுவும் இல்லை. இது திருமணத்தில் முரண்பாட்டை உண்டாக்கலாம் என்று மரபு நூல்கள் சொல்கின்றன; எனவே துணையின் ஜாதகத்துடன் சேர்த்துப் பார்க்க வேண்டும். யோகம் & தோஷம் பகுதியைப் பார்க்கவும்."
+        "ta": "உங்களுக்குச் செவ்வாய் தோஷம் இருக்கிறது (செவ்வாய் தோஷ வீட்டில் இருக்கிறார்); இதைக் குறைக்கும் அமைப்பு எதுவும் இல்லை. இது திருமண வாழ்க்கையில் கருத்து வேறுபாடுகளைத் தரலாம் என்று ஜோதிட நூல்கள் சொல்கின்றன. பயப்பட வேண்டாம் — வாழ்க்கைத் துணையின் ஜாதகத்துடன் சேர்த்துப் பார்த்தாலே போதும். விவரங்களுக்கு 'யோகமும் தோஷமும்' பகுதியைப் பாருங்கள்."
       },
       "source": {
         "work": "Common Tamil and South Indian practice for marriage matching",
         "locator": "",
         "checked": false,
-        "note": "Practice varies between families and astrologers. Reviewer to settle which version Tara follows."
+        "note": "Practice varies between families and astrologers. Reviewer to settle which version AstroJothidam follows."
       },
       "status": "draft",
       "reviewer": null,
@@ -894,13 +894,13 @@
       },
       "text": {
         "en": "You have Sevvai dosham, but a traditional relief applies, so it is weaker. See the Yogas and Doshas page.",
-        "ta": "உங்களுக்குச் செவ்வாய் தோஷம் உள்ளது; ஆனால் ஒரு பாரம்பரியக் குறைப்புக் காரணி பொருந்துவதால் அது குறைவாக உள்ளது. யோகம் & தோஷம் பகுதியைப் பார்க்கவும்."
+        "ta": "உங்களுக்குச் செவ்வாய் தோஷம் இருக்கிறது; ஆனால் அதைக் குறைக்கும் அமைப்பும் உங்கள் ஜாதகத்தில் இருப்பதால், தோஷத்தின் வீரியம் குறைவுதான். விவரங்களுக்கு 'யோகமும் தோஷமும்' பகுதியைப் பாருங்கள்."
       },
       "source": {
         "work": "Common Tamil and South Indian practice for marriage matching",
         "locator": "",
         "checked": false,
-        "note": "Practice varies between families and astrologers. Reviewer to settle which version Tara follows."
+        "note": "Practice varies between families and astrologers. Reviewer to settle which version AstroJothidam follows."
       },
       "status": "draft",
       "reviewer": null,

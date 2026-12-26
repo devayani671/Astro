@@ -1,0 +1,72 @@
+"use strict";
+/* A small "share your suggestion" box, on every page. What people write goes to
+   /api/feedback as a suggestion and shows on the owner's /admin page. */
+(() => {
+  const tamil = () => (document.documentElement.lang || "ta") !== "en";
+  const tx = (ta, en) => (tamil() ? ta : en);
+  const make = (tag, props = {}, ...kids) => {
+    const n = document.createElement(tag);
+    Object.assign(n, props);
+    n.append(...kids);
+    return n;
+  };
+  const icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg>';
+
+  const open = make("button", { type: "button", className: "sg-open" });
+  open.innerHTML = icon + "<span></span>";
+  const panel = make("div", { className: "sg-panel", hidden: true, role: "dialog" });
+  panel.setAttribute("aria-modal", "false");
+  document.body.append(open, panel);
+
+  function label() {
+    open.querySelector("span").textContent = tx("கருத்து சொல்லுங்கள்", "Suggestions");
+    open.setAttribute("aria-label", tx("உங்கள் கருத்தைச் சொல்லுங்கள்", "Share a suggestion"));
+  }
+  label();
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  function close() { panel.hidden = true; open.hidden = false; open.focus(); }
+
+  function show() {
+    const box = make("textarea", { maxLength: 1000, rows: 4,
+      placeholder: tx("என்ன பிடித்தது, எது சரியில்லை, எதைச் சேர்க்கலாம்?", "What do you like, what is not right, what could we add?") });
+    box.setAttribute("aria-label", tx("உங்கள் கருத்து", "Your suggestion"));
+    const err = make("p", { className: "sg-err" });
+    const send = make("button", { type: "button", className: "sg-send" }, tx("அனுப்புங்கள்", "Send"));
+    const shut = make("button", { type: "button", className: "sg-close" }, "×");
+    shut.setAttribute("aria-label", tx("மூடுங்கள்", "Close"));
+    shut.onclick = close;
+    send.onclick = async () => {
+      const text = box.value.trim();
+      if (!text) { err.textContent = tx("ஏதாவது எழுதுங்கள்.", "Please write something first."); box.focus(); return; }
+      send.disabled = true;
+      let ok = false;
+      try {
+        const r = window.ajFeedback ? await window.ajFeedback({ kind: "suggestion", text })
+          : await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ kind: "suggestion", text, page: location.hash.slice(1) || "home" }) });
+        ok = r.ok;
+      } catch { ok = false; }
+      if (ok) {
+        panel.replaceChildren(shut, make("p", { className: "sg-thanks" },
+          tx("நன்றி! உங்கள் கருத்து எங்களுக்கு வந்து சேர்ந்தது.", "Thank you! We got your suggestion.")));
+        setTimeout(() => { if (!panel.hidden) close(); }, 2500);
+      } else {
+        send.disabled = false;
+        err.textContent = tx("இப்போது அனுப்ப முடியவில்லை; சற்று நேரம் கழித்து முயலுங்கள்.", "Could not send it just now; please try again in a while.");
+      }
+    };
+    panel.setAttribute("aria-label", tx("உங்கள் கருத்து", "Your suggestion"));
+    panel.replaceChildren(shut, make("h2", {}, tx("உங்கள் கருத்தைச் சொல்லுங்கள்", "Share your suggestion")),
+      box, err, send);
+    panel.hidden = false;
+    open.hidden = true;
+    box.focus();
+  }
+  open.onclick = show;
+  // on phones, step aside while someone types into a form (the keyboard is up)
+  const field = t => t && t.matches && t.matches("input, textarea, select") && !panel.contains(t);
+  document.addEventListener("focusin", e => { if (field(e.target)) document.body.classList.add("sg-typing"); });
+  document.addEventListener("focusout", e => { if (field(e.target)) document.body.classList.remove("sg-typing"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) close(); });
+})();

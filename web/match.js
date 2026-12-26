@@ -37,7 +37,7 @@ function personForm(role) {
           return item;
         }));
         list.hidden = !found.length;
-        if (!found.length) note.textContent = both("பொருத்தம் இல்லை.", "No match.");
+        if (!found.length) note.textContent = both("இந்தப் பெயரில் ஊர் எதுவும் கிடைக்கவில்லை.", "No match.");
       } catch (error) { note.textContent = error.message; }
     }, 150);
   });
@@ -49,6 +49,15 @@ function personForm(role) {
     el("option", { value: "unknown" }, both("தெரியாது", "Not sure")));
   const time = el("input", { id: id("time"), type: "time" });
   certainty.addEventListener("change", () => { time.disabled = certainty.value === "unknown"; });
+  state.fill = p => {   // put remembered details (or nothing) into this person's form
+    const set = (name, value) => { document.getElementById(id(name)).value = value; };
+    set("name", p ? p.name || "" : ""); set("date", p ? p.date || "" : ""); set("time", p ? p.time || "" : "");
+    certainty.value = p ? p.certainty || "exact" : "exact";
+    time.disabled = certainty.value === "unknown";
+    state.place = p ? p.place || null : null;
+    input.value = state.place ? state.place.name : "";
+    note.textContent = state.place ? `${state.place.name}, ${state.place.region || ""} · ${state.place.timezone}` : "";
+  };
 
   return el("section", { className: "card person", id: `m-${role.key}` },
     el("h2", {}, role.ta, el("span", { className: "en" }, ` · ${role.en}`)),
@@ -69,11 +78,11 @@ function readPerson(role) {
   const v = name => document.getElementById(id(name)).value;
   const certainty = v("certainty"), place = people[role.key].place;
   const who = `${role.ta} · ${role.en}`;
-  if (!v("date")) throw new Error(`${who}: ` + both("பிறந்த தேதியை உள்ளிடுங்கள்.", "Enter the date of birth."));
+  if (!v("date")) throw new Error(`${who}: ` + both("பிறந்த தேதியைக் கொடுங்கள்.", "Enter the date of birth."));
   if (certainty !== "unknown" && !v("time"))
-    throw new Error(`${who}: ` + both("நேரத்தை உள்ளிடுங்கள், அல்லது 'தெரியாது' என்பதைத் தேர்ந்தெடுங்கள்.",
+    throw new Error(`${who}: ` + both("பிறந்த நேரத்தைக் கொடுங்கள்; தெரியாவிட்டால் 'தெரியாது' என்பதைத் தொடுங்கள்.",
       "Enter the time, or choose Not sure."));
-  if (!place) throw new Error(`${who}: ` + both("பட்டியலிலிருந்து ஊரைத் தேர்ந்தெடுங்கள்.", "Choose the place from the list."));
+  if (!place) throw new Error(`${who}: ` + both("கீழே வரும் பட்டியலிலிருந்து ஊரைத் தேர்ந்தெடுங்கள்.", "Choose the place from the list."));
   const [y, m, d] = v("date").split("-");
   const clock = certainty === "unknown" ? T("நேரம் தெரியாது", "time not known") : (() => {
     const [h, mi] = v("time").split(":").map(Number);
@@ -101,6 +110,13 @@ async function runMatch(e) {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ bride: bride.request, groom: groom.request }),
     });
+    for (const [role, p] of [[ROLES[0], bride], [ROLES[1], groom]]) {
+      remember(role.key, { name: p.name, date: p.request.date, time: p.request.time,
+        certainty: p.request.certainty, place: people[role.key].place });
+    }
+    if (document.getElementById("m-save-ok")?.checked)
+      saveDetails("match", [[ROLES[0], bride], [ROLES[1], groom]].map(([role, p]) =>
+        personForServer(role.key, p.name, p.request, people[role.key].place)));
     matchResult = { ...data, names: { bride: bride.name, groom: groom.name },
       shown: { bride: bride.shown, groom: groom.shown } };
     matchState = { filter: "all", open: null };
@@ -121,7 +137,7 @@ function matchRing(plain) {
   const svgEl = (tag, at) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [k, v] of Object.entries(at)) n.setAttribute(k, v); return n; };
   const svg = svgEl("svg", { width: 150, height: 150, viewBox: "0 0 110 110", role: "img",
-    "aria-label": T(`10 பொருத்தங்களில் ${plain.matched} பொருந்துகின்றன`, `${plain.matched} of 10 poruthams match`) });
+    "aria-label": T(`10 பொருத்தங்களில் ${plain.matched} உங்களுக்குப் பொருந்துகின்றன`, `${plain.matched} of 10 poruthams match`) });
   svg.append(svgEl("circle", { cx: 55, cy: 55, r, fill: "none", stroke: "#F0E2BF", "stroke-width": 12 }),
     svgEl("circle", { cx: 55, cy: 55, r, fill: "none", stroke: RING[plain.verdict.key], "stroke-width": 12,
       "stroke-linecap": "round", "stroke-dasharray": `${full * share} ${full}`, transform: "rotate(-90 55 55)" }));
@@ -141,9 +157,9 @@ function matchItem(item) {
         el("span", { className: "pmean" }, item.meaning)),
       el("span", { className: "phint" }, open ? T("மூடு ▲", "Close ▲") : T("விளக்கம் ▼", "Details ▼"))),
     open ? el("div", { className: "pbody" },
-      el("div", { className: "how" }, el("b", {}, T("எப்படிக் கணக்கிடப்பட்டது?", "How was this worked out?")), el("br"), item.text),
+      el("div", { className: "how" }, el("b", {}, T("இதை எப்படிக் கணக்கிட்டோம்?", "How was this worked out?")), el("br"), item.text),
       item.note ? el("div", { className: `pnote ${cls}` },
-        el("b", {}, item.ok ? T("முக்கியத்துவம்: ", "Why it matters: ") : T("குறை பற்றி: ", "About this miss: ")), item.note) : null) : null);
+        el("b", {}, item.ok ? T("இது எவ்வளவு முக்கியம்: ", "Why it matters: ") : T("இந்தக் குறையைப் பற்றி: ", "About this miss: ")), item.note) : null) : null);
 }
 
 function renderMatch() {
@@ -161,7 +177,7 @@ function renderMatch() {
         el("small", {}, matchResult.shown[key]));
     }),
     el("button", { type: "button", className: "ghost", onclick: () => {
-      document.getElementById("match-forms").scrollIntoView({ behavior: "smooth" }); } }, T("விவரங்களை மாற்ற · Edit", "Change details")));
+      document.getElementById("match-forms").scrollIntoView({ behavior: "smooth" }); } }, T("விவரங்களை மாற்றுங்கள் · Edit", "Change details")));
   const verdict = el("section", { className: `card verdict ${v.key}` }, matchRing(plain),
     el("div", { className: "vtext" },
       el("div", { className: `grade ${plain.grade.key}` },
@@ -174,9 +190,9 @@ function renderMatch() {
   const legend = el("div", { className: "plegend" },
     el("span", {}, el("b", { className: "yes" }, "✓"), " ", T("பொருந்துகிறது", "matches")),
     el("span", {}, el("b", { className: "no" }, "✗"), " ", T("பொருந்தவில்லை", "does not match")),
-    plain.unknown ? el("span", {}, el("b", { className: "unknown" }, "?"), " ", T("சோதிக்க முடியவில்லை", "cannot be checked")) : null,
-    el("span", { className: "tip" }, T("ஒரு பொருத்தத்தைத் தொட்டால் விளக்கம் விரியும்", "Tap a check to open its explanation")));
-  const chips = el("section", { className: "pchips", "aria-label": T("பொருத்தங்கள் சுருக்கம்", "Summary of checks") },
+    plain.unknown ? el("span", {}, el("b", { className: "unknown" }, "?"), " ", T("பார்க்க முடியவில்லை", "cannot be checked")) : null,
+    el("span", { className: "tip" }, T("ஏதாவது ஒரு பொருத்தத்தைத் தொட்டால் அதன் விளக்கம் வரும்", "Tap a check to open its explanation")));
+  const chips = el("section", { className: "pchips", "aria-label": T("பொருத்தங்கள் ஒரே பார்வையில்", "Summary of checks") },
     ...plain.items.map(i => {
       const [mark, cls] = MARK[i.ok];
       return el("button", { type: "button", className: `pchip ${cls}${matchState.open === i.key ? " sel" : ""}`,
@@ -186,7 +202,7 @@ function renderMatch() {
     }));
   const count = f => plain.items.filter(i => f === "ok" ? i.ok === true : f === "bad" ? i.ok === false : i.ok === null).length;
   const tabs = [["all", T("அனைத்தும்", "All"), plain.items.length], ["ok", T("பொருந்தியவை", "Matched"), count("ok")],
-    ["bad", T("பொருந்தாதவை", "Not matched"), count("bad")], ...(plain.unknown ? [["unknown", T("சோதிக்க முடியாதவை", "Not checked"), count("unknown")]] : [])];
+    ["bad", T("பொருந்தாதவை", "Not matched"), count("bad")], ...(plain.unknown ? [["unknown", T("பார்க்க முடியாதவை", "Not checked"), count("unknown")]] : [])];
   const shown = plain.items.filter(i => matchState.filter === "all" || (matchState.filter === "ok" ? i.ok === true
     : matchState.filter === "bad" ? i.ok === false : i.ok === null));
   const list = el("section", { className: "card plist" },
@@ -197,19 +213,23 @@ function renderMatch() {
     ...shown.map(matchItem));
   const sv = plain.sevvai;
   const sevvai = el("section", { className: "card" },
-    el("h2", {}, T("செவ்வாய் தோஷ ஒப்பீடு", "Sevvai dosham comparison")),
+    el("h2", {}, T("இருவரின் செவ்வாய் தோஷம்", "Sevvai dosham comparison")),
     el("div", { className: "sv" },
       el("div", {}, el("small", {}, n.bride || plain.people[0].role), el("b", {}, sv.bride)),
       el("div", {}, el("small", {}, n.groom || plain.people[1].role), el("b", {}, sv.groom)),
       el("div", { className: `res ${sv.outcome}` }, el("small", {}, T("முடிவு", "Result")), el("b", {}, sv.text))),
     el("p", { className: "note" }, sv.note));
   const actions = el("div", { className: "pactions" },
-    el("button", { type: "button", className: "primary", onclick: () => window.print() }, T("PDF / பிரிண்ட்", "PDF / Print")));
+    el("button", { type: "button", className: "primary", onclick: () => window.print() }, T("PDF / அச்சிடுங்கள்", "PDF / Print")));
   box.replaceChildren(couple, verdict, legend, chips, list, sevvai, actions, el("p", { className: "note status" }, plain.status));
 }
+
+// "Forget my details" empties both forms (see forgetAll in app.js).
+function clearMatchForms() { ROLES.forEach(role => people[role.key].fill(null)); }
 
 (function init() {
   const forms = document.getElementById("match-forms");
   forms.append(...ROLES.map(personForm));
+  ROLES.forEach(role => { const p = remembered(role.key); if (p) people[role.key].fill(p); });
   document.getElementById("match-form").addEventListener("submit", runMatch);
 })();

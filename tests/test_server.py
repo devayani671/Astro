@@ -1,5 +1,7 @@
 from datetime import date, datetime, timedelta
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -120,7 +122,7 @@ def ask(question, **changes):
     ("What does the 7th house mean?", "marriage"),
     ("tenth house", "Cancer"),
     ("Tell me about my career", "10th house"),
-    ("When will I get married?", "cannot say that a specific event"),
+    ("When will I get married?", "Straight answer"),
     ("Which planets are strong?", "Saturn (own sign)"),
     ("what is a dasha", "A planet's period"),
     ("what is navamsa?", "second chart"),
@@ -129,16 +131,17 @@ def ask(question, **changes):
 def test_chat_answers_from_the_chart(question, expected):
     reply = ask(question)
     assert expected in reply["answer"], reply["answer"]
-    assert 1 <= len(reply["suggestions"]) <= 4
+    assert len(reply["suggestions"]) >= 4
 
 
 def test_chat_admits_when_it_does_not_understand():
-    assert "did not understand" in ask("purple monkey dishwasher")["answer"]
+    assert "could not quite follow" in ask("purple monkey dishwasher")["answer"]
 
 
-def test_chat_never_predicts():
-    for q in ("Will I be rich?", "when will I get a job", "is 2027 a good year"):
-        assert "cannot say that a specific event" in ask(q)["answer"], q
+def test_chat_gives_dates_for_life_events_but_not_for_vague_questions():
+    for q in ("Will I be rich?", "when will I get a job"):
+        assert "Straight answer" in ask(q)["answer"], q
+    assert "cannot say that a specific event" in ask("is 2027 a good year")["answer"]
 
 
 def test_chat_without_a_birth_time():
@@ -196,7 +199,7 @@ def test_tamil_readings_follow_the_same_chart():
     for key in areas:   # same verdict and same number of reasons as English
         assert areas[key]["level"] == en_areas[key]["level"]
         assert len(areas[key]["factors"]) == len(en_areas[key]["factors"])
-    assert "சுக்கிர தசை உங்கள் 10-ஆம் வீட்டில்" in areas["career"]["text"]
+    assert "தசாநாதன் சுக்கிரன் உங்கள் 10-ஆம் வீட்டில்" in areas["career"]["text"]
     assert "02 டிசம்பர் 2027" in plain["life"]["headline"]
     assert len(plain["glossary"]) == len(english["glossary"])
 
@@ -209,27 +212,27 @@ def test_tamil_readings_need_a_birth_time():
 @pytest.mark.parametrize("question,expected", [
     ("என் லக்னம் என்ன?", "துலாம்"),
     ("என் ராசி என்ன?", "ரேவதி"),
-    ("எந்த தசை நடக்கிறது?", "சுக்கிர தசை"),
+    ("எந்தத் தசை நடக்கிறது?", "சுக்கிர தசை"),
     ("தசை என்றால் என்ன?", "ஒரு கிரகத்தின் காலம்"),
     ("தொழில் எப்படி?", "10-ஆம் வீட்டை"),
     ("சனி பற்றிச் சொல்லுங்கள்", "ஆட்சி"),
     ("7-ஆம் வீடு என்றால் என்ன?", "திருமணம்"),
     ("எந்தக் கிரகங்கள் வலுவானவை?", "சனி (ஆட்சி)"),
     ("என் காலம் எப்போது முடிகிறது?", "02 டிசம்பர் 2027"),
-    ("எனக்கு எப்போது திருமணம் நடக்கும்?", "நடக்கும் என்றோ"),
-    ("செவ்வாய் நல்லதா?", "நல்லதா கெட்டதா"),
+    ("எனக்கு எப்போது திருமணம் நடக்கும்?", "திருமணத்துக்குச் சாதகமான"),
+    ("செவ்வாய் நல்லதா?", "நல்லவரா கெட்டவரா"),
     ("hello", "AI அல்ல"),
     ("Tell me about Saturn", "ஆட்சி"),
 ])
 def test_tamil_chat_answers_in_tamil(question, expected):
     reply = ask_ta(question)
     assert expected in reply["answer"], reply["answer"]
-    assert 1 <= len(reply["suggestions"]) <= 4
+    assert len(reply["suggestions"]) >= 4
     assert all("\u0b80" <= ch <= "\u0bff" for ch in reply["suggestions"][0][:1])
 
 
 def test_tamil_chat_admits_when_it_does_not_understand():
-    assert "புரியவில்லை" in ask_ta("purple monkey dishwasher")["answer"]
+    assert "புரிந்துகொள்ள முடியவில்லை" in ask_ta("purple monkey dishwasher")["answer"]
 
 
 # ---- Stage 2 on the website ----------------------------------------------
@@ -267,10 +270,10 @@ def test_chat_answers_stage_two_questions(question, expected):
 
 
 @pytest.mark.parametrize("question,expected", [
-    ("எனக்குச் செவ்வாய் தோஷம் உள்ளதா?", "தோஷ வீடுகளில்"),
+    ("எனக்குச் செவ்வாய் தோஷம் உள்ளதா?", "செவ்வாய் தோஷம்"),
     ("என் ஜாதகத்தில் என்ன யோகங்கள் உள்ளன?", "யோககாரகன்"),
     ("என் திதி என்ன?", "பஞ்சமி"),
-    ("பஞ்சாங்கம் சொல்லுங்கள்", "தைதுலை"),
+    ("பஞ்சாங்கம் சொல்லுங்கள்", "தைதுலம்"),
 ])
 def test_tamil_chat_answers_stage_two_questions(question, expected):
     assert expected in ask_ta(question)["answer"]
@@ -283,3 +286,308 @@ def test_testimonials_file_is_valid_and_served():
     for t in data["testimonials"]:
         assert t.get("ta") or t.get("en"), "each testimonial needs its words"
         assert t.get("name"), "each testimonial needs a name or initials"
+
+
+CHART_BODY = {"date": "1995-08-15", "time": "10:30", "certainty": "exact", "latitude": 13.0827,
+              "longitude": 80.2707, "timezone": "Asia/Kolkata"}
+
+
+def test_chart_guide_in_both_languages():
+    r = client.post("/api/chart", json=CHART_BODY).json()
+    for key in ("plain", "plain_ta"):
+        g = r[key]["guide"]
+        assert len(g["houses"]) == 12 and g["needs_time"] is None
+        assert g["houses"][0]["n"] == 1 and len(g["legend"]) == 9 and len(g["steps"]) == 3
+        assert {"lord", "navamsa"} <= {f["key"] for f in g["findings"]}
+        assert all(f["title"] and f["text"] and f["why"] for f in g["findings"])
+    lord = next(f for f in r["plain"]["guide"]["findings"] if f["key"] == "lord")
+    assert "Libra" in lord["text"] and "Venus" in lord["text"] and "house 10" in lord["text"]
+
+
+def test_chart_guide_without_birth_time_skips_house_facts():
+    body = {k: v for k, v in CHART_BODY.items() if k != "time"} | {"certainty": "unknown"}
+    g = client.post("/api/chart", json=body).json()["plain"]["guide"]
+    assert g["houses"] == [] and g["needs_time"]
+    assert not {"lord", "navamsa"} & {f["key"] for f in g["findings"]}
+
+
+def test_rasi_matrix_matches_the_full_porutham_rules():
+    from engine.porutham import _rasi, _rasi_adhipati
+    m = client.get("/api/rasi-porutham").json()
+    assert len(m["signs"]) == 12 and len(m["pairs"]) == 12 and all(len(r) == 12 for r in m["pairs"])
+    for b in range(12):
+        for g in range(12):
+            cell = m["pairs"][b][g]
+            assert cell["rasi"] == _rasi({"sign": b}, {"sign": g})[0]
+            assert cell["adhipati"] == _rasi_adhipati({"sign": b}, {"sign": g})[0]
+            assert cell["level"] == ("good" if cell["rasi"] and cell["adhipati"] else
+                                     "middle" if cell["rasi"] or cell["adhipati"] else "low")
+            assert cell["text"]["en"] and cell["text"]["ta"]
+
+
+def test_rasi_matrix_known_pair():
+    # Leo bride, Aries groom: counts 9, and Sun and Mars are not enemies.
+    cell = client.get("/api/rasi-porutham").json()["pairs"][4][0]
+    assert cell["count"] == 9 and cell["level"] == "good"
+    assert "9" in cell["text"]["en"] and "Sun" in cell["text"]["en"] and "Mars" in cell["text"]["en"]
+
+
+def test_rasi_stars_cover_all_27_stars_and_match_the_engine():
+    from engine.porutham import KEYS, RULES, verdict
+    seen = set()
+    for sign in range(12):
+        data = client.get("/api/rasi-stars", params={"bride": sign, "groom": sign}).json()
+        assert 2 <= len(data["bride"]) <= 4
+        seen |= {s["star"] for s in data["bride"]}
+    assert seen == set(range(27))
+    # Leo bride (Magha, Purva Phalguni, Uttara Phalguni pada 1) against Aries groom
+    data = client.get("/api/rasi-stars", params={"bride": 4, "groom": 0}).json()
+    for i, b in enumerate(data["bride"]):
+        for j, g in enumerate(data["groom"]):
+            ok = {k: RULES[k]({"star": b["star"], "sign": 4}, {"star": g["star"], "sign": 0})[0] for k in KEYS}
+            cell = data["pairs"][i][j]
+            assert cell["matched"] == sum(v is True for v in ok.values())
+            assert cell["verdict"] == verdict(cell["matched"], 0, {k for k in KEYS if ok[k] is False}, "none")
+    assert client.get("/api/rasi-stars", params={"bride": 12, "groom": 0}).status_code == 422
+
+
+def test_today_panchangam_for_a_known_day():
+    import datetime as dt
+    import today
+    got = today.today(dt.datetime(2026, 12, 22, 10, 0, tzinfo=today.IST))
+    assert (got["tamil"]["month"], got["tamil"]["day"]) == ("மார்கழி", 7)
+    assert got["vara"]["name"] == "Tuesday"
+    assert (got["rahu"], got["ema"]) == ("15:00-16:30", "9:00-10:30")
+    first = today.today(dt.datetime(2026, 12, 16, 19, 0, tzinfo=today.IST))["tamil"]
+    assert (first["month"], first["day"]) == ("மார்கழி", 1)
+
+
+def test_today_endpoint():
+    body = client.get("/api/today").json()
+    assert {"tamil", "vara", "tithi", "star", "rahu", "ema"} <= set(body)
+
+
+def test_special_days_match_known_dates():
+    import datetime as dt
+    import today as t
+    names = lambda y, m, d: [x["en"] for x in t.specials(dt.date(y, m, d))]
+    assert "Thai Pongal" in names(2026, 1, 14)
+    assert "Tamil New Year" in names(2026, 4, 14)
+    assert "Maha Shivaratri" in names(2026, 2, 15)
+    assert "Aadi Perukku" in names(2026, 8, 3)
+    assert "Vaikunta Ekadashi" in names(2025, 12, 30)
+    assert "Thai Poosam" in names(2026, 2, 1)
+    assert "Pournami (full moon)" in names(2026, 1, 3)
+    assert t.specials(dt.date(2026, 12, 22)) == []          # an ordinary day
+
+
+def test_daily_card():
+    c = client.get("/api/card", params={"day": "2026-12-22"}).json()
+    assert c["vara"]["name"] == "Tuesday"
+    assert c["deity"] == "murugan"                      # no special day: the weekday's deity
+    assert c["tithi"]["name"] and c["tithi"]["ends"].startswith("2026-12-22")
+    assert c["rahu"] == "15:00-16:30" and c["ema"] == "9:00-10:30"
+    s = client.get("/api/card", params={"day": "2026-02-15"}).json()
+    assert s["vara"]["name"] == "Sunday" and s["deity"] == "shiva"
+    assert [x["en"] for x in s["specials"]] == ["Maha Shivaratri"]
+    assert client.get("/api/card", params={"day": "bad"}).status_code == 422
+
+
+def test_gowri_matches_published_chennai_table():
+    # astrotamil.co.in, Chennai, Wed 23 Dec 2026: Laabam 6:27, Dhanam 7:52, Sugam 9:17,
+    # Soram 10:43, Visham 12:08, Uthi 1:33, Amirtham 2:58, Rogam 4:23 (to within 2 minutes)
+    c = client.get("/api/card", params={"day": "2026-12-23"}).json()
+    day = c["gowri"][:8]
+    assert [p["name"] for p in day] == ["laabam", "dhanam", "sugam", "soram", "visham", "uthi", "amirtham", "rogam"]
+    want = ["06:27", "07:52", "09:17", "10:43", "12:08", "13:33", "14:58", "16:23"]
+    mins = lambda t: int(t[:2]) * 60 + int(t[3:5])
+    assert all(abs(mins(p["start"][11:16]) - mins(w)) <= 2 for p, w in zip(day, want))
+    assert c["nalla_neram"][0]["start"][11:16] == "09:00"      # Yamagandam 7:30-9:00 is left out
+
+
+def test_palan_houses_follow_the_planets():
+    import datetime as dt
+    import rasi_palan
+    jd = rasi_palan._jd(dt.datetime(2026, 12, 23, 12, tzinfo=rasi_palan.IST))
+    sat = rasi_palan._sign("Saturn", jd)
+    for rasi in range(12):
+        j = {x["planet"]: x for x in rasi_palan.judge(rasi, jd)}
+        assert j["Saturn"]["house"] == (sat - rasi) % 12 + 1
+        assert (j["Rahu"]["house"] - j["Ketu"]["house"]) % 12 == 6
+
+
+def test_palan_finds_sign_changes_and_vedha():
+    import datetime as dt
+    import rasi_palan
+    jd = rasi_palan._jd(dt.datetime(2026, 12, 23, 12, tzinfo=rasi_palan.IST))
+    end = rasi_palan._change("Saturn", jd, 1200)
+    assert end and rasi_palan._sign("Saturn", end + 0.01) != rasi_palan._sign("Saturn", jd)
+    assert rasi_palan._sign("Saturn", end - 0.01) == rasi_palan._sign("Saturn", jd)
+    # Saturn good in 3rd, blocked by any planet but the Sun in the 12th
+    v = rasi_palan.RULES["vedha"]["Saturn"]
+    assert v["pairs"]["3"] == 12 and "Sun" in v["except"]
+
+
+def test_palan_endpoint():
+    for period in ("day", "week", "month", "year"):
+        r = client.get(f"/api/palan?rasi=9&period={period}&day=2026-12-23")
+        assert r.status_code == 200
+        d = r.json()
+        assert d["rating"] in ("good", "mid", "hard")
+        assert len(d["areas"]) == 4 and all(1 <= a["level"] <= 5 for a in d["areas"])
+        assert d["summary"]["ta"] and d["summary"]["en"]
+        assert all(a["line"]["en"] for a in d["areas"])
+    y = client.get("/api/palan?rasi=4&period=year&day=2026-12-23").json()
+    assert any("Ashtama Sani" in s for s in y["summary"]["en"])      # Simha: Saturn in Meena, the 8th
+    assert client.get("/api/palan?rasi=12").status_code == 422
+    assert client.get("/api/palan?rasi=1&period=decade").status_code == 422
+
+
+def test_palan_year_can_be_tamil_or_calendar():
+    tamil = client.get("/api/palan?rasi=4&period=year&day=2026-12-23").json()
+    cal = client.get("/api/palan?rasi=4&period=year&year=english&day=2026-12-23").json()
+    assert "ஏப்" in tamil["label"]["ta"] or "சித்திரை" in tamil["label"]["ta"] or "Apr" in tamil["label"]["en"]
+    assert cal["label"]["en"] == "2026 · 1 January – 31 December 2026"
+    assert "ஆங்கில வருடம்" in cal["label"]["ta"]
+    assert client.get("/api/palan?rasi=4&period=year&year=hindu").status_code == 422
+
+
+def test_palan_area_lines_are_area_specific():
+    import json
+    rules = json.load(open("rulebook/gochara.json", encoding="utf-8"))
+    for planet, houses in rules["effects"].items():
+        for h, e in houses.items():
+            if isinstance(e, dict) and len(e.get("areas", [])) > 1:
+                assert set(e["by_area"]) == set(e["areas"]), (planet, h)
+    for rasi in (4, 9):
+        d = client.get(f"/api/palan?rasi={rasi}&period=year&day=2026-12-23").json()
+        lines = [a["line"]["en"] for a in d["areas"]]
+        assert len(set(lines)) == 4, lines
+
+
+def test_palan_today_luck_and_remedy_follow_the_book():
+    import json
+    g = json.load(open("rulebook/grahas.json", encoding="utf-8"))["planets"]
+    assert g["Jupiter"]["colour"]["en"] == "Yellow" and g["Saturn"]["grain"]["en"] == "sesame"
+    d = client.get("/api/palan?rasi=4&period=day&day=2026-12-23").json()["today"]
+    assert d["remedy"]["planet"] == "Jupiter" and d["remedy"]["house"] == 1      # Simha: Jupiter is in Simha itself that day
+    assert d["remedy"]["deity"] == g["Jupiter"]["deity"] and d["remedy"]["grain"] == g["Jupiter"]["grain"]
+    assert d["luck"]["colour"] == g[d["luck"]["planet"]]["colour"]
+    v = client.get("/api/palan?rasi=7&period=day&day=2026-12-23").json()["today"]
+    assert v["remedy"]["planet"] == "Moon" and v["remedy"]["house"] == 8          # Viruchika: Chandrashtama that day
+    m = client.get("/api/palan?rasi=9&period=day&day=2026-12-23").json()["today"]
+    assert m["luck"]["basis"] == "lord" and m["luck"]["planet"] == "Saturn"       # Makara: none favourable, so its lord
+    # longer tabs weigh that period's planets: Simha's year remedy is for Ashtama Sani, and the Moon never decides a week or more
+    y = client.get("/api/palan?rasi=4&period=year&day=2026-12-23").json()["today"]
+    assert y["remedy"]["planet"] == "Saturn" and y["remedy"]["house"] == 8
+    for per in ("week", "month", "year"):
+        for r in range(12):
+            t = client.get(f"/api/palan?rasi={r}&period={per}&day=2026-12-23").json()["today"]
+            assert (t["luck"]["basis"] == "lord" or t["luck"]["planet"] != "Moon") and (t["remedy"] is None or t["remedy"]["planet"] != "Moon")
+
+
+def test_year_tab_is_the_tamil_year():
+    # "this year" runs Chithirai 1 to Panguni-end, and is named; before Chithirai it is still last year
+    import datetime as dt
+    import rasi_palan
+    a, b, label = rasi_palan.period_bounds("year", dt.date(2026, 12, 25))
+    assert (a.date(), b.date()) == (dt.date(2026, 4, 14), dt.date(2027, 4, 14))
+    assert label["en"].startswith("Parabhava year") and label["ta"].startswith("பராபவ வருடம்")
+    assert rasi_palan.period_bounds("year", dt.date(2026, 4, 13))[2]["en"].startswith("Visuvasu")
+    assert rasi_palan.period_bounds("year", dt.date(2027, 4, 14))[2]["en"].startswith("Plavanga")
+
+
+WHEN_BASE = {"date": "1995-06-15", "time": "10:30", "certainty": "exact",
+             "latitude": 13.08, "longitude": 80.27, "timezone": "Asia/Kolkata"}
+
+
+def test_when_questions_get_straight_dated_answers():
+    for q, lang, word in [("When will I get married?", "en", "Straight answer"),
+                          ("When will I have a child?", "en", "Straight answer"),
+                          ("எனக்கு எப்போது திருமணம் நடக்கும்?", "ta", "நேரடியாகச் சொல்கிறேன்"),
+                          ("எப்ப கல்யாணம்?", "ta", "நேரடியாகச் சொல்கிறேன்"),
+                          ("எப்போது சொந்த வீடு வாங்குவேன்?", "ta", "சொந்த வீடு"),
+                          ("எப்போது வெளிநாடு போவேன்?", "ta", "வெளிநாட்டுப் பயணத்துக்கு")]:
+        r = client.post("/api/ask", json={**WHEN_BASE, "question": q, "lang": lang}).json()
+        assert word in r["answer"], (q, r["answer"])
+        assert re.search(r"20\d\d", r["answer"]), q
+        assert "cannot say" not in r["answer"] and "சொல்ல முடியாது" not in r["answer"]
+
+
+def test_how_is_not_mistaken_for_when():
+    r = client.post("/api/ask", json={**WHEN_BASE, "question": "தொழில் எப்படி?", "lang": "ta"}).json()
+    assert "நேரடியாகச் சொல்கிறேன்" not in r["answer"]
+
+
+def test_when_answer_respects_age_and_unknown_time():
+    kid = client.post("/api/ask", json={**WHEN_BASE, "date": "2015-03-01",
+                                        "question": "When will I get married?", "lang": "en"}).json()
+    assert "after age 21" in kid["answer"]
+    years = [int(y) for y in re.findall(r"\b(20\d\d)\b", kid["answer"])]
+    assert all(y >= 2036 for y in years)
+    unknown = client.post("/api/ask", json={**WHEN_BASE, "time": None, "certainty": "unknown",
+                                            "question": "When will I get married?", "lang": "en"}).json()
+    assert "birth time" in unknown["answer"]
+
+
+def _talk(lines, lang="en"):
+    topic, out = None, []
+    for q in lines:
+        r = client.post("/api/ask", json={**WHEN_BASE, "question": q, "lang": lang, "context": topic}).json()
+        topic = r.get("topic")
+        out.append(r)
+    return out
+
+
+def test_new_life_questions_get_straight_answers():
+    for q, word in [("When will I buy my own house?", "own house"), ("When will I buy a car?", "vehicle"),
+                    ("When can I start my own business?", "business"), ("When is my Sade Sati?", "Sade Sati"),
+                    ("Which career suits me?", "fields that suit you"), ("Which god should I worship now?", "worship"),
+                    ("Is this a good time for me?", "Straight answer")]:
+        assert word in ask(q)["answer"], q
+
+
+def test_follow_ups_use_the_last_answer():
+    child, conceive, exact, nxt, gender, odd = _talk(["When will I have a child?", "is that conception or birth?",
+                                                     "which month exactly?", "what if I miss it?", "boy or girl?",
+                                                     "will it be twins?"])
+    assert "Conception" in child["answer"]
+    assert "conception would be roughly" in conceive["answer"]
+    assert "cannot give an exact date" in exact["answer"]
+    assert "next chances" in nxt["answer"]
+    assert "against the law" in gender["answer"]
+    assert "window your chart shows" in odd["answer"]
+    ta = _talk(["எப்போது குழந்தை பிறக்கும்?", "அது கருத்தரிப்பா, பிறப்பா?"], "ta")
+    assert "கருத்தரிப்பு ஏறக்குறைய" in ta[1]["answer"]
+
+
+def test_follow_up_context_is_dropped_for_a_new_topic():
+    first, second = _talk(["When will I have a child?", "What is my lagna?"])
+    assert "lagna" in second["answer"].casefold()
+
+
+def test_when_questions_get_a_window_even_without_birth_time():
+    for q, lang in (("எப்போது குழந்தை பிறக்கும்?", "ta"), ("When will I get married?", "en")):
+        a = client.post("/api/ask", json={**PRIYA, "certainty": "unknown", "question": q, "lang": lang}).json()
+        assert a["topic"].startswith("when:")
+        assert re.search(r"20\d\d", a["answer"])
+        assert "பிறந்த நேரம் தெரிந்தால்" in a["answer"] or "birth time" in a["answer"]
+
+
+def test_no_child_window_is_given_past_45():
+    old = {**PRIYA, "date": "1960-01-01"}
+    a = client.post("/api/ask", json={**old, "question": "When will I have a child?", "lang": "en"}).json()
+    assert "45" in a["answer"] and "passed" in a["answer"]
+    assert not re.search(r"20[3-9]\d", a["answer"])
+
+
+def test_no_marriage_window_is_given_past_60():
+    old = {**PRIYA, "date": "1960-01-01"}
+    a = client.post("/api/ask", json={**old, "question": "When will I get married?", "lang": "en"}).json()
+    assert "60" in a["answer"] and not re.search(r"20[3-9]\d", a["answer"])
+
+
+def test_unknown_time_answers_offer_to_add_the_time():
+    a = client.post("/api/ask", json={**PRIYA, "certainty": "unknown", "question": "When will I get married?",
+                                      "lang": "en"}).json()
+    assert a.get("needs_time") is True

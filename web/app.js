@@ -20,8 +20,8 @@ const MONTHS = {
 };
 const MONTHS_SHORT_TA = ["ஜன", "பிப்", "மார்", "ஏப்", "மே", "ஜூன்", "ஜூலை", "ஆக", "செப்", "அக்", "நவ", "டிச"];
 const FIRST_QUESTIONS = {
-  ta: ["என் லக்னம் என்ன?", "என் ராசி என்ன?", "எந்த தசை நடக்கிறது?", "தசை என்றால் என்ன?"],
-  en: ["What is my lagna?", "What is my Moon sign?", "What period am I in?", "What is a dasha?"],
+  ta: ["எனக்கு எப்போது திருமணம் நடக்கும்?", "இப்போது எனக்கு நல்ல காலமா?", "எப்போது குழந்தை பிறக்கும்?", "எனக்கு ஏழரைச் சனி எப்போது?"],
+  en: ["When will I get married?", "Is this a good time for me?", "When will I have a child?", "When is my Sade Sati?"],
 };
 
 let lang = "ta";      // language of the readings and the chat
@@ -29,6 +29,51 @@ let tamil = true;     // planet and sign names in Tamil
 let tamilNames = {};
 let place = null;     // the place picked from the list
 let current = null;   // { chart, name, place, request }
+
+/* ---------- birth details remembered on this device only (localStorage), so nobody types them twice ----------
+   One record per person: "me" from the birth form, "bride" and "groom" from marriage matching.
+   A record is { name, date, time, certainty, place: { name, region, latitude, longitude, timezone } }. */
+const SAVED = "astrojothidam.people";
+function savedAll() {
+  try { return JSON.parse(localStorage.getItem(SAVED)) || {}; } catch { return {}; }
+}
+function remembered(key) { return savedAll()[key] || null; }
+function remember(key, person) {
+  try { localStorage.setItem(SAVED, JSON.stringify({ ...savedAll(), [key]: person })); } catch { /* private mode: just don't remember */ }
+  syncForget();
+}
+function syncForget() {
+  const any = Object.keys(savedAll()).length > 0;
+  for (const id of ["forget", "m-forget"]) {
+    const b = document.getElementById(id);
+    if (!b) continue;
+    b.hidden = !any;
+    b.textContent = T("என் விவரங்களை மறந்துவிடுங்கள்", "Forget my details");
+  }
+}
+// Saved on the server only when the visitor ticked the box (consent).
+function saveDetails(source, people) {
+  const ids = window.ajIds ? window.ajIds() : {};
+  fetch("/api/details", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...ids, consent: true, source, people }) }).catch(() => {});
+}
+const personForServer = (role, name, request, where) => ({ role, name: name || null, date: request.date, time: request.time,
+  certainty: request.certainty, place: where.name, region: where.region || null,
+  latitude: where.latitude, longitude: where.longitude, timezone: where.timezone });
+
+function forgetAll() {
+  try { localStorage.removeItem(SAVED); } catch { /* nothing to remove */ }
+  const ids = window.ajIds ? window.ajIds() : {};
+  if (ids.visitor) fetch("/api/details/forget", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ visitor: ids.visitor }) }).catch(() => {});
+  for (const id of ["save-ok", "m-save-ok"]) { const box = document.getElementById(id); if (box) box.checked = false; }
+  $("birth-form").reset();
+  place = null;
+  $("place-note").textContent = "";
+  syncCertainty();
+  if (typeof clearMatchForms === "function") clearMatchForms();
+  syncForget();
+}
 
 /* ---------- small helpers ---------- */
 
@@ -82,15 +127,15 @@ async function getJson(url, options) {
   try {
     response = await fetch(url, options);
   } catch {
-    throw new Error(both("சர்வரை அடைய முடியவில்லை. அது இயங்குகிறதா என்று பார்த்து மீண்டும் முயலுங்கள்.",
+    throw new Error(both("இப்போது எங்கள் சர்வருடன் இணைக்க முடியவில்லை. இணைய இணைப்பைப் பார்த்துவிட்டு மீண்டும் முயன்று பாருங்கள்.",
       "Can't reach the server. Check that it is running, then try again."));
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {
     throw new Error(typeof body?.detail === "string" ? body.detail
-      : response.status === 422 ? both("பிறந்த விவரங்களில் ஏதோ தவறு உள்ளது. சரிபார்த்து மீண்டும் முயலுங்கள்.",
+      : response.status === 422 ? both("பிறந்த விவரங்களில் ஏதோ தவறு இருக்கிறது. ஒருமுறை சரிபார்த்துவிட்டு மீண்டும் முயன்று பாருங்கள்.",
         "Something in the birth details isn't right. Check them and try again.")
-      : both("சர்வரில் சிக்கல். சிறிது நேரம் கழித்து முயலுங்கள்.", "The server had a problem. Try again in a moment."));
+      : both("எங்கள் பக்கம் ஒரு சிறு சிக்கல். சற்று நேரம் கழித்து மீண்டும் முயன்று பாருங்கள்.", "The server had a problem. Try again in a moment."));
   }
   return body;
 }
@@ -102,11 +147,18 @@ function showView() {
   const asked = location.hash.slice(1).split("/")[0];
   const id = views.some(v => v.id === asked) ? asked : "home";
   views.forEach(v => { v.hidden = v.id !== id; });
-  document.querySelectorAll("nav a").forEach(a => {
-    if (a.hash === `#${id === "start" ? "kundli" : id}`) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
+  const here = `#${id === "start" ? "kundli" : id}`;
+  document.querySelectorAll(".av-nav > a").forEach(a => {
+    const on = a.getAttribute("href") === here || (a.dataset.link === "horoscope" && here === "#kundli");
+    a.classList.toggle("is-current", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  $("go-kundli").href = current ? "#kundli" : "#start";
+  document.querySelector(".av-drop > button")?.classList.toggle("is-current", here === "#match" || here === "#rasi");
+  document.querySelectorAll(".av-menu a").forEach(a => {
+    if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const goKundli = document.getElementById("go-kundli");   // built by home.js
+  if (goKundli) goKundli.href = current ? "#kundli" : "#start";
   showSection();
   scrollTo(0, 0);
 }
@@ -156,7 +208,7 @@ async function searchPlaces() {
   matches = found;
   closePlaces();
   $("place-note").textContent = matches.length ? ""
-    : both("பொருத்தம் இல்லை. வேறு எழுத்துக்கூட்டலை அல்லது அருகிலுள்ள பெரிய ஊரை முயலுங்கள்.",
+    : both("இந்தப் பெயரில் ஊர் கிடைக்கவில்லை. வேறு எழுத்துக்கூட்டலில் அல்லது அருகிலுள்ள பெரிய ஊரின் பெயரில் தேடிப் பாருங்கள்.",
       "No match. Try another spelling, or the nearest larger town.");
   $("place-list").replaceChildren(...matches.map((m, i) => {
     const item = el("li", { id: `place-${i}`, role: "option", "aria-selected": "false" },
@@ -204,11 +256,11 @@ document.querySelectorAll("[name=certainty]").forEach(radio =>
 $("birth-form").addEventListener("submit", async e => {
   e.preventDefault();
   const checks = [
-    ["date", $("date").value, both("பிறந்த தேதியை முழுமையாக உள்ளிடுங்கள்.", "Enter a complete date of birth.")],
+    ["date", $("date").value, both("பிறந்த தேதியை முழுமையாகக் கொடுங்கள்.", "Enter a complete date of birth.")],
     ["time", $("time").value || certainty() === "unknown",
-      both("பிறந்த நேரத்தை உள்ளிடுங்கள், அல்லது 'தெரியாது' என்பதைத் தேர்ந்தெடுங்கள்.",
+      both("பிறந்த நேரத்தைக் கொடுங்கள்; தெரியாவிட்டால் 'தெரியாது' என்பதைத் தொடுங்கள்.",
         "Enter the time of birth, or choose Not sure.")],
-    ["place", place, both("பட்டியலிலிருந்து பிறந்த ஊரைத் தேர்ந்தெடுங்கள்.", "Choose the place of birth from the list.")],
+    ["place", place, both("கீழே வரும் பட்டியலிலிருந்து பிறந்த ஊரைத் தேர்ந்தெடுங்கள்.", "Choose the place of birth from the list.")],
   ];
   for (const [id, ok] of checks) {
     if (ok) $(id).removeAttribute("aria-invalid");
@@ -218,7 +270,7 @@ $("birth-form").addEventListener("submit", async e => {
   $("form-error").textContent = problem ? problem[2] : "";
   if (problem) return $(problem[0]).focus();
 
-  const chosen = place, name = $("name").value.trim();   // the name stays in the browser
+  const chosen = place, name = $("name").value.trim();   // the name stays in the browser unless the box is ticked
   const request = {
     date: $("date").value, time: $("time").value || null, certainty: certainty(),
     latitude: chosen.latitude, longitude: chosen.longitude, timezone: chosen.timezone,
@@ -231,6 +283,9 @@ $("birth-form").addEventListener("submit", async e => {
       body: JSON.stringify(request),
     });
     current = { chart, name, place: chosen, request };
+    const gender = $("gender").value || null;
+    remember("me", { name, gender, date: request.date, time: request.time, certainty: request.certainty, place: chosen });
+    if ($("save-ok").checked) saveDetails("chart", [{ ...personForServer("self", name, request, chosen), gender }]);
     resetChat();
     render();
     location.hash = "kundli";
@@ -251,13 +306,20 @@ function say(who, text) {
   return bubble;
 }
 
+let chatTopic = null;          // what the last answer was about, so follow-ups are understood
+const chatAsked = new Set();   // suggestions already asked: new ones take their place
+
 function showChips(questions) {
-  $("chat-chips").replaceChildren(...questions.map(q =>
+  const fresh = questions.filter(q => !chatAsked.has(q.toLowerCase())).slice(0, 4);
+  $("chat-chips").replaceChildren(...fresh.map(q =>
     el("button", { type: "button", className: "chip", onclick: () => ask(q) }, q)));
 }
 
 function resetChat() {
   $("chat-log").replaceChildren();
+  $("chat-clear").hidden = true;
+  chatTopic = null;
+  chatAsked.clear();
   showChips(FIRST_QUESTIONS[lang]);
 }
 
@@ -265,16 +327,22 @@ async function ask(question) {
   question = question.trim();
   if (!question || !current) return;
   say("user", question);
+  $("chat-clear").hidden = false;
+  chatAsked.add(question.toLowerCase());
   $("chat-input").value = "";
   $("chat-send").disabled = true;
   try {
     const reply = await getJson("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...current.request, question, lang }),
+      body: JSON.stringify({ ...current.request, question, lang, context: chatTopic, ...(window.ajIds ? window.ajIds() : {}) }),
     });
+    chatTopic = reply.topic || null;
     const bubble = say("bot", reply.answer);
-    if (reply.why) bubble.append(el("p", { className: "note" }, `${T("அடிப்படை", "Based on")}: ${reply.why}`));
+    if (reply.why) bubble.append(el("p", { className: "note" }, `${T("ஜாதகக் கணக்கு —", "Based on:")} ${reply.why}`));
+    if (reply.needs_time) bubble.append(el("a", { href: "#start", className: "chip time-chip" },
+      T("பிறந்த நேரத்தைச் சேர்க்கவும் →", "Add your birth time →")));
+    rateAnswer(bubble, question);
     showChips(reply.suggestions);
   } catch (error) {
     say("bot", error.message);
@@ -283,6 +351,52 @@ async function ask(question) {
     $("chat-log").scrollTop = $("chat-log").scrollHeight;
   }
 }
+
+/* Was this answer useful? A thumbs-down opens a small box to say what was wrong. */
+function sendFeedback(item) {
+  return window.ajFeedback ? window.ajFeedback(item).then(r => r.ok) : Promise.resolve(false);
+}
+
+function feedbackBox(placeholder, onSend) {
+  const box = el("textarea", { maxLength: 1000, rows: 2, placeholder });
+  const send = el("button", { type: "button", className: "fb-send" }, T("அனுப்புங்கள்", "Send"));
+  const wrap = el("div", { className: "fb-box" }, box, send);
+  send.onclick = async () => {
+    const text = box.value.trim();
+    if (!text) { box.focus(); return; }
+    send.disabled = true;
+    const ok = await onSend(text);
+    wrap.replaceChildren(el("p", { className: "note" }, ok
+      ? T("நன்றி! உங்கள் கருத்து எங்களுக்கு வந்து சேர்ந்தது.", "Thank you! We got your note.")
+      : T("இப்போது அனுப்ப முடியவில்லை; சற்று நேரம் கழித்து முயலுங்கள்.", "Could not send it just now; please try again in a while.")));
+  };
+  return wrap;
+}
+
+function rateAnswer(bubble, question) {
+  const row = el("div", { className: "fb-row" });
+  const pick = async rating => {
+    row.replaceChildren(el("span", { className: "note" }, rating === "up"
+      ? T("நன்றி! உதவியாக இருந்தது மகிழ்ச்சி.", "Thanks! Glad it helped.")
+      : T("மன்னிக்கவும். எது சரியில்லை என்று சொன்னால் சரிசெய்கிறோம்.", "Sorry about that. Tell us what was off and we will fix it.")));
+    sendFeedback({ kind: "answer", rating, question });
+    if (rating === "down") row.append(feedbackBox(T("எது சரியில்லை?", "What was wrong?"),
+      text => sendFeedback({ kind: "answer", question, text })));   // the note only: the rating was sent already
+  };
+  row.append(
+    el("span", { className: "note" }, T("இந்தப் பதில் உதவியதா?", "Was this helpful?")),
+    el("button", { type: "button", className: "fb-btn", "aria-label": T("ஆம், உதவியது", "Yes, helpful"), onclick: () => pick("up") }, "👍"),
+    el("button", { type: "button", className: "fb-btn", "aria-label": T("இல்லை", "Not helpful"), onclick: () => pick("down") }, "👎"));
+  bubble.append(row);
+}
+
+// Clear chat: start the conversation again, with the first suggestions back.
+$("chat-clear").addEventListener("click", () => {
+  resetChat();
+  $("chat-input").value = "";
+  $("chat-input").focus();
+});
+
 
 $("chat-form").addEventListener("submit", e => {
   e.preventDefault();
@@ -293,27 +407,113 @@ $("chat-form").addEventListener("submit", e => {
 
 const timeUnknown = () => current.chart.certainty === "unknown";
 
+// Used if the server is older than this page and sends no chart guide: plain, non-clickable charts.
+const NO_GUIDE = { houses: [], details: { planets: new Proxy({}, { get: (_, p) => ({ title: String(p) }) }), houses: {} } };
+let chartPick = null, chartPickOwner = null;   // { type: "planet" | "house", key }
+
+function pickChart(type, key) {
+  chartPick = chartPick && chartPick.type === type && chartPick.key === key ? null : { type, key };
+  renderCharts();
+  if (chartPick) $("chart-detail").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
 function grid(key, title) {
-  const { chart } = current;
+  const { chart } = current, guide = plainText().guide || NO_GUIDE;
   const moonUnsure = key === "sign" && chart.birth_time.uncertain_facts.moon_sign;
+  const houseOf = sign => guide.houses.length
+    ? (SIGNS.indexOf(sign) - SIGNS.indexOf(chart.lagna.sign) + 12) % 12 + 1 : null;
   const cells = CELLS.map(i => {
     const sign = SIGNS[i];
     const isLagna = !timeUnknown() && chart.lagna[key] === sign;
-    const inside = Object.keys(chart.planets).filter(p => chart.planets[p][key] === sign)
-      .map(p => (tamil ? SHORT_TA : SHORT)[p] + (p === "Moon" && moonUnsure ? "?" : ""));
+    const house = key === "sign" ? houseOf(sign) : null;
     const content = el("b");
     if (isLagna) content.append(el("i", {}, tamil ? "லக்" : "Asc"), " ");
-    content.append(inside.join(" "));
-    return el("div", { className: isLagna ? "cell lagna" : "cell" },
-      el("small", {}, named(sign)), content);
+    Object.keys(chart.planets).filter(p => chart.planets[p][key] === sign).forEach(p => {
+      const picked = chartPick && chartPick.type === "planet" && chartPick.key === p;
+      content.append(el("button", { type: "button", className: `pl${picked ? " sel" : ""}`,
+        title: guide.details.planets[p].title, "aria-label": guide.details.planets[p].title,
+        "aria-pressed": String(Boolean(picked)),
+        onclick: e => { e.stopPropagation(); pickChart("planet", p); } },
+        (tamil ? SHORT_TA : SHORT)[p] + (p === "Moon" && moonUnsure ? "?" : "")), " ");
+    });
+    const picked = house && chartPick && chartPick.type === "house" && chartPick.key === String(house);
+    const props = { className: `cell${isLagna ? " lagna" : ""}${house ? " tap" : ""}${picked ? " sel" : ""}` };
+    if (house) Object.assign(props, { role: "button", tabIndex: 0, "aria-pressed": String(Boolean(picked)),
+      "aria-label": guide.details.houses[house].title,
+      onclick: () => pickChart("house", String(house)),
+      onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickChart("house", String(house)); } } });
+    return el("div", props, el("small", {}, named(sign)), content);
   });
   cells.splice(5, 0, el("div", { className: "middle" }, title,
-    el("small", {}, T("லஹிரி · முழு ராசி வீடு", "Lahiri · whole sign"))));
+    el("small", {}, T("லஹிரி அயனாம்சம்", "Lahiri · whole sign"))));
   return el("div", { className: "grid" }, ...cells);
 }
 
+function chartDetail(guide) {
+  const body = [];
+  if (!chartPick) {
+    body.push(el("p", { className: "hint" }, guide.hint));
+  } else {
+    const d = guide.details[chartPick.type === "planet" ? "planets" : "houses"][chartPick.key];
+    const rows = [[0, [d.represents]], [1, [d.placed]], [2, d.meaning], [3, d.relates]];
+    body.push(el("div", { className: "row" }, el("h3", {}, d.title),
+      el("button", { type: "button", className: "ghost", onclick: () => pickChart(chartPick.type, chartPick.key) }, guide.detail_close)),
+      ...rows.filter(([, lines]) => lines.length).map(([i, lines]) => el("div", { className: "dline" },
+        el("b", {}, guide.detail_labels[i]), ...lines.map(l => el("p", {}, l)))));
+  }
+  return el("div", { id: "chart-detail", className: `card chart-detail${chartPick ? " on" : ""}`, "aria-live": "polite" }, ...body);
+}
+
+function chartGuide(guide) {
+  return el("div", { className: "chart-guide" },
+    el("h3", {}, guide.steps_title),
+    el("p", {}, guide.steps_intro),
+    el("ol", {}, ...guide.steps.map(x => el("li", {}, x))),
+    el("div", { className: "key" }, el("b", {}, guide.key_title),
+      el("div", { className: "chips" }, ...guide.legend.map(k => el("span", { className: "kchip" },
+        el("b", {}, (tamil ? SHORT_TA : SHORT)[k.planet]), ` ${k.name}: ${k.means}`)))));
+}
+
+function chartFindings(guide) {
+  const parts = [];
+  if (guide.findings.length) {
+    parts.push(el("h3", {}, guide.findings_title), el("p", { className: "note" }, guide.findings_note),
+      el("div", { className: "findings" }, ...guide.findings.map(f => el("div", { className: "finding" },
+        el("b", {}, f.title), el("p", {}, f.text), el("small", {}, f.why)))));
+  }
+  if (guide.needs_time) parts.push(el("div", { className: "needs" }, guide.needs_time));
+  if (guide.houses.length) {
+    const [h, sg, pl, cv] = guide.houses_labels;
+    parts.push(el("h3", {}, guide.houses_title), el("p", { className: "note" }, guide.houses_note),
+      el("div", { className: "cal-wrap" }, el("table", { className: "houses" },
+        el("thead", {}, el("tr", {}, ...[h, sg, pl, cv].map(x => el("th", {}, x)))),
+        el("tbody", {}, ...guide.houses.map(r => el("tr", { className: "tap", tabIndex: 0,
+          onclick: () => pickChart("house", String(r.n)),
+          onkeydown: e => { if (e.key === "Enter") pickChart("house", String(r.n)); } },
+          el("td", {}, String(r.n)), el("td", {}, r.sign),
+          el("td", {}, r.planets.length ? r.planets.join(", ") : guide.empty), el("td", {}, r.means)))))));
+  }
+  parts.push(el("h3", {}, guide.uses_title), el("ul", { className: "uses" }, ...guide.uses.map(u => el("li", {},
+    el("span", {}, u.text),
+    ...(u.links || []).map(([href, label]) => el("a", { className: "secondary", href }, label)),
+    u.print ? el("button", { type: "button", className: "secondary no-print", onclick: savePdf }, u.print) : null))));
+  return parts;
+}
+
+function renderCharts() {
+  if (chartPickOwner !== current) { chartPick = null; chartPickOwner = current; }
+  const guide = plainText().guide, { captions } = plainText();
+  const charts = el("div", { className: "charts" },
+    grid("sign", T("ராசி", "Rasi")),
+    timeUnknown() ? needsTime({ ta: "நவாம்சக் கட்டத்துக்கு", en: "The Navamsa chart needs" })
+      : grid("d9_sign", T("நவாம்சம்", "Navamsa")));
+  $("sec-charts").replaceChildren(heading("ஜாதகக் கட்டங்கள்", "Birth charts"),
+    el("p", { className: "caption" }, captions.charts),
+    ...(guide ? [chartGuide(guide), charts, chartDetail(guide), ...chartFindings(guide)] : [charts]));
+}
+
 const needsTime = what => el("div", { className: "needs" }, T(
-  `${what.ta} பிறந்த நேரம் தேவை. தோராயமான நேரம் கூட இதைக் காட்ட உதவும்.`,
+  `${what.ta} உங்கள் பிறந்த நேரம் தேவை. தோராயமான நேரம் தெரிந்தாலும் போதும்.`,
   `${what.en} a birth time. Even an approximate time lets us show this.`));
 
 function planetTable() {
@@ -330,7 +530,7 @@ function planetTable() {
     // Rahu and Ketu always move backwards, so saying so tells nobody anything.
     const retrograde = p.retrograde && name !== "Rahu" && name !== "Ketu";
     const notes = [p.dignity ? dignityWord[p.dignity] : null,
-      retrograde ? T("வக்ரம்", "retrograde") : null].filter(Boolean).join(", ");
+      retrograde ? T("வக்கிரம்", "retrograde") : null].filter(Boolean).join(", ");
     const cells = [named(p.sign), (noTime ? T("சுமார் ", "about ") : "") + degrees(p.degree),
       named(p.nakshatra.name) + (noTime ? "" : ` · ${p.nakshatra.pada}`),
       ...(noTime ? [] : [p.house, named(p.d9_sign), named(p.d10_sign)])];
@@ -360,7 +560,7 @@ const DOSHAM_PILL = { present: "pill-mixed", reduced: "pill-mixed", none: "pill-
 
 function renderYogas() {
   const { dosham, yogas } = plainText().rules;
-  const parts = [heading("யோகம் & தோஷம்", "Yogas & Doshas")];
+  const parts = [heading("யோகமும் தோஷமும்", "Yogas & Doshas")];
   parts.push(el("div", { className: "dosh" },
     el("div", { className: "row" }, el("h3", {}, dosham.title),
       el("span", { className: `pill ${DOSHAM_PILL[dosham.status]}` }, dosham.label)),
@@ -391,15 +591,10 @@ function panchangamCard() {
 function renderSections() {
   renderYogas();
   const { captions } = plainText();
-  $("sec-charts").replaceChildren(heading("பிறப்பு கட்டங்கள்", "Birth charts"),
-    el("p", { className: "caption" }, captions.charts),
-    el("div", { className: "charts" },
-      grid("sign", T("ராசி", "Rasi")),
-      timeUnknown() ? needsTime({ ta: "நவாம்சக் கட்டத்துக்கு", en: "The Navamsa chart needs" })
-        : grid("d9_sign", T("நவாம்சம்", "Navamsa"))));
+  renderCharts();
   $("sec-planets").replaceChildren(heading("கிரக நிலைகள்", "Planet positions"),
     el("p", { className: "caption" }, captions.planets), planetTable());
-  $("sec-dasha").replaceChildren(heading("தசை & காலம்", "Dasha & timing"),
+  $("sec-dasha").replaceChildren(heading("தசா புக்தி", "Dasha & timing"),
     el("p", { className: "caption" }, captions.dasha),
     timeUnknown() ? needsTime({ ta: "தசைக் காலங்களுக்கு", en: "Dasha periods need" }) : dashaList());
 }
@@ -417,22 +612,22 @@ const ICONS = {
   book: "M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z",
 };
 const SECTIONS = [
-  { key: "overview", n: "01", icon: "person", tint: "#F8DDD6", group: 0, ta: "பிறப்பு விவரம்", en: "Birth overview",
+  { key: "overview", n: "01", icon: "person", tint: "#F8DDD6", group: 0, ta: "பிறப்பு விவரங்கள்", en: "Birth overview",
     chips: [["லக்னம்", "Lagna"], ["ராசி", "Rasi"], ["நட்சத்திரம்", "Nakshatra"]] },
-  { key: "charts", n: "02", icon: "chart", tint: "#F8DDD6", group: 0, ta: "பிறப்பு கட்டங்கள்", en: "Birth charts",
-    chips: [["ராசி கட்டம்", "Rasi chart"], ["நவாம்சம்", "Navamsa"]] },
+  { key: "charts", n: "02", icon: "chart", tint: "#F8DDD6", group: 0, ta: "ஜாதகக் கட்டங்கள்", en: "Birth charts",
+    chips: [["ராசிக் கட்டம்", "Rasi chart"], ["நவாம்சம்", "Navamsa"]] },
   { key: "planets", n: "03", icon: "planets", tint: "#F8DDD6", group: 0, ta: "கிரக நிலைகள்", en: "Planet positions",
-    chips: [["9 கிரகங்கள்", "9 planets"], ["வீடுகள்", "Houses"]] },
-  { key: "yogas", n: "04", icon: "sparkle", tint: "#F8DDD6", group: 1, ta: "யோகம் & தோஷம்", en: "Yogas & Doshas",
+    chips: [["நவக்கிரகங்கள்", "9 planets"], ["வீடுகள்", "Houses"]] },
+  { key: "yogas", n: "04", icon: "sparkle", tint: "#F8DDD6", group: 1, ta: "யோகமும் தோஷமும்", en: "Yogas & Doshas",
     chips: [["பாரம்பரிய அமைப்புகள்", "Traditional combinations"]] },
-  { key: "life", n: "05", icon: "briefcase", tint: "#F8DDD6", group: 1, ta: "வாழ்க்கைப் பகுப்பாய்வு", en: "Life analysis",
+  { key: "life", n: "05", icon: "briefcase", tint: "#F8DDD6", group: 1, ta: "வாழ்க்கைப் பலன்கள்", en: "Life analysis",
     chips: [["தொழில்", "Career"], ["திருமணம்", "Marriage"], ["பணம்", "Wealth"]] },
-  { key: "dasha", n: "06", icon: "calendar", tint: "#F8DDD6", group: 1, ta: "தசை & காலம்", en: "Dasha & timing",
-    chips: [["கடந்த", "Past"], ["நடப்பு", "Current"], ["வரும் காலம்", "Future"]] },
+  { key: "dasha", n: "06", icon: "calendar", tint: "#F8DDD6", group: 1, ta: "தசா புக்தி", en: "Dasha & timing",
+    chips: [["கடந்த காலம்", "Past"], ["இப்போது", "Current"], ["வரும் காலம்", "Future"]] },
 ];
 const GROUPS = [
-  { ta: "உங்கள் ஜாதகம்", en: "Your chart", sta: "பிறந்த நேரத்தின் அடிப்படை விவரங்கள்", sen: "The basic facts from your birth time" },
-  { ta: "பலன்களும் காலமும்", en: "Results & timing", sta: "வாழ்க்கையில் என்ன, எப்போது என்று அறிய", sen: "To see what happens in life, and when" },
+  { ta: "உங்கள் ஜாதகம்", en: "Your chart", sta: "நீங்கள் பிறந்த நேரத்தின் அடிப்படை விவரங்கள்", sen: "The basic facts from your birth time" },
+  { ta: "பலன்களும் காலமும்", en: "Results & timing", sta: "உங்கள் வாழ்க்கையில் என்ன, எப்போது நடக்கும் என்று அறிய", sen: "To see what happens in life, and when" },
 ];
 
 function icon(path) {
@@ -453,7 +648,7 @@ function renderTiles() {
   const tile = (s, first) => el("a", { className: "tile", href: `#kundli/${s.key}` },
     el("div", { className: "tile-top" },
       el("span", { className: "ico", style: `background:${s.tint}` }, icon(ICONS[s.icon])),
-      first ? el("span", { className: "start-here" }, T("தொடங்க இங்கே", "Start here")) : null,
+      first ? el("span", { className: "start-here" }, T("இங்கிருந்து தொடங்குங்கள்", "Start here")) : null,
       el("span", { className: "num" }, s.n)),
     el("b", {}, T(s.ta, s.en)), el("span", { className: "en" }, T(s.en, s.ta)),
     el("span", { className: "tile-chips" }, ...s.chips.map(c => el("em", {}, T(c[0], c[1])))));
@@ -473,32 +668,55 @@ function renderNow() {
     life.available ? el("p", { className: "headline" }, ...rich(life.headline))
       : el("p", { className: "muted" }, life.note),
     life.available ? el("div", { className: "row" }, el("span", { className: "status" }, life.status),
-      el("a", { href: "#kundli/life" }, T("முழு பகுப்பாய்வு →", "Full analysis →"))) : null);
+      el("a", { href: "#kundli/life", className: "more-link" }, T("முழுப் பலனையும் பாருங்கள் →", "Full analysis →"))) : null);
 }
 
 // Shows the profile page, or one section when the address is #kundli/<section>.
 function showSection() {
   const wanted = location.hash.slice(1).split("/")[1];
-  const open = Boolean(current) && SECTIONS.some(s => s.key === wanted && !s.off && s.key !== "ask");
+  const open = Boolean(current) && SECTIONS.some(s => s.key === wanted && !s.off);
   $("hub").hidden = open;
   $("facts").hidden = !open;   // the hub banner already shows these
   $("detail").hidden = !open;
   document.querySelectorAll("#detail > section").forEach(sec => { sec.hidden = sec.id !== `sec-${wanted}`; });
-  $("back").textContent = T("← உங்கள் சுயவிவரத்துக்குத் திரும்ப", "← Back to your profile");
+  $("back").textContent = T("← ஜாதக முகப்புக்குத் திரும்புங்கள்", "← Back to your horoscope");
 }
 
-function ruleTag(f) {
-  if (!f.id) return "";
-  return el("small", { className: "rule-tag ok", title: T("விதி எண்", "Rule number") }, f.id);
+// The whole horoscope as a PDF: the browser's own "Save as PDF", which shapes Tamil text correctly.
+// Every section is shown and every "why" opened for the print, then put back as it was.
+function savePdf() {
+  if (!current) return;
+  // the dasha list stays as it is: only the running dasha is open, else it would run to 2100 and beyond
+  const shut = [...$("kundli").querySelectorAll("details:not([open])")].filter(d => !d.closest("#sec-dasha"));
+  shut.forEach(d => { d.open = true; });
+  const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const head = el("div", { id: "print-head" }, el("b", {}, "AstroJothidam"),
+    el("span", {}, T(`ஜாதகம் · ${day(today)} அன்று எடுத்தது`, `Horoscope · made on ${day(today)}`)));
+  $("chart").prepend(head);
+  const title = document.title;
+  document.title = `AstroJothidam - ${current.name || T("ஜாதகம்", "Horoscope")} - ${current.chart.birth.local_time.slice(0, 10)}`;
+  document.body.classList.add("print-kundli");
+  const done = () => {
+    removeEventListener("afterprint", done);
+    document.body.classList.remove("print-kundli");
+    head.remove();
+    shut.forEach(d => { d.open = false; });
+    document.title = title;
+  };
+  addEventListener("afterprint", done);
+  window.print();
 }
+
+// Rule numbers (TIM-004 and so on) are for checking the rule book, not for readers: never shown.
+function ruleTag() { return null; }
 
 function factorsBox(area) {
   return el("div", { className: "why" },
-    el("div", { className: "title" }, T("ஏன்? ஜாதகக் காரணிகள்", "Why? The chart factors")),
+    el("div", { className: "title" }, T("ஏன்? உங்கள் ஜாதகம் சொல்லும் காரணங்கள்", "Why? The chart factors")),
     ...area.factors.map(f => el("div", { className: `factor ${f.mark === "+" ? "plus" : "minus"}` },
       el("b", {}, f.mark), el("span", {}, f.text), ruleTag(f))),
     ...(area.themes && area.themes.length ? [
-      el("div", { className: "title theme-title" }, T("இந்தத் துறையின் அடையாளங்கள்", "Themes in this area")),
+      el("div", { className: "title theme-title" }, T("இந்த விஷயத்தில் உங்களுக்குப் பொருந்துபவை", "Themes in this area")),
       ...area.themes.map(f => el("div", { className: "factor theme" },
         el("b", {}, "•"), el("span", {}, f.text), ruleTag(f)))] : []),
     el("p", { className: "note" }, area.rules));
@@ -527,7 +745,7 @@ function renderLife() {
       el("p", { className: "about" }, lead.about), el("p", {}, lead.text), factorsBox(lead)));
     parts.push(el("div", { className: "areas" }, ...life.areas.filter(a => a !== lead).map(a =>
       el("div", { className: "area" }, areaHeading(a, false), el("p", {}, a.text),
-        el("details", {}, el("summary", {}, T("ஏன்? காரணிகளைப் பார்க்க", "Why? Show the factors")),
+        el("details", {}, el("summary", {}, T("ஏன்? காரணங்களைப் பாருங்கள்", "Why? Show the factors")),
           factorsBox(a))))));
   }
   $("sec-life").replaceChildren(...parts);
@@ -535,19 +753,19 @@ function renderLife() {
 
 function renderPlain() {
   const { sections, placements, glossary, status } = plainText();
-  const parts = [heading("பிறப்பு விவரம்", "Birth overview"), el("p", { className: "note" }, status)];
+  const parts = [heading("பிறப்பு விவரங்கள்", "Birth overview"), el("p", { className: "note" }, status)];
   for (const s of sections) {
     parts.push(el("div", { className: "reading" }, el("h3", {}, s.title),
-      el("p", {}, s.text), el("p", { className: "note" }, `${T("அடிப்படை", "Based on")}: ${s.why}`)));
+      el("p", {}, s.text), el("p", { className: "note" }, `${T("ஜாதகக் கணக்கு —", "Based on:")} ${s.why}`)));
   }
   if (placements.length) {
-    parts.push(el("details", {}, el("summary", {}, T("கிரகம் வாரியாக", "Planet by planet")),
+    parts.push(el("details", {}, el("summary", {}, T("ஒவ்வொரு கிரகமாகப் பாருங்கள்", "Planet by planet")),
       ...placements.map(t => el("p", { className: "placement" }, t))));
   }
   parts.push(panchangamCard());
   $("sec-overview").replaceChildren(...parts);
   $("sec-learn").replaceChildren(heading("ஜோதிடம் கற்க", "Learn astrology"),
-    el("p", { className: "caption" }, T("இந்தப் பக்கத்தில் வரும் சொற்களின் பொருள்.", "What the words on these pages mean.")),
+    el("p", { className: "caption" }, T("இந்தப் பக்கங்களில் வரும் ஜோதிடச் சொற்களுக்கு எளிய விளக்கம்.", "What the words on these pages mean.")),
     ...glossary.map(g => el("p", { className: "term" }, el("b", {}, g.term), ` ${g.meaning}`)));
 }
 
@@ -555,7 +773,7 @@ function renderUncertain() {
   const { certainty: sure, birth_time: { uncertain_facts: facts } } = current.chart;
   const lines = [];
   if (sure === "unknown") {
-    lines.push(T("பிறந்த நேரம் தெரியாததால் கிரகங்கள் நண்பகலுக்குக் காட்டப்படுகின்றன. அன்று ராசி மாறிய கிரகம் அடுத்த ராசியில் இருந்திருக்கலாம்.",
+    lines.push(T("உங்கள் பிறந்த நேரம் தெரியாததால், அன்று மதியம் 12 மணிக்குக் கிரகங்கள் இருந்த இடத்தைக் காட்டுகிறோம். அன்று ராசி மாறிய கிரகம் இருந்தால், அது அடுத்த ராசியிலும் இருந்திருக்கலாம்.",
       "Birth time not known, so planets are shown for midday. A planet that changed sign that day could be in the neighbouring sign."));
   }
   for (const [fact, options] of Object.entries(facts)) {
@@ -566,7 +784,7 @@ function renderUncertain() {
   if (sure === "approx") {
     if (!lines.length) lines.push(T("± 15 நிமிடத்திலும் லக்னம், ராசி, நட்சத்திரம் மாறாது.",
       "Lagna, Moon sign and nakshatra stay the same across ± 15 minutes."));
-    lines.push(T("தசை தேதிகள் சுமார் 3 முதல் 12 வாரங்கள் மாறலாம்.", "Dasha dates could move by roughly 3 to 12 weeks."));
+    lines.push(T("தசா தேதிகள் சுமார் 3 முதல் 12 வாரங்கள் முன்பின் ஆகலாம்.", "Dasha dates could move by roughly 3 to 12 weeks."));
   }
   $("uncertain").hidden = !lines.length;
   $("uncertain").replaceChildren(...lines.map(text => el("p", {}, text)));
@@ -584,7 +802,7 @@ function renderPeriod() {
   const fill = el("div");
   fill.style.width = `${(Date.now() - start) / (end - start) * 100}%`;
   $("period").replaceChildren(
-    el("small", {}, T("தற்போதைய காலம்", "Current period")),
+    el("small", {}, T("இப்போது நடக்கும் காலம்", "Current period")),
     el("b", {}, label(now)),
     el("span", {}, `${month(now.start)} → ${month(now.end)}` +
       (next ? ` · ${T("அடுத்து", "then")}: ${label(next)}` : "")),
@@ -592,7 +810,9 @@ function renderPeriod() {
 }
 
 function render() {
-  $("names").textContent = tamil ? "Planet names: தமிழ்" : "Planet names: English";
+  syncForget();
+  $("names").textContent = T(`கிரகப் பெயர்கள்: ${tamil ? "தமிழில்" : "ஆங்கிலத்தில்"}`, `Planet names: ${tamil ? "Tamil" : "English"}`);
+  $("pdf").replaceChildren(icon("M12 4v11M7 10l5 5 5-5M5 20h14"), T("PDF-ஆகப் பதிவிறக்குங்கள்", "Download PDF"));
   $("no-chart").hidden = Boolean(current);
   $("chart").hidden = !current;
   if (!current) return;
@@ -626,6 +846,7 @@ function render() {
 
 function setLanguage(next) {
   lang = next;
+  tamil = next === "ta";       // planet and sign names follow the language; the names button can still switch them
   document.documentElement.lang = next;
   applyStatic(next);
   if (typeof renderTestimonials === "function") renderTestimonials();
@@ -634,17 +855,65 @@ function setLanguage(next) {
   if (current) resetChat();
   render();
   if (typeof renderMatch === "function") renderMatch();
+  if (typeof showCalendar === "function") showCalendar();
 }
 document.querySelectorAll("[data-lang]").forEach(b =>
   b.addEventListener("click", () => setLanguage(b.dataset.lang)));
 
+$("pdf").addEventListener("click", savePdf);
 $("names").addEventListener("click", () => {
   tamil = !tamil;
   render();
 });
 
 addEventListener("hashchange", showView);
+// privacy page: the owner's contact email, when one is set on the server (CONTACT_EMAIL)
+getJson("/api/site").then(site => {
+  if (!site.contact_email) return;
+  const link = document.querySelector("#pv-email a");
+  link.href = `mailto:${site.contact_email}`;
+  link.textContent = site.contact_email;
+  $("pv-email").hidden = false;
+}).catch(() => {});
+// privacy page contents: scroll to a section (a # link would switch page)
+document.querySelector(".legal-toc")?.addEventListener("click", e => {
+  const b = e.target.closest("[data-goto]");
+  if (b) document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 getJson("/api/names").then(names => { tamilNames = names; render(); }).catch(() => {});
 syncCertainty();
 render();
 showView();
+$("forget").addEventListener("click", forgetAll);
+$("m-forget")?.addEventListener("click", forgetAll);
+restoreMe();
+
+/* Fills the birth form from the details remembered on this device, and draws that chart again,
+   so coming back to the site opens straight on your horoscope. */
+async function restoreMe() {
+  const me = remembered("me");
+  syncForget();
+  if (!me || !me.place || !me.date) return;
+  $("name").value = me.name || "";
+  $("gender").value = me.gender || "";
+  $("date").value = me.date;
+  $("time").value = me.time || "";
+  const pick = document.querySelector(`[name=certainty][value="${me.certainty}"]`);
+  if (pick) pick.checked = true;
+  syncCertainty();
+  choosePlace(me.place);
+  if (current) return;
+  const request = { date: me.date, time: me.time || null, certainty: me.certainty || "exact",
+    latitude: me.place.latitude, longitude: me.place.longitude, timezone: me.place.timezone };
+  try {
+    const chart = await getJson("/api/chart", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request) });
+    if (current) return;   // the person sent the form meanwhile
+    current = { chart, name: me.name || "", place: me.place, request };
+    resetChat();
+    render();
+  } catch { /* the form is filled in; they can send it themselves */ }
+}
+
+/* Opening "#palan" (or any view id) directly makes the browser jump to that view's top, under the sticky header; start at the very top instead. */
+addEventListener("load", () => { if (scrollY && !location.hash.includes("/")) scrollTo(0, 0); });

@@ -3,7 +3,7 @@
 const USED_LABEL = {
   matching: ["திருமணப் பொருத்தம்", "Marriage matching"],
   kundli: ["ஜாதகம்", "Kundli"],
-  calendar: ["நாட்காட்டி", "Calendar"],
+  calendar: ["நல்ல காலம்", "Good Times"],
 };
 let testimonialList = [];
 
@@ -38,7 +38,7 @@ function slide(direction) {
   const track = document.getElementById("testimonial-cards");
   const card = track.querySelector(".tcard");
   if (!card) return;
-  const step = card.getBoundingClientRect().width + 18;
+  const step = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 18);   // offsetWidth: the same units as scrolling, also under the page zoom
   const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
   if (direction > 0 && atEnd) track.scrollTo({ left: 0, behavior: "smooth" });
   else track.scrollBy({ left: direction * step, behavior: "smooth" });

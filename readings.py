@@ -147,6 +147,11 @@ def _list(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " or " + items[-1]
 
 
+def _guide(chart: dict, certainty: str, now) -> dict:
+    import readings_charts   # imported here: readings_charts itself imports this module
+    return readings_charts.describe(chart, certainty, "en", now)
+
+
 def _period(chart: dict, now: datetime) -> tuple[dict, dict] | None:
     for main in chart["dashas"]:
         if datetime.fromisoformat(main["start"]) <= now < datetime.fromisoformat(main["end"]):
@@ -229,6 +234,7 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
     return {"sections": sections, "placements": placements,
             "life": life_areas(chart, certainty, now),
             "rules": readings_rules.describe(chart, certainty, "en"),
+            "guide": _guide(chart, certainty, now),
             "captions": CAPTIONS, "glossary": [
                 {"term": t, "meaning": m} for t, m in GLOSSARY],
             "status": "These readings describe tendencies in your chart, not certainties."}
@@ -240,6 +246,9 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
 # ---------------------------------------------------------------------------
 import re
 
+import readings_more
+import readings_when
+
 ORDINAL_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
                  "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9,
                  "tenth": 10, "eleventh": 11, "twelfth": 12}
@@ -250,10 +259,14 @@ HOUSE_NUMBER = re.compile(
 
 # Everyday topics, and the houses that tradition reads for them.
 TOPICS = [
+    (r"own business|my business|start(?:ing)? a (?:business|company|shop|firm)|self.?employ|businessfield", "business", [7, 10]),
+    (r"\bcar\b|\bbike\b|vehicle|scooter|two.?wheeler", "vehicle", [4]),
+    (r"own (?:house|home|flat)|new (?:house|home)|buy (?:a |my |our )?(?:house|home|flat|land|plot|apartment)|"
+     r"build (?:a |my )?(?:house|home)|apartment|\bplot\b", "home", [4]),
     (r"career|job|work|profession|promotion|business", "career", [10, 6]),
     (r"marri|wedding|spouse|husband|wife|partner|love", "marriage", [7]),
     (r"money|wealth|income|salary|saving|finance|rich", "money", [2, 11]),
-    (r"educat|study|studies|exam|school|college|learn", "education", [5, 4]),
+    (r"educat|study|studies|exam|school|college|learn|degree|masters|higher stud", "education", [5, 4]),
     (r"child|children|baby|kids?|pregnan", "children", [5]),
     (r"health|illness|disease|sick", "health", [1, 6]),
     (r"home|house purchase|property|land|vehicle|mother", "home", [4]),
@@ -263,6 +276,18 @@ TOPICS = [
 FUTURE_WORDS = re.compile(r"\b(when|will|going to|future|predict|prediction|"
                           r"chance|likely|good time|bad time|good year|bad year|year|20\d\d|"
                           r"lucky)\b")
+# Questions with their own straight answers (readings_more.py)
+INTENT_WORDS = [
+    ("sadesati", r"sadesati|sade ?sati|ezharai|elarai|ashtama sani|ardhashtama"),
+    ("careerfield", r"careerfield|which (?:career|job|profession|field|line)|what (?:career|job|profession|field) "
+                    r"(?:suits|is (?:good|best|right))|suit(?:s|able)? (?:for )?me|best (?:career|field|profession)"),
+    ("deity", r"\bdeity\b|which god|what god|worship|pray to|remed|parihar"),
+    ("goodnow", r"goodnow|good time (?:for me )?(?:now|right now)|(?:is|am) (?:this|now|it) (?:a )?good time|"
+                r"how is my time|my time (?:now|good)|current time good"),
+]
+# A "when" question about a life event gets dates (readings_when.py).
+WHEN_WORDS = re.compile(r"\b(when|will|going to|which year|what age|how soon|chance|likely|"
+                        r"future|predict|prediction|time for|get married|have a (?:baby|child)|20\d\d)\b")
 JUDGING = re.compile(r"\b(good|bad|lucky|unlucky|auspicious|harmful|benefic|"
                      r"malefic|dangerous|safe|problem|worry|bother)\b")
 DEFINITION_WORDS = re.compile(r"\b(what is|what's|what are|meaning|mean|means|"
@@ -292,7 +317,13 @@ NO_PREDICTIONS = ("I can describe tendencies from traditional rules, but I canno
 GREETING = ("Hello. I answer from your chart and a set of fixed rules, not AI, "
             "so I can explain what is on this page. Try one of the questions "
             "below, or type your own.")
-SUGGESTIONS = ["What is my lagna?", "What is my Moon sign?",
+SUGGESTIONS = ["When will I get married?", "When will I have a child?",
+               "When will I get a good job?", "When will I buy my own house?",
+               "Is this a good time for me?", "When is my Sade Sati?",
+               "When will I go abroad?",
+               "When can I start my own business?", "When will I buy a vehicle?",
+               "When will money come in?", "When is a good time for my studies?",
+               "Which god should I worship now?", "What is my lagna?", "What is my Moon sign?",
                "What period am I in?", "What is a dasha?",
                "Do I have Sevvai dosham?", "Which yogas do I have?",
                "Tell me about my career house", "Tell me about Saturn",
@@ -466,17 +497,21 @@ class _English:
 
     @staticmethod
     def fallback():
-        return {"answer": "Sorry, I did not understand that. I can explain your "
-                          "lagna, Moon sign, running period, any planet or house, "
-                          "and the words used on this page. Try one of the "
-                          "questions below.", "why": None}
+        return {"answer": "Sorry, I could not quite follow that. Ask me when marriage, a child, a job, "
+                          "your own house, a vehicle, travel abroad, your own business, money or studies "
+                          "will come, and I will give you dates. You can also ask about Sade Sati, the career "
+                          "that suits you, which god to worship, or your lagna, Moon sign and period. "
+                          "Try one of the questions below.", "why": None}
 
 
 def answer(question: str, chart: dict, certainty: str, now: datetime,
-           lang: str = "en") -> dict:
+           lang: str = "en", context: str | None = None, day_charts=None) -> dict:
     """Answer a question from the chart. Returns the answer, the chart fact it
-    rests on (or None) and a few follow-up questions."""
-    q = re.sub(r"\s+", " ", question.casefold()).strip()
+    rests on (or None), a topic tag the page sends back with the next question
+    (so a follow-up like "is that conception or birth?" is understood) and
+    follow-up questions to suggest."""
+    raw = re.sub(r"\s+", " ", question.casefold()).strip()
+    q = raw
     if lang == "ta":
         import readings_ta
         q = readings_ta.to_english_keywords(q)
@@ -487,8 +522,20 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
     mine = MINE_WORDS.search(q) is not None
     defining = DEFINITION_WORDS.search(q) is not None and not mine
     result = None
+    intent = next((k for k, pat in INTENT_WORDS if _first(pat, q)), None)
+    topic = next(((n, h) for pat, n, h in TOPICS if _first(pat, q)), None)
+    # a follow-up about the last answer: same topic or none named, and a follow-up word
+    if context and not intent and (topic is None or f"when:{topic[0]}" == context):
+        kind = next((k for k, pat in readings_when.FOLLOW if re.search(pat, raw + " " + q)), None)
+        if kind:
+            result = readings_when.follow_up(chart, certainty, now, context, raw + " " + q, lang, day_charts)
 
-    if not q or _first(r"^(hi|hello|hey|vanakkam|help)\b|what can (i|you)", q):
+    if result is not None:
+        pass
+    elif intent:
+        result = readings_more.INTENTS[intent](chart, certainty, now, lang)
+        result["topic"] = intent
+    elif not q or _first(r"^(hi|hello|hey|vanakkam|help)\b|what can (i|you)", q):
         result = out.greeting()
     elif _first(r"dosham|dosha\b|sevvai|chevvai|\bkuja\b|mangal dosh", q):
         result = out.dosham(c)
@@ -503,8 +550,9 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
             planet := next((p for p in PLANETS if re.search(rf"\b{p.casefold()}\b", q)), None)):
         result = out.planet(c, planet, q)
     else:
-        topic = next(((n, h) for pat, n, h in TOPICS if _first(pat, q)), None)
-        if topic and not defining:
+        if topic and not defining and topic[0] in readings_when.EVENTS and WHEN_WORDS.search(q):
+            result = readings_when.answer(chart, certainty, now, topic[0], lang, day_charts)
+        elif topic and not defining:
             result = out.topic(c, topic[0], topic[1], FUTURE_WORDS.search(q) is not None)
         elif _first(r"strong|weak|exalt|debilit|retrograde|best planet", q) and not defining:
             result = out.strength(c)
@@ -517,13 +565,19 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
         elif (term := next((t for t, pat in TERMS if _first(pat, q)), None)):
             result = out.term(term)
         elif FUTURE_WORDS.search(q):
-            result = out.future()
+            result = {**out.future(), "generic": True}
+    # nothing specific found, but we were talking about a life event: answer about that window, frankly
+    if context and (result is None or result.pop("generic", False)):
+        result = readings_when.follow_up(chart, certainty, now, context, raw + " " + q, lang, day_charts) or result
+    understood = result is not None
     if result is None:
         result = out.fallback()
+    result["understood"] = understood
+    result.setdefault("topic", context if result.get("why") is None and context else None)
     suggestions = out.SUGGESTIONS
-    asked = {s.casefold().rstrip("?") for s in suggestions
-             if question.casefold().strip().rstrip("?") == s.casefold().rstrip("?")}
-    result["suggestions"] = [s for s in suggestions if s.casefold().rstrip("?") not in asked][:4]
+    asked = question.casefold().strip().rstrip("?")
+    # the page hides the ones already asked and shows the first few left
+    result["suggestions"] = [s for s in suggestions if s.casefold().rstrip("?") != asked]
     return result
 
 

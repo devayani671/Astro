@@ -1,5 +1,5 @@
 {
-  "name": "Tara timing rules",
+  "name": "AstroJothidam timing rules",
   "mode": "draft",
   "note": "Draft mode counts every rule; live mode counts only approved ones. Scope 'all' rules apply to every area; 'area' rules apply to one area's houses.",
   "levels": {
@@ -27,7 +27,7 @@
       },
       "text": {
         "en": "Jupiter is in the {ord} house from your Moon sign, a good place for it. This helps.",
-        "ta": "குரு உங்கள் ராசியிலிருந்து {ord} வீட்டில் உள்ளது; இது நல்ல இடம். இது உதவும்."
+        "ta": "குரு உங்கள் ராசிக்கு {ord} இடத்தில் இருக்கிறார் — குருவுக்கு இது நல்ல இடம். இது உங்களுக்குத் துணை நிற்கும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -57,7 +57,7 @@
       },
       "text": {
         "en": "Saturn is in the {ord} house from your Moon sign. This is Sade Sati, a hard period in Tamil tradition (about 7½ years in all).",
-        "ta": "சனி உங்கள் ராசியிலிருந்து {ord} வீட்டில் உள்ளது. இது ஏழரைச் சனி; தமிழ் மரபில் இது கடினமான காலம் (மொத்தம் சுமார் 7½ ஆண்டுகள்)."
+        "ta": "சனி உங்கள் ராசிக்கு {ord} இடத்தில் இருக்கிறார் — இது ஏழரைச் சனி. தமிழ் மரபில் இது சோதனையான காலம் (மொத்தம் சுமார் 7½ ஆண்டுகள்); எதிலும் பொறுமையாக இருங்கள்."
       },
       "source": {
         "work": "Tamil astrological tradition (gochara / Sade Sati)",
@@ -86,7 +86,7 @@
       },
       "text": {
         "en": "Saturn is in the {ord} house from your Moon sign (Ardhashtama or Ashtama Saturn). Tradition counts this as a hard period.",
-        "ta": "சனி உங்கள் ராசியிலிருந்து {ord} வீட்டில் உள்ளது (அர்த்தாஷ்டம / அஷ்டமச் சனி). மரபு இதைக் கடினமான காலமாகக் கருதுகிறது."
+        "ta": "சனி உங்கள் ராசிக்கு {ord} இடத்தில் இருக்கிறார் (அர்த்தாஷ்டம / அஷ்டமச் சனி). மரபுப்படி இது சோதனையான காலம்; எதிலும் நிதானம் தேவை."
       },
       "source": {
         "work": "Tamil astrological tradition (gochara / Sade Sati)",
@@ -116,7 +116,7 @@
       },
       "text": {
         "en": "Saturn is in the {ord} house from your Moon sign, a good place for Saturn. This helps.",
-        "ta": "சனி உங்கள் ராசியிலிருந்து {ord} வீட்டில் உள்ளது; சனிக்கு இது நல்ல இடம். இது உதவும்."
+        "ta": "சனி உங்கள் ராசிக்கு {ord} இடத்தில் இருக்கிறார் — சனிக்கு இது நல்ல இடம். இது உங்களுக்குத் துணை நிற்கும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -145,7 +145,7 @@
       },
       "text": {
         "en": "Jupiter is in the {ord} house from your Moon sign, a difficult place for it. This works against you.",
-        "ta": "குரு உங்கள் ராசியிலிருந்து {ord} வீட்டில் உள்ளது; இது கடினமான இடம். இது உங்களுக்கு எதிராக உள்ளது."
+        "ta": "குரு உங்கள் ராசிக்கு {ord} இடத்தில் இருக்கிறார் — குருவுக்கு இது சாதகமான இடம் அல்ல. இது உங்களுக்கு எதிராக வேலை செய்யும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -177,7 +177,7 @@
       },
       "text": {
         "en": "Jupiter is in, or looking at, your {ord} house. This helps this area.",
-        "ta": "குரு உங்கள் {ord} வீட்டில் உள்ளது அல்லது அதைப் பார்க்கிறது. இது இந்தத் துறைக்கு உதவும்."
+        "ta": "குரு உங்கள் {ord} வீட்டில் இருக்கிறார், அல்லது அதைப் பார்க்கிறார். குரு பார்வை இந்த விஷயத்துக்கு நல்ல பலம்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -211,7 +211,7 @@
       },
       "text": {
         "en": "Saturn is in your {ord} house. This slows things down in this area.",
-        "ta": "சனி உங்கள் {ord} வீட்டில் உள்ளது. இது இந்தத் துறையில் காரியங்களை மெதுவாக்கும்."
+        "ta": "சனி உங்கள் {ord} வீட்டில் இருக்கிறார். இதனால் இந்த விஷயத்தில் காரியங்கள் கொஞ்சம் மெதுவாக நடக்கும்; பொறுமை தேவை."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -248,7 +248,7 @@
       },
       "text": {
         "en": "The {lord} main period {clause}, and your chart is naturally strong here. This helps.",
-        "ta": "{stem} தசை {clause}; இந்தத் துறையில் உங்கள் ஜாதகம் இயல்பாகவே வலுவாக உள்ளது. இது உதவும்."
+        "ta": "தசாநாதன் {lord} ({stem} தசை) {clause}. இந்த விஷயத்தில் உங்கள் ஜாதகம் இயல்பாகவே பலமாக இருக்கிறது — இது உங்களுக்கு உதவும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -285,7 +285,7 @@
       },
       "text": {
         "en": "The {lord} main period {clause}, and your chart is naturally weak here. This works against you.",
-        "ta": "{stem} தசை {clause}; இந்தத் துறையில் உங்கள் ஜாதகம் இயல்பாகவே பலவீனமாக உள்ளது. இது உங்களுக்கு எதிராக உள்ளது."
+        "ta": "தசாநாதன் {lord} ({stem} தசை) {clause}. ஆனால் இந்த விஷயத்தில் உங்கள் ஜாதகம் இயல்பாகவே பலவீனமாக இருப்பதால், இது உங்களுக்கு எதிராக வேலை செய்யும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -322,7 +322,7 @@
       },
       "text": {
         "en": "The {lord} sub-period {clause}, and your chart is naturally strong here. This helps.",
-        "ta": "{lord} புக்தி {clause}; இந்தத் துறையில் உங்கள் ஜாதகம் இயல்பாகவே வலுவாக உள்ளது. இது உதவும்."
+        "ta": "புக்திநாதன் {lord} {clause}. இந்த விஷயத்தில் உங்கள் ஜாதகம் இயல்பாகவே பலமாக இருக்கிறது — இது உங்களுக்கு உதவும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -359,7 +359,7 @@
       },
       "text": {
         "en": "The {lord} sub-period {clause}, and your chart is naturally weak here. This works against you.",
-        "ta": "{lord} புக்தி {clause}; இந்தத் துறையில் உங்கள் ஜாதகம் இயல்பாகவே பலவீனமாக உள்ளது. இது உங்களுக்கு எதிராக உள்ளது."
+        "ta": "புக்திநாதன் {lord} {clause}. ஆனால் இந்த விஷயத்தில் உங்கள் ஜாதகம் இயல்பாகவே பலவீனமாக இருப்பதால், இது உங்களுக்கு எதிராக வேலை செய்யும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -397,7 +397,7 @@
       },
       "text": {
         "en": "The {lord} main period {clause}, which puts this area in focus.",
-        "ta": "{stem} தசை {clause}; இது இந்தத் துறையை முன்னிலைப்படுத்துகிறது."
+        "ta": "தசாநாதன் {lord} ({stem} தசை) {clause}; அதனால் இந்தக் காலத்தில் இந்த விஷயம் உங்கள் வாழ்க்கையில் முன்னுக்கு வரும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",
@@ -435,7 +435,7 @@
       },
       "text": {
         "en": "The {lord} sub-period {clause}, which puts this area in focus.",
-        "ta": "{lord} புக்தி {clause}; இது இந்தத் துறையை முன்னிலைப்படுத்துகிறது."
+        "ta": "புக்திநாதன் {lord} {clause}; அதனால் இந்தக் காலத்தில் இந்த விஷயம் உங்கள் வாழ்க்கையில் முன்னுக்கு வரும்."
       },
       "source": {
         "work": "Brihat Parashara Hora Shastra",

@@ -1,0 +1,182 @@
+{
+  "name": "Planet attributes used for today's luck and remedy",
+  "source": {
+    "work": "Phaladeepika (Mantreswara), tr. V. Subrahmanya Sastri",
+    "chapter_2": "https://www.wisdomlib.org/hinduism/book/phaladeepika-by-mantreswara-text-and-translation/d/doc1621574.html",
+    "chapter_26": "https://www.wisdomlib.org/hinduism/book/phaladeepika-by-mantreswara-text-and-translation/d/doc1621598.html"
+  },
+  "note": "Colour: ch.2 slokas 8-14 (Rahu 33, Ketu 34). Direction: ch.2 slokas 15-16. Presiding deity: ch.2 sloka 27. Grain: ch.2 sloka 28. Remedy rule: ch.26 sloka 49 - when a planet is badly placed in transit, propitiate it with prayers agreeable to it, shanti rites, vows, gifts and worship. The book gives no lucky number, so none is shown. The wisdomlib text is not proofread; Ketu's deity is printed as Brahman, the same as Jupiter's.",
+  "planets": {
+    "Sun": {
+      "colour": {
+        "ta": "சிவப்பு",
+        "en": "Red",
+        "hex": "#C0392B"
+      },
+      "direction": {
+        "ta": "கிழக்கு",
+        "en": "East"
+      },
+      "deity": {
+        "ta": "சிவன்",
+        "en": "Shiva (Rudra)"
+      },
+      "grain": {
+        "ta": "கோதுமை",
+        "en": "wheat"
+      }
+    },
+    "Moon": {
+      "colour": {
+        "ta": "வெள்ளை",
+        "en": "White",
+        "hex": "#F4F1EA"
+      },
+      "direction": {
+        "ta": "வடமேற்கு",
+        "en": "North-west"
+      },
+      "deity": {
+        "ta": "அம்பாள் (பார்வதி)",
+        "en": "Amba (Parvati)"
+      },
+      "grain": {
+        "ta": "அரிசி",
+        "en": "rice"
+      }
+    },
+    "Mars": {
+      "colour": {
+        "ta": "சிவப்பு",
+        "en": "Red",
+        "hex": "#C0392B"
+      },
+      "direction": {
+        "ta": "தெற்கு",
+        "en": "South"
+      },
+      "deity": {
+        "ta": "முருகன் (குகன்)",
+        "en": "Murugan (Guha)"
+      },
+      "grain": {
+        "ta": "துவரை",
+        "en": "toor dal"
+      }
+    },
+    "Mercury": {
+      "colour": {
+        "ta": "பச்சை",
+        "en": "Green",
+        "hex": "#2E7D4F"
+      },
+      "direction": {
+        "ta": "வடக்கு",
+        "en": "North"
+      },
+      "deity": {
+        "ta": "விஷ்ணு",
+        "en": "Vishnu"
+      },
+      "grain": {
+        "ta": "பச்சைப் பயறு",
+        "en": "green gram"
+      }
+    },
+    "Jupiter": {
+      "colour": {
+        "ta": "மஞ்சள்",
+        "en": "Yellow",
+        "hex": "#E8B526"
+      },
+      "direction": {
+        "ta": "வடகிழக்கு",
+        "en": "North-east"
+      },
+      "deity": {
+        "ta": "பிரம்மா",
+        "en": "Brahma"
+      },
+      "grain": {
+        "ta": "கொண்டைக்கடலை",
+        "en": "Bengal gram"
+      }
+    },
+    "Venus": {
+      "colour": {
+        "ta": "பல வண்ணம்",
+        "en": "Many colours",
+        "hex": "linear-gradient(90deg,#E57373,#FFD54F,#81C784,#64B5F6)"
+      },
+      "direction": {
+        "ta": "தென்கிழக்கு",
+        "en": "South-east"
+      },
+      "deity": {
+        "ta": "லட்சுமி",
+        "en": "Lakshmi"
+      },
+      "grain": {
+        "ta": "மொச்சை",
+        "en": "field bean (mochai)"
+      }
+    },
+    "Saturn": {
+      "colour": {
+        "ta": "கருப்பு",
+        "en": "Black",
+        "hex": "#2B2B2B"
+      },
+      "direction": {
+        "ta": "மேற்கு",
+        "en": "West"
+      },
+      "deity": {
+        "ta": "காலன் (யமன்)",
+        "en": "Kala (Yama)"
+      },
+      "grain": {
+        "ta": "எள்",
+        "en": "sesame"
+      }
+    },
+    "Rahu": {
+      "colour": {
+        "ta": "கருப்பு",
+        "en": "Black",
+        "hex": "#2B2B2B"
+      },
+      "direction": {
+        "ta": "தென்மேற்கு",
+        "en": "South-west"
+      },
+      "deity": {
+        "ta": "ஆதிசேஷன்",
+        "en": "Adisesha"
+      },
+      "grain": {
+        "ta": "உளுந்து",
+        "en": "black gram"
+      }
+    },
+    "Ketu": {
+      "colour": {
+        "ta": "புகை நிறம்",
+        "en": "Smoky grey",
+        "hex": "#8A8580"
+      },
+      "direction": {
+        "ta": "தென்மேற்கு",
+        "en": "South-west"
+      },
+      "deity": {
+        "ta": "பிரம்மா",
+        "en": "Brahma"
+      },
+      "grain": {
+        "ta": "கொள்ளு",
+        "en": "horse gram"
+      }
+    }
+  }
+}

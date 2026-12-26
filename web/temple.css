@@ -1,0 +1,131 @@
+/* AstroJothidam: today's panchangam behind temple doors. Load after home.css. */
+.tc{--w:#7A0726;--g:#E3B25A;--ln:#F0D3A4;--green:#1C6A3A;--red:#9A1C1C;margin-top:12px;color:#4A2620;font-size:17px;line-height:1.45}
+.tc [hidden]{display:none!important}
+.tc svg{fill:none;stroke:none}
+.tc-i{flex:none;width:21px;height:21px;fill:none!important;stroke:#C2541B!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc-i.yes{stroke:var(--green)!important;stroke-width:2.6}.tc-i.no{stroke:var(--red)!important;stroke-width:2.6}
+/* closed */
+.av-s .tc-gate{position:relative;display:block;width:100%;height:425px;padding:0;overflow:hidden;perspective:1500px;border:2px solid var(--g);border-radius:22px;background:#FFF3D6;color:#4A2620;font:inherit;font-size:17px;line-height:1.4;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(160,100,30,.18)}
+.tc-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#FFE7AE,#E9A53B 45%,#7A0726)}
+.tc-door{position:absolute;top:0;bottom:0;width:50%;display:flex;align-items:center;background:linear-gradient(240deg,#FFF9EC,#FBE6BF);transition:transform 1s cubic-bezier(.5,.05,.3,1)}
+.tc-door.l{left:0;transform-origin:left center}.tc-door.r{right:0;background:linear-gradient(120deg,#FFF9EC,#FBE6BF);transform-origin:right center;justify-content:flex-end}
+.go .tc-door.l{transform:rotateY(82deg)}.go .tc-door.r{transform:rotateY(-82deg)}
+.tc-door::before{content:"";position:absolute;inset:11px;border:1.5px solid var(--g)}
+.tc-door.l::before{right:0;border-right:0;border-radius:14px 0 0 14px}.tc-door.r::before{left:0;border-left:0;border-radius:0 14px 14px 0}
+.tc-in{position:relative;z-index:1;width:calc(100% - 215px);padding:0 14px 0 40px}.tc-door.r .tc-in{padding:0 40px 0 14px}
+.tc-gate b{display:block;color:var(--w);font-size:19px;line-height:1.35}
+.tc-date{display:flex;align-items:center;gap:15px}.tc-date>span:nth-child(2){flex:1;font-size:19px}.tc-date>span>b{font-size:23px;white-space:nowrap}
+.tc-gate .tc-num{font-size:92px;line-height:.95;letter-spacing:-2px}
+.tc-gate .tc-day{flex:none;width:70px;height:70px;border-radius:50%;background:var(--w);border:2px solid #FFF6E2;outline:2px solid var(--g);color:#FFE3A0;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}.tc-gate .tc-day b{color:inherit;font-size:27px;line-height:1.05}
+.tc-bits{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:20px}
+.tc-bit{display:flex;align-items:center;gap:11px}.tc-bit small{display:block;font-size:15.5px}
+.tc-gate .tc-i{box-sizing:content-box;width:20px;height:20px;padding:8px;border-radius:50%;background:#FCE3D2}
+.tc-fine{display:block;padding:12px 16px 9px;border:1px solid #CFE3BF;border-radius:16px;background:#EFF7E6;color:var(--green);font-weight:600;text-align:center}.tc-fine b{color:var(--green)}
+.tc-times{display:block;margin-top:8px}.tc-time{display:flex;justify-content:space-between;gap:10px;padding:7px 0 3px;border-bottom:1px solid var(--ln)}.tc-time b{font-size:18px;white-space:nowrap}
+.tc-spec{display:block;margin-top:11px;text-align:center}
+.tc-mid{position:absolute;left:50%;bottom:16px;width:400px;margin-left:-200px;z-index:2;text-align:center;transform-origin:50% 60%;transition:transform 1s cubic-bezier(.5,.05,.3,1)}
+.tc-arch{display:block;width:372px;height:auto;margin:0 auto;overflow:visible}.tc-mid>b{margin:4px 0 7px;transition:color .5s}
+.go .tc-mid{transform:scale(1.1)}.go .tc-mid>b{color:#FFE9C4}
+.tc-leaf{transform-box:fill-box;transition:transform .8s cubic-bezier(.5,.05,.3,1)}.tc-leaf.l{transform-origin:left center}.tc-leaf.r{transform-origin:right center}
+.go .tc-leaf{transform:scaleX(0)}.tc-om{transition:opacity .25s}.go .tc-om{opacity:0}
+.tc-lotus{position:static}
+.tc-seal{display:inline-flex;align-items:center;min-height:42px;padding:3px 26px 0;border-radius:23px;border:2px solid #A9741F;outline:2px solid #FFE9B5;background:linear-gradient(140deg,#FBE3A4,#E3B25A);color:var(--w);font-size:17px;font-weight:700;box-shadow:0 5px 12px rgba(60,10,10,.25);transition:opacity .25s}
+.go .tc-seal{opacity:0}.tc-gate:hover .tc-seal{background:linear-gradient(140deg,#FFEDBD,#EBBE6C)}
+/* open */
+.tc-open{position:relative;padding:16px 56px 13px;border:2px solid var(--g);border-radius:22px;overflow:hidden;background:linear-gradient(#FFF6E3,#FDEBD0)}
+.tc-open::before,.tc-open::after{content:"";position:absolute;top:0;bottom:0;width:36px;background:linear-gradient(90deg,#F6D898,#FFF6E0,#F1CB80);border:solid var(--g);border-width:0 1.5px}
+.tc-open::before{left:0}.tc-open::after{right:0}
+.tc-cols{display:grid;grid-template-columns:minmax(0,1fr) 366px;gap:22px;align-items:start}
+.tc-left{display:flex;flex-direction:column;gap:14px;min-width:0}
+.av-s .tc h3{margin:0;font-size:20px;font-weight:700;line-height:1.45;color:var(--w)}
+.tc ul{margin:0;padding:0;list-style:none}.tc p{margin:0}
+.tc-pray{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tc-pray>div,.tc-sheet,.tc-gowri,.tc-next{border:1px solid var(--ln);border-radius:16px;background:#FFFAF2;overflow:hidden}
+.tc-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 20px;background:linear-gradient(100deg,#FDEBC8,#FBE0AE)}
+.tc-top>div{flex:1 1 260px}.tc-top b{color:var(--w)}.av-s .tc-top h3{font-size:25px;line-height:1.3}
+.tc-top .tc-day{flex:none;width:70px;height:70px;border-radius:50%;background:var(--w);border:2px solid #FFF6E2;outline:2px solid var(--g);color:#FFE3A0;font-size:14.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tc-top .tc-day b{color:inherit;font-size:25px;line-height:1.05}
+.tc-sheet table{width:calc(100% - 40px);margin:2px 20px 6px;border-collapse:collapse}
+.tc-sheet th,.tc-sheet td{padding:6px 14px 3px 0;border-bottom:1px solid var(--ln);text-align:left;font-weight:400}
+.tc-sheet th{width:126px}.tc-sheet td:nth-child(2){width:190px}.tc-sheet td b{font-size:20px;color:var(--w);white-space:nowrap}
+.tc-good{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 20px;background:#EFF7E6;border-top:1px solid var(--ln);color:var(--green)}
+.tc-good b{flex:1 1 120px;font-size:19px}.tc-good span{padding:5px 18px 2px;border:1px solid #CFE3BF;border-radius:20px;background:#fff;font-size:18px;font-weight:700;white-space:nowrap}
+.tc-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);font-size:16px;line-height:1.4}
+.tc-three>div{display:flex;align-items:center;gap:12px;padding:7px 8px 5px 20px}.tc-three b{display:block;font-size:18px;color:var(--w)}
+.tc-three .tc-i{box-sizing:content-box;width:19px;height:19px;padding:9px;border-radius:50%;background:#FCE3D2}
+.tc-pray{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.tc-pray>div{padding:11px 18px 9px}.tc-pray>div:first-child{display:flex;align-items:center;gap:16px;font-size:16px}
+.tc-pray img,.tc-pray .tc-lotus{flex:none;width:80px;height:92px;object-fit:cover;object-position:50% 10%;border-radius:40px 40px 8px 8px;border:2px solid var(--g)}
+.tc-pray p b{display:block;font-size:21px;line-height:1.4;color:var(--w)}
+.tc-pray li{display:flex;gap:11px;padding-top:4px;font-size:16px;line-height:1.35}.tc-pray li b{display:block;font-size:17px;color:var(--w)}
+.tc-verse{font-size:17px;padding-top:4px}
+.tc-gowri{padding:10px 18px 12px 20px}
+.tc-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}.tc-tabs span{margin-left:auto;font-size:15.5px;font-weight:600;color:var(--green)}
+.av-s .tc-tabs button{min-height:36px;padding:2px 16px 0;border:1.5px solid var(--g);border-radius:18px;background:#fff;color:var(--w);font-size:16.5px;font-weight:700}
+.av-s .tc-tabs button[aria-pressed=true]{background:var(--w);border-color:var(--w);color:#FFE3A0}
+.tc-slots{display:grid;grid-template-columns:46px minmax(0,1fr);gap:5px 8px;align-items:center}.tc-slots>b{font-size:16px;color:var(--w)}
+.tc-slots>div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.tc-slots.horai>div{grid-template-columns:repeat(12,minmax(0,1fr))}
+.tc-slots span{padding:5px 1px 2px;border-radius:7px;background:#FBE9E2;color:var(--red);font-size:15.5px;font-weight:600;line-height:1.3;text-align:center}
+.tc-slots .g{background:#E3F1D8;color:var(--green)}.tc-slots small{display:block;font-size:14px;font-weight:500;letter-spacing:-.4px;word-spacing:-1.5px}
+.tc-next{margin-top:12px;padding:9px 18px 8px}.av-s .tc-next h3{font-size:18px}.tc-next li{display:flex;justify-content:space-between;gap:12px;padding-top:2px;font-size:16px}.tc-next b{color:var(--w)}
+.av-s .tc-card{display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(92,3,25,.2);cursor:pointer}
+.tc-card svg,.tc-big svg{display:block;width:100%;height:auto;fill:#000}
+.tc-act{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.av-s .tc-act button,.av-s .tc-shut{min-height:48px;padding:3px 12px 0;border-radius:24px;font-size:17px;font-weight:700;white-space:nowrap}
+.av-s .tc-act .wa{background:#1B7A42;color:#fff}.av-s .tc-act .wa:hover{background:#14612F}
+.av-s .tc-act .dl{border:1.5px solid var(--w);background:#FFFAF2;color:var(--w)}.av-s .tc-act .dl:hover{background:#FFF3D9}
+.tc-right>p{margin-top:8px;text-align:center;font-size:16px}
+.av-s .tc-shut{display:flex;align-items:center;gap:10px;margin:10px auto 0;padding:3px 24px 0;background:var(--w);color:#FFE9C4}.av-s .tc-shut:hover{background:#5C0319}
+.tc-shut .tc-i{stroke:currentColor!important;stroke-width:2.4}
+.tc-big{width:min(640px,94vw);max-height:94vh;padding:0;border:0;background:#FFF9EC}
+.tc-big::backdrop{background:rgba(50,5,18,.7)}
+.av-s .tc-big button{position:sticky;top:10px;float:right;z-index:1;margin:10px 10px -56px 0;min-height:46px;padding:3px 20px 0;border-radius:23px;background:var(--w);color:#fff;font-weight:700}
+@media (max-width:1060px){.tc-cols{grid-template-columns:minmax(0,1fr)}.tc-right{width:100%;max-width:430px;margin:0 auto}}
+@media (max-width:700px){
+  .tc{font-size:16px}.av-s .tc-gate{font-size:15px}
+  .av-s .tc-gate{height:790px}.tc-door{align-items:flex-start;padding-top:408px}.tc-in,.tc-door.r .tc-in{width:100%;padding:0 18px 0 22px;text-align:center}.tc-door.r .tc-in{padding:0 22px 0 8px}.tc-door.l .tc-in{padding-right:8px}
+  .tc-mid{bottom:auto;top:26px;width:300px;margin-left:-150px}.tc-arch{width:290px}.tc-mid>b{margin:5px 0 8px}
+  .tc-date{flex-direction:column;gap:5px}.tc-date>span:nth-child(2){font-size:16px}.tc-date>span>b{font-size:17px}.tc-gate .tc-num{font-size:76px}.tc-gate .tc-day{order:3;margin-top:4px;width:66px;height:66px;font-size:14px}.tc-gate .tc-day b{font-size:23px}
+  .tc-gate b,.tc-time b{font-size:16px;letter-spacing:-.3px}.tc-bits{grid-template-columns:minmax(0,1fr);gap:7px;margin-top:12px}.tc-bit{display:block}.tc-gate .tc-bit .tc-i,.tc-bit.sm{display:none}
+  .tc-fine{padding:9px 2px 6px}.tc-time{display:block}.tc-spec{margin-top:8px}
+  .tc-gowri{padding:10px 12px}.tc-tabs span{display:none}.tc-slots{grid-template-columns:minmax(0,1fr)}.tc-slots>div,.tc-slots.horai>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tc-open{padding:14px 18px 16px}.tc-open::before,.tc-open::after{width:9px}
+  .tc-pray{grid-template-columns:minmax(0,1fr)}
+  .tc-top,.tc-good{padding-left:14px;padding-right:14px}.av-s .tc-top h3{font-size:21px}
+  .tc-sheet table{width:auto;margin:2px 14px 6px;display:block}.tc-sheet tbody{display:block}.tc-sheet tr{display:grid;grid-template-columns:104px 1fr;padding:6px 0 3px;border-bottom:1px solid var(--ln)}
+  .tc-sheet th,.tc-sheet td{padding:0;border:0;width:auto!important}.tc-sheet td:last-child{grid-column:2;font-size:15.5px}
+  .tc-good b{flex-basis:100%}.tc-good span{padding:5px 12px 2px;font-size:15.5px}
+  .tc-three{grid-template-columns:minmax(0,1fr)}.tc-three>div{padding-left:14px}
+}
+@media (prefers-reduced-motion:reduce){.tc-door,.tc-mid,.tc-seal,.tc-leaf,.tc-om{transition:none}}
+/* AstroJothidam: keep each time on one line on the closed doors (laptop widths) */
+@media (min-width:1100px){.tc-bits{grid-template-columns:auto auto;justify-content:start;gap:14px 22px}.tc-bit>span,.tc-bit b,.tc-bit small{white-space:nowrap}}
+/* AstroJothidam: tablets and small windows (701-1099px) are too narrow for the side doors next to the arch,
+   so the closed doors stack the same way as on phones: arch on top, details below */
+@media (min-width:701px) and (max-width:1099px){
+  .av-s .tc-gate{height:860px}.tc-door{align-items:flex-start;padding-top:450px}.tc-in,.tc-door.r .tc-in{width:100%;padding:0 18px 0 34px;text-align:center}.tc-door.r .tc-in{padding:0 34px 0 18px}
+  .tc-mid{bottom:auto;top:26px}
+  .tc-date{flex-direction:column;gap:5px}.tc-gate .tc-num{font-size:80px}.tc-gate .tc-day{order:3;margin-top:4px}
+  .tc-bits{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.tc-bit{display:block}.tc-gate .tc-bit .tc-i,.tc-bit.sm{display:none}
+  .tc-time{display:block}
+}
+/* AstroJothidam: a shorter closed panchangam on laptops and desktops */
+@media (min-width:1100px){
+  .av-s .tc-gate{height:350px}
+  .tc-mid{width:330px;margin-left:-165px;bottom:12px}.tc-arch{width:300px}.tc-mid>b{margin:2px 0 5px;font-size:17px}
+  .tc-seal{min-height:38px;font-size:16px}
+  .tc-gate .tc-num{font-size:78px}.tc-date>span>b{font-size:21px}.tc-gate .tc-day{width:62px;height:62px;font-size:14px}.tc-gate .tc-day b{font-size:24px}
+  .tc-bits{margin-top:14px;gap:10px 22px}.tc-gate b{font-size:18px}.tc-time b{font-size:17px}
+  .tc-in{width:calc(100% - 178px)}
+}
+/* AstroJothidam: the top "close the doors" button sits at the right end of the heading */
+.av-s .tc-shut.tc-shut-top{margin:0 0 0 auto;flex:none;min-height:42px;font-size:16px;background:#7A0726;color:#FFE9C4}.av-s .tc-shut.tc-shut-top:hover{background:#5C0319}
+.av-s .tc-shut.tc-shut-top[hidden]{display:none}
+/* AstroJothidam: the Panchangam page */
+.pj-page .pj-in{max-width:1140px;margin:0 auto;padding:28px 0 48px}
+.pj-page .pj-head h2{margin:0;font-size:25px;font-weight:700;color:#7A0726}
+@media (max-width:1180px){.pj-page .pj-in{padding:22px 16px 40px}}
+/* small phones: the two share buttons stack and wrap instead of pushing the page sideways */
+@media (max-width:480px){.tc-act{grid-template-columns:1fr}.av-s .tc-act button{white-space:normal;font-size:16px}}
+/* phones: the inner box already has side padding; the page adding its own pushed it past the screen */
+@media (max-width:600px){main.pj-page{padding-left:0;padding-right:0}}

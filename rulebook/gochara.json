@@ -1,0 +1,1560 @@
+{
+  "name": "Gochara (transits counted from the Moon sign)",
+  "source": {
+    "work": "Phaladeepika (Mantreswara), chapter 26, tr. V. Subrahmanya Sastri",
+    "url": "https://www.wisdomlib.org/hinduism/book/phaladeepika-by-mantreswara-text-and-translation/d/doc1621598.html",
+    "cross_check": "Ernst Wilhelm, 'Gocara: results of transits from the Moon', vedic-astrology.net/FreeClasses/Gocara.pdf"
+  },
+  "note": "Wording is a plain, softened summary of the verses: no deaths or disasters are predicted. Good houses are from slokas 2-8 (with the 11th added as the later slokas do). Vedha (obstruction) is applied only where a sloka gives the pairs. Rahu and Ketu follow the Sun's good houses (sloka 3); Ketu has no house-by-house list in the chapter, so only good or not good is said. Sloka 31: a planet in its own or exaltation sign does no harm from a bad house, and one in its fall gives no good from a good house.",
+  "good": {
+    "Sun": [
+      3,
+      6,
+      10,
+      11
+    ],
+    "Moon": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      11
+    ],
+    "Mars": [
+      3,
+      6,
+      11
+    ],
+    "Mercury": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      11
+    ],
+    "Jupiter": [
+      2,
+      5,
+      7,
+      9,
+      11
+    ],
+    "Venus": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      11,
+      12
+    ],
+    "Saturn": [
+      3,
+      6,
+      11
+    ],
+    "Rahu": [
+      3,
+      6,
+      10,
+      11
+    ],
+    "Ketu": [
+      3,
+      6,
+      10,
+      11
+    ]
+  },
+  "vedha": {
+    "Sun": {
+      "pairs": {
+        "3": 9,
+        "6": 12,
+        "10": 4,
+        "11": 5
+      },
+      "except": [
+        "Saturn"
+      ],
+      "sloka": 3
+    },
+    "Moon": {
+      "pairs": {
+        "1": 5,
+        "3": 9,
+        "6": 12,
+        "7": 2,
+        "10": 4,
+        "11": 8
+      },
+      "except": [
+        "Mercury"
+      ],
+      "sloka": 4
+    },
+    "Mars": {
+      "pairs": {
+        "3": 12,
+        "6": 9,
+        "11": 5
+      },
+      "except": [],
+      "sloka": 5
+    },
+    "Mercury": {
+      "pairs": {
+        "2": 5,
+        "4": 3,
+        "6": 9,
+        "8": 1,
+        "10": 8,
+        "11": 12
+      },
+      "except": [
+        "Moon"
+      ],
+      "sloka": 6
+    },
+    "Jupiter": {
+      "pairs": {
+        "2": 12,
+        "5": 4,
+        "7": 3,
+        "9": 10,
+        "11": 8
+      },
+      "except": [],
+      "sloka": 7
+    },
+    "Venus": {
+      "pairs": {
+        "1": 8,
+        "2": 7,
+        "3": 1,
+        "4": 10,
+        "5": 9,
+        "8": 5,
+        "9": 11,
+        "11": 3,
+        "12": 6
+      },
+      "except": [],
+      "sloka": 8
+    },
+    "Saturn": {
+      "pairs": {
+        "3": 12,
+        "6": 9,
+        "11": 5
+      },
+      "except": [
+        "Sun"
+      ],
+      "sloka": 5
+    }
+  },
+  "dignity": {
+    "exalted": {
+      "Sun": 0,
+      "Moon": 1,
+      "Mars": 9,
+      "Mercury": 5,
+      "Jupiter": 3,
+      "Venus": 11,
+      "Saturn": 6
+    },
+    "own": {
+      "Sun": [
+        4
+      ],
+      "Moon": [
+        3
+      ],
+      "Mars": [
+        0,
+        7
+      ],
+      "Mercury": [
+        2,
+        5
+      ],
+      "Jupiter": [
+        8,
+        11
+      ],
+      "Venus": [
+        1,
+        6
+      ],
+      "Saturn": [
+        9,
+        10
+      ]
+    }
+  },
+  "effects": {
+    "Sun": {
+      "sloka": "9-11",
+      "1": {
+        "areas": [
+          "health",
+          "money"
+        ],
+        "en": "You may feel tired and short-tempered, money goes out, and journeys feel heavy.",
+        "ta": "உடம்பில் சோர்வும் மனதில் எரிச்சலும் இருக்கும். செலவுகள் கூடும்; பயணங்களும் உங்களைக் களைப்படையச் செய்யும்.",
+        "by_area": {
+          "health": {
+            "en": "You may feel tired and short-tempered; rest well.",
+            "ta": "உடம்பு சோர்வாகவும் மனம் எரிச்சலாகவும் இருக்கும். போதுமான ஓய்வு எடுத்துக்கொள்ளுங்கள்."
+          },
+          "money": {
+            "en": "Money goes out faster than usual, and journeys cost more.",
+            "ta": "வழக்கத்தைவிடச் செலவு கூடும்; பயணங்களுக்கும் அதிகம் செலவாகும்."
+          }
+        }
+      },
+      "2": {
+        "areas": [
+          "money"
+        ],
+        "en": "Money can slip away and others may mislead you; avoid being stubborn.",
+        "ta": "பணம் கைநழுவிப் போகலாம்; சிலர் உங்களை ஏமாற்றவும் கூடும். இந்த நேரத்தில் பிடிவாதம் பிடிக்காதீர்கள்."
+      },
+      "3": {
+        "areas": [
+          "work",
+          "money",
+          "health"
+        ],
+        "en": "A new position, more money and good health are likely, and you will get the better of rivals.",
+        "ta": "புதிய பதவி, பணவரவு, நல்ல உடல்நலம் — எல்லாமே உங்களுக்குக் கிடைக்கும். போட்டியாளர்களையும் நீங்கள் வென்றுவிடுவீர்கள்.",
+        "by_area": {
+          "work": {
+            "en": "A new position is likely and you get the better of rivals.",
+            "ta": "உங்களுக்குப் புதிய பதவி கிடைக்க வாய்ப்பு உண்டு; போட்டியாளர்களையும் வெல்வீர்கள்."
+          },
+          "money": {
+            "en": "Money comes in.",
+            "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+          },
+          "health": {
+            "en": "Health is good.",
+            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+          }
+        }
+      },
+      "4": {
+        "areas": [
+          "health",
+          "family"
+        ],
+        "en": "Health may dip, and there can be strain at home and in married life.",
+        "ta": "உடல்நலம் சற்றுக் குறையலாம். வீட்டிலும், கணவன்-மனைவிக்குள்ளும் சிறு நெருடல்கள் வரலாம்.",
+        "by_area": {
+          "health": {
+            "en": "Health may dip a little.",
+            "ta": "உங்கள் உடல்நலம் சற்றுக் குறையலாம்."
+          },
+          "family": {
+            "en": "There can be strain at home and in married life; be patient.",
+            "ta": "வீட்டிலும், கணவன்-மனைவிக்குள்ளும் சிறு நெருடல்கள் வரலாம். கொஞ்சம் பொறுமையாக இருங்கள்."
+          }
+        }
+      },
+      "5": {
+        "areas": [
+          "health"
+        ],
+        "en": "The mind may be restless, with minor illness and some awkward moments.",
+        "ta": "மனம் குழப்பமாக இருக்கலாம். சிறு உடல்நலக் குறைவும் சில சங்கடமான சூழ்நிலைகளும் வரலாம்."
+      },
+      "6": {
+        "areas": [
+          "health",
+          "work"
+        ],
+        "en": "Illness and rivals move away, and your worries ease.",
+        "ta": "நோயும் எதிரிகளும் உங்களை விட்டு விலகுவார்கள்; கவலைகள் குறையும்.",
+        "by_area": {
+          "health": {
+            "en": "Illness eases and worries lift.",
+            "ta": "நோய் விலகும்; மனக் கவலைகளும் குறையும்."
+          },
+          "work": {
+            "en": "Rivals at work back off.",
+            "ta": "வேலையில் உங்களுடன் போட்டியிடுபவர்கள் பின்வாங்குவார்கள்."
+          }
+        }
+      },
+      "7": {
+        "areas": [
+          "health",
+          "family"
+        ],
+        "en": "Travel can be tiring, the stomach may give trouble, and you may face some disrespect.",
+        "ta": "பயணங்கள் உங்களைக் களைப்படையச் செய்யும். வயிற்றுக் கோளாறு வரலாம்; சிலர் உங்களை மதிக்காமலும் போகலாம்.",
+        "by_area": {
+          "health": {
+            "en": "Travel can tire you, and the stomach may give trouble.",
+            "ta": "பயணங்கள் உங்களைக் களைப்படையச் செய்யும்; வயிற்றுக் கோளாறும் வரலாம்."
+          },
+          "family": {
+            "en": "Some disrespect, or friction with your spouse, is possible.",
+            "ta": "சிலர் உங்களை மதிக்காமல் போகலாம்; வாழ்க்கைத் துணையுடனும் சிறு நெருடல் வரலாம்."
+          }
+        }
+      },
+      "8": {
+        "areas": [
+          "health",
+          "work",
+          "family"
+        ],
+        "en": "Worry, illness and quarrels are possible, along with friction with seniors.",
+        "ta": "மனதில் பயம், உடல்நலக் குறைவு, சண்டைகள் வரலாம். மேலதிகாரிகளுடனும் மனக்கசப்பு ஏற்படலாம்.",
+        "by_area": {
+          "health": {
+            "en": "Worry and illness are possible; look after yourself.",
+            "ta": "மனதில் பயமும் உடல்நலக் குறைவும் வரலாம். உடம்பை நன்றாகக் கவனித்துக்கொள்ளுங்கள்."
+          },
+          "work": {
+            "en": "Friction with seniors is possible; work quietly.",
+            "ta": "மேலதிகாரிகளுடன் மனக்கசப்பு வரலாம். அமைதியாக நடந்துகொள்ளுங்கள்."
+          },
+          "family": {
+            "en": "Quarrels can flare up at home.",
+            "ta": "வீட்டில் சண்டைகள் வரலாம்."
+          }
+        }
+      },
+      "9": {
+        "areas": [
+          "family",
+          "work"
+        ],
+        "en": "Expect setbacks and low spirits, and some distance from relatives.",
+        "ta": "காரியங்களில் தடைகளும் மனச்சோர்வும் வரலாம். உறவினர்களுடன் இடைவெளியும் ஏற்படலாம்.",
+        "by_area": {
+          "family": {
+            "en": "You may feel distant from relatives.",
+            "ta": "உறவினர்களுடன் இடைவெளி ஏற்படலாம்."
+          },
+          "work": {
+            "en": "Setbacks may slow you down and lower your spirits.",
+            "ta": "தடைகளால் உங்கள் வேலைகள் தாமதமாகலாம்; மனமும் சோர்வாக இருக்கும்."
+          }
+        }
+      },
+      "10": {
+        "areas": [
+          "work"
+        ],
+        "en": "A big task you have taken up gets completed successfully.",
+        "ta": "நீங்கள் கையில் எடுத்த பெரிய காரியம் வெற்றிகரமாக முடியும்."
+      },
+      "11": {
+        "areas": [
+          "work",
+          "money",
+          "health"
+        ],
+        "en": "A new position, honour, more money and good health are likely.",
+        "ta": "புதிய பதவி, கௌரவம், பணவரவு, நல்ல உடல்நலம் — இவை உங்களைத் தேடி வரும்.",
+        "by_area": {
+          "work": {
+            "en": "A new position or honour is likely.",
+            "ta": "உங்களுக்குப் புதிய பதவி அல்லது கௌரவம் கிடைக்கும்."
+          },
+          "money": {
+            "en": "Money comes in well.",
+            "ta": "உங்கள் பணவரவு நன்றாக இருக்கும்."
+          },
+          "health": {
+            "en": "Health is good.",
+            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+          }
+        }
+      },
+      "12": {
+        "areas": [
+          "money",
+          "health",
+          "family"
+        ],
+        "en": "Expenses rise; there may be sorrow, falling out with friends, and fever.",
+        "ta": "செலவுகள் கூடும். மன வருத்தம், நண்பர்களுடன் மனஸ்தாபம், காய்ச்சல் போன்றவை வரலாம்.",
+        "by_area": {
+          "money": {
+            "en": "Expenses rise.",
+            "ta": "உங்கள் செலவுகள் கூடும்."
+          },
+          "health": {
+            "en": "Fever is possible; take care.",
+            "ta": "காய்ச்சல் வரலாம்; உடம்பைக் கவனமாகப் பார்த்துக்கொள்ளுங்கள்."
+          },
+          "family": {
+            "en": "You may fall out with friends and feel low.",
+            "ta": "நண்பர்களுடன் மனஸ்தாபமும், அதனால் மன வருத்தமும் வரலாம்."
+          }
+        }
+      }
+    },
+    "Moon": {
+      "sloka": "12",
+      "1": {
+        "areas": [
+          "money",
+          "family"
+        ],
+        "en": "Luck is with you and comforts come easily.",
+        "ta": "அதிர்ஷ்டம் உங்கள் பக்கம் இருக்கும்; வசதிகள் எளிதாகக் கிடைக்கும்.",
+        "by_area": {
+          "money": {
+            "en": "Luck is with you in money matters.",
+            "ta": "பண விஷயத்தில் அதிர்ஷ்டம் உங்களுக்குத் துணை நிற்கும்."
+          },
+          "family": {
+            "en": "Home comforts come easily.",
+            "ta": "வீட்டில் உங்களுக்கு வேண்டிய வசதிகள் எளிதாகக் கிடைக்கும்."
+          }
+        }
+      },
+      "2": {
+        "areas": [
+          "money"
+        ],
+        "en": "Money slips away and small obstacles come up.",
+        "ta": "பணம் கரையலாம்; சின்னச் சின்னத் தடைகளும் வரும்."
+      },
+      "3": {
+        "areas": [
+          "work"
+        ],
+        "en": "What you attempt succeeds.",
+        "ta": "நீங்கள் எடுக்கும் முயற்சிகள் வெற்றி பெறும்."
+      },
+      "4": {
+        "areas": [
+          "family"
+        ],
+        "en": "You may feel uneasy and find it hard to trust others.",
+        "ta": "மனதில் ஒருவித பயம் இருக்கும்; மற்றவர்களை நம்புவது கடினமாகத் தோன்றும்."
+      },
+      "5": {
+        "areas": [
+          "health"
+        ],
+        "en": "There may be sorrow and small troubles.",
+        "ta": "மனதில் வருத்தமும், சிறு தொல்லைகளும் வரலாம்."
+      },
+      "6": {
+        "areas": [
+          "health"
+        ],
+        "en": "You get relief from illness.",
+        "ta": "உடல்நலக் குறைவிலிருந்து உங்களுக்கு நிவாரணம் கிடைக்கும்."
+      },
+      "7": {
+        "areas": [
+          "family"
+        ],
+        "en": "You can expect happiness and pleasant company.",
+        "ta": "மனம் மகிழ்ச்சியாக இருக்கும்; இனிமையான மனிதர்களுடன் நேரம் செலவிடுவீர்கள்."
+      },
+      "8": {
+        "areas": [
+          "health",
+          "work",
+          "money"
+        ],
+        "en": "Unexpected problems can arise; put off big decisions and go carefully.",
+        "ta": "எதிர்பாராத சிக்கல்கள் வரலாம். முக்கியமான முடிவுகளைத் தள்ளிப் போட்டு, கவனமாக இருங்கள்.",
+        "label": {
+          "en": "Chandrashtama",
+          "ta": "சந்திராஷ்டமம்"
+        },
+        "by_area": {
+          "health": {
+            "en": "Take care of your health and safety.",
+            "ta": "உடல்நலத்திலும் உங்கள் பாதுகாப்பிலும் கவனமாக இருங்கள்."
+          },
+          "work": {
+            "en": "Put off big decisions and new starts at work.",
+            "ta": "வேலையில் முக்கியமான முடிவுகளையும் புதிய தொடக்கங்களையும் சற்றுத் தள்ளிப் போடுங்கள்."
+          },
+          "money": {
+            "en": "Avoid large spending or lending.",
+            "ta": "பெரிய செலவுகளையும், யாருக்கும் கடன் கொடுப்பதையும் தவிருங்கள்."
+          }
+        }
+      },
+      "9": {
+        "areas": [
+          "health"
+        ],
+        "en": "Minor ill-health is possible.",
+        "ta": "சிறிய அளவில் உடல்நலக் குறைவு வரலாம்."
+      },
+      "10": {
+        "areas": [
+          "work"
+        ],
+        "en": "Your wishes get fulfilled.",
+        "ta": "நீங்கள் விரும்பியவை நிறைவேறும்."
+      },
+      "11": {
+        "areas": [
+          "money",
+          "family"
+        ],
+        "en": "You can expect joy and gains.",
+        "ta": "மகிழ்ச்சியும் லாபமும் உங்களைத் தேடி வரும்.",
+        "by_area": {
+          "money": {
+            "en": "Gains come your way.",
+            "ta": "உங்களுக்கு லாபம் கிடைக்கும்."
+          },
+          "family": {
+            "en": "A happy, cheerful time with family.",
+            "ta": "குடும்பத்தில் மகிழ்ச்சி நிறைந்திருக்கும்."
+          }
+        }
+      },
+      "12": {
+        "areas": [
+          "money"
+        ],
+        "en": "Expenses go up.",
+        "ta": "உங்கள் செலவுகள் கூடும்."
+      }
+    },
+    "Mars": {
+      "sloka": "13-16",
+      "1": {
+        "areas": [
+          "health",
+          "family"
+        ],
+        "en": "You may feel low, drift from relatives, and suffer heat-related ailments.",
+        "ta": "மனம் சோர்வாக இருக்கலாம்; உறவினர்களுடன் இடைவெளி வரலாம். உடல் உஷ்ணத்தால் உபாதைகளும் ஏற்படலாம்.",
+        "by_area": {
+          "health": {
+            "en": "Heat-related ailments and low mood are possible.",
+            "ta": "உடல் உஷ்ணத்தால் உபாதைகளும், மனச்சோர்வும் வரலாம்."
+          },
+          "family": {
+            "en": "You may drift apart from relatives.",
+            "ta": "உறவினர்களுடன் இடைவெளி ஏற்படலாம்."
+          }
+        }
+      },
+      "2": {
+        "areas": [
+          "money",
+          "family"
+        ],
+        "en": "Harsh words can cause trouble and money can be lost; watch your speech.",
+        "ta": "கடுமையான வார்த்தைகளால் பிரச்சினைகளும் பண இழப்பும் வரலாம். பேசும்போது கவனமாக இருங்கள்.",
+        "by_area": {
+          "money": {
+            "en": "Money can be lost; be careful.",
+            "ta": "பண இழப்பு வரலாம்; பணத்தைக் கவனமாகக் கையாளுங்கள்."
+          },
+          "family": {
+            "en": "Harsh words can hurt at home; speak gently.",
+            "ta": "கோபமான வார்த்தைகள் வீட்டில் பிரச்சினையைக் கிளப்பலாம். மென்மையாகப் பேசுங்கள்."
+          }
+        }
+      },
+      "3": {
+        "areas": [
+          "work",
+          "money"
+        ],
+        "en": "You succeed in what you do and gain valuables.",
+        "ta": "நீங்கள் எடுத்த காரியங்கள் வெற்றி பெறும்; பொன்னும் பொருளும் சேரும்.",
+        "by_area": {
+          "work": {
+            "en": "You succeed in what you take on.",
+            "ta": "நீங்கள் எடுத்த காரியங்கள் வெற்றி பெறும்."
+          },
+          "money": {
+            "en": "Gold and valuables come your way.",
+            "ta": "உங்களிடம் பொன்னும் பொருளும் சேரும்."
+          }
+        }
+      },
+      "4": {
+        "areas": [
+          "work",
+          "health",
+          "family"
+        ],
+        "en": "Your position comes under strain; stomach upsets and trouble through relatives are possible.",
+        "ta": "உங்கள் பதவிக்குச் சிக்கல் வரலாம். வயிற்றுக் கோளாறும், உறவினர்களால் மன வருத்தமும் ஏற்படலாம்.",
+        "by_area": {
+          "work": {
+            "en": "Your position may come under strain.",
+            "ta": "உங்கள் பதவிக்குச் சிக்கல் வரலாம்."
+          },
+          "health": {
+            "en": "Stomach upsets are possible.",
+            "ta": "வயிற்றுக் கோளாறு வரலாம்."
+          },
+          "family": {
+            "en": "Relatives may cause trouble.",
+            "ta": "உறவினர்களால் மன வருத்தம் ஏற்படலாம்."
+          }
+        }
+      },
+      "5": {
+        "areas": [
+          "health",
+          "family"
+        ],
+        "en": "Fever, worry over children and quarrels with relatives are possible.",
+        "ta": "காய்ச்சல் வரலாம். பிள்ளைகளைப் பற்றிய கவலையும், உறவினர்களுடன் சண்டையும் வரலாம்.",
+        "by_area": {
+          "health": {
+            "en": "Fever is possible.",
+            "ta": "காய்ச்சல் வரலாம்."
+          },
+          "family": {
+            "en": "Worry over children and quarrels with relatives are possible.",
+            "ta": "பிள்ளைகளைப் பற்றிய கவலையும், உறவினர்களுடன் சண்டையும் வரலாம்."
+          }
+        }
+      },
+      "6": {
+        "areas": [
+          "work",
+          "money",
+          "health"
+        ],
+        "en": "Disputes end, rivals back off, and you gain money and success.",
+        "ta": "நீண்ட நாள் சண்டைகள் முடிவுக்கு வரும்; எதிரிகள் விலகுவார்கள். வெற்றியும் பணவரவும் உங்களுக்குக் கிடைக்கும்.",
+        "by_area": {
+          "work": {
+            "en": "Disputes end, rivals withdraw and success comes.",
+            "ta": "சண்டைகள் முடிவுக்கு வரும்; எதிரிகள் விலகுவார்கள்; நீங்கள் வெற்றி பெறுவீர்கள்."
+          },
+          "money": {
+            "en": "Money comes in.",
+            "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+          },
+          "health": {
+            "en": "Health holds up well.",
+            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+          }
+        }
+      },
+      "7": {
+        "areas": [
+          "family",
+          "health"
+        ],
+        "en": "Misunderstandings with your spouse, and eye or stomach trouble, are possible.",
+        "ta": "வாழ்க்கைத் துணையுடன் கருத்து வேறுபாடு வரலாம். கண் அல்லது வயிற்றில் உபாதையும் ஏற்படலாம்.",
+        "by_area": {
+          "family": {
+            "en": "Misunderstandings with your spouse are possible; talk things through.",
+            "ta": "வாழ்க்கைத் துணையுடன் கருத்து வேறுபாடு வரலாம். மனம் விட்டுப் பேசித் தீர்த்துக்கொள்ளுங்கள்."
+          },
+          "health": {
+            "en": "Eye or stomach trouble is possible.",
+            "ta": "கண் அல்லது வயிற்றில் உபாதை வரலாம்."
+          }
+        }
+      },
+      "8": {
+        "areas": [
+          "health",
+          "money"
+        ],
+        "en": "Fever and minor injuries are possible, along with loss of money and respect.",
+        "ta": "காய்ச்சல், சிறு காயங்கள் வரலாம். பணமும் மரியாதையும் குறையும் வாய்ப்பும் உண்டு.",
+        "by_area": {
+          "health": {
+            "en": "Fever and minor injuries are possible; be careful when driving or handling sharp tools.",
+            "ta": "காய்ச்சலும் சிறு காயங்களும் வரலாம். வண்டி ஓட்டும்போதும், கூர்மையான பொருட்களைக் கையாளும்போதும் கவனமாக இருங்கள்."
+          },
+          "money": {
+            "en": "Money and respect can be lost.",
+            "ta": "பணமும் மரியாதையும் குறையும் வாய்ப்பு உண்டு."
+          }
+        }
+      },
+      "9": {
+        "areas": [
+          "money",
+          "health"
+        ],
+        "en": "Money may be lost and your energy may run low.",
+        "ta": "பண இழப்பும் உடல் சோர்வும் வரலாம்.",
+        "by_area": {
+          "money": {
+            "en": "Money may be lost.",
+            "ta": "பண இழப்பு வரலாம்."
+          },
+          "health": {
+            "en": "Energy may run low.",
+            "ta": "உடம்பு சோர்வாக இருக்கும்."
+          }
+        }
+      },
+      "10": {
+        "areas": [
+          "work"
+        ],
+        "en": "Efforts may fall short and leave you tired.",
+        "ta": "நீங்கள் எவ்வளவு முயன்றாலும் எதிர்பார்த்த பலன் கிடைக்காமல், களைப்புதான் மிஞ்சலாம்."
+      },
+      "11": {
+        "areas": [
+          "money",
+          "health"
+        ],
+        "en": "You can expect gains, good health and additions to property.",
+        "ta": "லாபம் கிடைக்கும்; உடல்நலம் நன்றாக இருக்கும்; சொத்தும் சேரும்.",
+        "by_area": {
+          "money": {
+            "en": "Gains and additions to property.",
+            "ta": "லாபமும், சொத்துச் சேர்க்கையும் உண்டு."
+          },
+          "health": {
+            "en": "Health is good.",
+            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+          }
+        }
+      },
+      "12": {
+        "areas": [
+          "money",
+          "health"
+        ],
+        "en": "Money may be lost and heat-related illness is possible.",
+        "ta": "பண இழப்பும், உடல் உஷ்ணத்தால் நோய்களும் வரலாம்.",
+        "by_area": {
+          "money": {
+            "en": "Money may be lost.",
+            "ta": "பண இழப்பு வரலாம்."
+          },
+          "health": {
+            "en": "Heat-related illness is possible.",
+            "ta": "உடல் உஷ்ணத்தால் நோய்கள் வரலாம்."
+          }
+        }
+      }
+    },
+    "Mercury": {
+      "sloka": "17",
+      "1": {
+        "areas": [
+          "money"
+        ],
+        "en": "Money may be lost; be careful with spending.",
+        "ta": "பண இழப்பு வரலாம்; செலவு செய்யும்போது கவனமாக இருங்கள்."
+      },
+      "2": {
+        "areas": [
+          "money"
+        ],
+        "en": "Money comes in.",
+        "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+      },
+      "3": {
+        "areas": [
+          "work"
+        ],
+        "en": "Rivals may cause trouble.",
+        "ta": "எதிரிகளால் தொல்லை வரலாம்."
+      },
+      "4": {
+        "areas": [
+          "money"
+        ],
+        "en": "Money comes your way.",
+        "ta": "உங்களிடம் பணம் வந்து சேரும்."
+      },
+      "5": {
+        "areas": [
+          "family"
+        ],
+        "en": "Arguments with your spouse and children are possible.",
+        "ta": "வாழ்க்கைத் துணையுடனும் பிள்ளைகளுடனும் வாக்குவாதம் வரலாம்."
+      },
+      "6": {
+        "areas": [
+          "work"
+        ],
+        "en": "You succeed in what you take up.",
+        "ta": "நீங்கள் எடுத்த காரியங்கள் வெற்றி பெறும்."
+      },
+      "7": {
+        "areas": [
+          "family"
+        ],
+        "en": "Misunderstandings can arise; explain yourself clearly.",
+        "ta": "மற்றவர்கள் உங்களைத் தவறாகப் புரிந்துகொள்ளலாம். தெளிவாகப் பேசுங்கள்."
+      },
+      "8": {
+        "areas": [
+          "family",
+          "money"
+        ],
+        "en": "The family does well and wealth grows.",
+        "ta": "குடும்பம் நலமாக இருக்கும்; செல்வமும் சேரும்.",
+        "by_area": {
+          "family": {
+            "en": "The family does well.",
+            "ta": "உங்கள் குடும்பம் நலமாக இருக்கும்."
+          },
+          "money": {
+            "en": "Wealth grows.",
+            "ta": "உங்களிடம் செல்வம் சேரும்."
+          }
+        }
+      },
+      "9": {
+        "areas": [
+          "work"
+        ],
+        "en": "Obstacles can come up in your plans.",
+        "ta": "உங்கள் திட்டங்களில் தடைகள் வரலாம்."
+      },
+      "10": {
+        "areas": [
+          "work",
+          "family"
+        ],
+        "en": "You will be happy on all sides.",
+        "ta": "எல்லா வகையிலும் மகிழ்ச்சியாக இருப்பீர்கள்.",
+        "by_area": {
+          "work": {
+            "en": "Work goes happily.",
+            "ta": "வேலை மனதுக்குப் பிடித்தபடி நடக்கும்."
+          },
+          "family": {
+            "en": "Happy times at home.",
+            "ta": "வீட்டில் மகிழ்ச்சி நிறைந்திருக்கும்."
+          }
+        }
+      },
+      "11": {
+        "areas": [
+          "money"
+        ],
+        "en": "Prosperity grows.",
+        "ta": "உங்கள் வாழ்க்கையில் செழிப்பு கூடும்."
+      },
+      "12": {
+        "areas": [
+          "work"
+        ],
+        "en": "You may worry about losing face.",
+        "ta": "யாராவது அவமதித்துவிடுவார்களோ என்ற பயம் மனதில் இருக்கும்."
+      }
+    },
+    "Jupiter": {
+      "sloka": "18-20",
+      "1": {
+        "areas": [
+          "money",
+          "family"
+        ],
+        "en": "A move away from home, heavy spending and ill-will from others are possible.",
+        "ta": "இடமாற்றம் வரலாம்; செலவுகள் அதிகரிக்கும்; சிலருடன் மனக்கசப்பும் ஏற்படலாம்.",
+        "by_area": {
+          "money": {
+            "en": "Heavy spending is likely.",
+            "ta": "உங்கள் செலவுகள் அதிகரிக்கும்."
+          },
+          "family": {
+            "en": "A move away from home, or ill-will from others, is possible.",
+            "ta": "இடமாற்றம் வரலாம்; சிலருடன் மனக்கசப்பும் ஏற்படலாம்."
+          }
+        }
+      },
+      "2": {
+        "areas": [
+          "money",
+          "family"
+        ],
+        "en": "Money comes in, home life is happy and your word is respected.",
+        "ta": "பணவரவு இருக்கும்; குடும்பம் மகிழ்ச்சியாக இருக்கும். நீங்கள் சொல்லும் சொல்லுக்கு மதிப்பு கூடும்.",
+        "by_area": {
+          "money": {
+            "en": "Money comes in.",
+            "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+          },
+          "family": {
+            "en": "Home life is happy and your word is respected.",
+            "ta": "குடும்பம் மகிழ்ச்சியாக இருக்கும்; நீங்கள் சொல்லும் சொல்லுக்கு மதிப்பு கூடும்."
+          }
+        }
+      },
+      "3": {
+        "areas": [
+          "work"
+        ],
+        "en": "Your position may feel shaky, friends may drift away and business can meet obstacles.",
+        "ta": "உங்கள் பதவிக்குச் சோதனை வரலாம்; நண்பர் ஒருவரைப் பிரிய நேரிடலாம்; தொழிலிலும் தடைகள் வரலாம்."
+      },
+      "4": {
+        "areas": [
+          "family"
+        ],
+        "en": "Relatives may cause sorrow, and you may face some disrespect.",
+        "ta": "உறவினர்களால் மன வருத்தமும் அவமதிப்பும் வரலாம்."
+      },
+      "5": {
+        "areas": [
+          "family",
+          "work"
+        ],
+        "en": "You can expect good news about children, good friends and support from people in authority.",
+        "ta": "பிள்ளைகளால் நல்ல செய்தி வரும். நல்லவர்களின் நட்பும், மேலிடத்தின் ஆதரவும் கிடைக்கும்.",
+        "by_area": {
+          "family": {
+            "en": "Good news about children.",
+            "ta": "பிள்ளைகளால் உங்களுக்கு நல்ல செய்தி வரும்."
+          },
+          "work": {
+            "en": "Support from people in authority, and good contacts.",
+            "ta": "மேலிடத்தின் ஆதரவும் நல்லவர்களின் நட்பும் உங்களுக்குக் கிடைக்கும்."
+          }
+        }
+      },
+      "6": {
+        "areas": [
+          "health",
+          "work"
+        ],
+        "en": "Rivals and cousins may cause trouble, and health may dip.",
+        "ta": "எதிரிகளாலும் பங்காளிகளாலும் தொல்லை வரலாம்; உடல்நலமும் குறையலாம்.",
+        "by_area": {
+          "health": {
+            "en": "Health may dip; do not ignore small problems.",
+            "ta": "உடல்நலம் குறையலாம். சின்னப் பிரச்சினையாக இருந்தாலும் அலட்சியம் செய்யாதீர்கள்."
+          },
+          "work": {
+            "en": "Rivals and cousins may cause trouble.",
+            "ta": "எதிரிகளாலும் பங்காளிகளாலும் தொல்லை வரலாம்."
+          }
+        }
+      },
+      "7": {
+        "areas": [
+          "family"
+        ],
+        "en": "You can expect useful travel and happiness with your spouse.",
+        "ta": "நல்ல காரியங்களுக்காகப் பயணம் செய்வீர்கள்; வாழ்க்கைத் துணையுடன் மகிழ்ச்சியாக இருப்பீர்கள்."
+      },
+      "8": {
+        "areas": [
+          "money",
+          "health"
+        ],
+        "en": "Tiring journeys, bad luck and money loss are possible.",
+        "ta": "களைப்பான பயணங்களும், துரதிர்ஷ்டமும், பண இழப்பும் வரலாம்.",
+        "by_area": {
+          "money": {
+            "en": "Money loss is possible; avoid risky deals.",
+            "ta": "பண இழப்பு வரலாம். ஆபத்தான முதலீடுகளில் இறங்காதீர்கள்."
+          },
+          "health": {
+            "en": "Tiring journeys may wear you down.",
+            "ta": "களைப்பான பயணங்கள் உங்கள் உடம்பைச் சோர்வடையச் செய்யும்."
+          }
+        }
+      },
+      "9": {
+        "areas": [
+          "money",
+          "work",
+          "family"
+        ],
+        "en": "Prosperity comes on all sides and luck is with you.",
+        "ta": "எல்லா வளமும் உங்களுக்குக் கிடைக்கும்; அதிர்ஷ்டம் உங்கள் பக்கம் இருக்கும்.",
+        "by_area": {
+          "money": {
+            "en": "Money and luck are on your side.",
+            "ta": "பணமும் அதிர்ஷ்டமும் உங்களுக்குத் துணை நிற்கும்."
+          },
+          "work": {
+            "en": "Work prospers.",
+            "ta": "உங்கள் தொழில் செழிக்கும்."
+          },
+          "family": {
+            "en": "Good times with family and elders.",
+            "ta": "குடும்பத்தினருடனும் பெரியவர்களுடனும் நல்லுறவு இருக்கும்."
+          }
+        }
+      },
+      "10": {
+        "areas": [
+          "work",
+          "family"
+        ],
+        "en": "Property, position and children's matters go through a testing time.",
+        "ta": "சொத்து, பதவி, பிள்ளைகள் — இந்த விஷயங்களில் உங்களுக்குச் சோதனையான காலம் இது.",
+        "by_area": {
+          "work": {
+            "en": "Your position goes through a testing time.",
+            "ta": "உங்கள் பதவிக்குச் சோதனையான காலம் இது."
+          },
+          "family": {
+            "en": "Property and children's matters need care.",
+            "ta": "சொத்து, பிள்ளைகள் விஷயங்களில் கவனமாக இருங்கள்."
+          }
+        }
+      },
+      "11": {
+        "areas": [
+          "work",
+          "money",
+          "family"
+        ],
+        "en": "You can expect a new position, honour and joy through children.",
+        "ta": "புதிய பதவியும் கௌரவமும் கிடைக்கும்; பிள்ளைகளால் மகிழ்ச்சி அடைவீர்கள்.",
+        "by_area": {
+          "work": {
+            "en": "A new position or honour is likely.",
+            "ta": "உங்களுக்குப் புதிய பதவி அல்லது கௌரவம் கிடைக்கும்."
+          },
+          "money": {
+            "en": "Gains come in.",
+            "ta": "உங்களுக்கு லாபம் கிடைக்கும்."
+          },
+          "family": {
+            "en": "Joy through children.",
+            "ta": "பிள்ளைகளால் மகிழ்ச்சி அடைவீர்கள்."
+          }
+        }
+      },
+      "12": {
+        "areas": [
+          "money"
+        ],
+        "en": "Property matters may bring worry.",
+        "ta": "சொத்து விஷயமாக மனதில் கவலை வரலாம்."
+      }
+    },
+    "Venus": {
+      "sloka": "21",
+      "1": {
+        "areas": [
+          "family"
+        ],
+        "en": "Comforts of every kind come your way.",
+        "ta": "எல்லா வகையான சுகங்களும் உங்களுக்குக் கிடைக்கும்."
+      },
+      "2": {
+        "areas": [
+          "money"
+        ],
+        "en": "Money comes in.",
+        "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+      },
+      "3": {
+        "areas": [
+          "money"
+        ],
+        "en": "Prosperity grows.",
+        "ta": "உங்கள் வளம் பெருகும்."
+      },
+      "4": {
+        "areas": [
+          "family"
+        ],
+        "en": "Happiness grows and you make more friends.",
+        "ta": "மகிழ்ச்சி பெருகும்; நண்பர்கள் உங்களைச் சுற்றி இருப்பார்கள்."
+      },
+      "5": {
+        "areas": [
+          "family"
+        ],
+        "en": "Good news comes through children.",
+        "ta": "பிள்ளைகளால் உங்களுக்கு நல்ல செய்தி வரும்."
+      },
+      "6": {
+        "areas": [
+          "health"
+        ],
+        "en": "Unexpected problems can come up.",
+        "ta": "எதிர்பாராத சிக்கல்கள் வரலாம்."
+      },
+      "7": {
+        "areas": [
+          "family"
+        ],
+        "en": "Your spouse may face difficulties; be supportive.",
+        "ta": "வாழ்க்கைத் துணைக்குச் சிரமங்கள் வரலாம். அவருக்கு ஆதரவாக இருங்கள்."
+      },
+      "8": {
+        "areas": [
+          "money"
+        ],
+        "en": "Wealth grows.",
+        "ta": "உங்களிடம் செல்வம் சேரும்."
+      },
+      "9": {
+        "areas": [
+          "family"
+        ],
+        "en": "Happiness is with you.",
+        "ta": "மனம் மகிழ்ச்சியாக இருக்கும்."
+      },
+      "10": {
+        "areas": [
+          "work",
+          "family"
+        ],
+        "en": "Quarrels can arise; stay calm.",
+        "ta": "வாக்குவாதங்கள் வரலாம். பொறுமையாக இருங்கள்.",
+        "by_area": {
+          "work": {
+            "en": "Quarrels at work are possible; stay calm.",
+            "ta": "வேலையில் வாக்குவாதம் வரலாம். பொறுமையாக இருங்கள்."
+          },
+          "family": {
+            "en": "Arguments at home are possible.",
+            "ta": "வீட்டில் வாக்குவாதம் வரலாம்."
+          }
+        }
+      },
+      "11": {
+        "areas": [
+          "money"
+        ],
+        "en": "You feel safe and at peace.",
+        "ta": "பாதுகாப்பாகவும் நிம்மதியாகவும் உணர்வீர்கள்."
+      },
+      "12": {
+        "areas": [
+          "money"
+        ],
+        "en": "Money comes in.",
+        "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+      }
+    },
+    "Saturn": {
+      "sloka": "22-23",
+      "1": {
+        "areas": [
+          "health",
+          "family"
+        ],
+        "label": {
+          "en": "Janma Sani, the middle of Sade Sati",
+          "ta": "ஜென்மச் சனி, ஏழரைச் சனியின் நடுப்பகுதி"
+        },
+        "en": "Health and energy may run low, and responsibilities feel heavy.",
+        "ta": "உடல்நலமும் உற்சாகமும் குறையலாம்; பொறுப்புகள் உங்கள் தோளில் கனமாக இருக்கும்.",
+        "by_area": {
+          "health": {
+            "en": "Health and energy may run low; rest and eat well.",
+            "ta": "உடல்நலமும் உற்சாகமும் குறையலாம். நல்ல ஓய்வும் சரியான உணவும் அவசியம்."
+          },
+          "family": {
+            "en": "Responsibilities at home feel heavy.",
+            "ta": "வீட்டுப் பொறுப்புகள் உங்கள் தோளில் கனமாக இருக்கும்."
+          }
+        }
+      },
+      "2": {
+        "areas": [
+          "money",
+          "family"
+        ],
+        "label": {
+          "en": "the last part of Sade Sati",
+          "ta": "ஏழரைச் சனியின் கடைசிப் பகுதி"
+        },
+        "en": "Money and matters about children need care.",
+        "ta": "பணம், பிள்ளைகள் விஷயங்களில் சிரமங்கள் வரலாம். கவனமாக இருங்கள்.",
+        "by_area": {
+          "money": {
+            "en": "Money is tight; spend carefully.",
+            "ta": "பணம் இறுக்கமாக இருக்கும். யோசித்துச் செலவு செய்யுங்கள்."
+          },
+          "family": {
+            "en": "Matters about children need care.",
+            "ta": "பிள்ளைகள் விஷயத்தில் கவனமாக இருங்கள்."
+          }
+        }
+      },
+      "3": {
+        "areas": [
+          "work",
+          "money"
+        ],
+        "en": "A new job or position, helpful people and more money are likely.",
+        "ta": "புதிய வேலை அல்லது பதவி கிடைக்கும்; உதவி செய்ய ஆட்கள் முன்வருவார்கள்; பணவரவும் இருக்கும்.",
+        "by_area": {
+          "work": {
+            "en": "A new job or a higher position is likely, and helpful people come forward.",
+            "ta": "புதிய வேலை அல்லது உயர் பதவி கிடைக்க வாய்ப்பு உண்டு; உதவி செய்ய ஆட்கள் முன்வருவார்கள்."
+          },
+          "money": {
+            "en": "Money comes in steadily.",
+            "ta": "உங்கள் பணவரவு சீராக இருக்கும்."
+          }
+        }
+      },
+      "4": {
+        "areas": [
+          "family",
+          "money"
+        ],
+        "label": {
+          "en": "Ardhashtama Sani",
+          "ta": "அர்த்தாஷ்டமச் சனி"
+        },
+        "en": "There can be strain with your spouse, relatives and money.",
+        "ta": "வாழ்க்கைத் துணை, உறவினர்கள், பணம் — இந்த விஷயங்களில் சிரமம் வரலாம்.",
+        "by_area": {
+          "family": {
+            "en": "There can be strain with your spouse and relatives.",
+            "ta": "வாழ்க்கைத் துணையுடனும் உறவினர்களுடனும் சிரமங்கள் வரலாம்."
+          },
+          "money": {
+            "en": "Money may be tight.",
+            "ta": "பணத் தட்டுப்பாடு வரலாம்."
+          }
+        }
+      },
+      "5": {
+        "areas": [
+          "money",
+          "family"
+        ],
+        "en": "Money may decline, children may cause worry and the mind may feel confused.",
+        "ta": "கையில் பணம் குறையலாம். பிள்ளைகளைப் பற்றிய கவலையும் மனக் குழப்பமும் வரலாம்.",
+        "by_area": {
+          "money": {
+            "en": "Money may decline.",
+            "ta": "கையில் பணம் குறையலாம்."
+          },
+          "family": {
+            "en": "Children may cause worry, and the mind may feel unsettled.",
+            "ta": "பிள்ளைகளைப் பற்றிய கவலையும் மனக் குழப்பமும் வரலாம்."
+          }
+        }
+      },
+      "6": {
+        "areas": [
+          "work",
+          "health"
+        ],
+        "en": "Things go well on all sides.",
+        "ta": "எல்லா வகையிலும் நீங்கள் மகிழ்ச்சியாக இருப்பீர்கள்.",
+        "by_area": {
+          "work": {
+            "en": "Work goes well and rivals give way.",
+            "ta": "வேலை நன்றாக நடக்கும்; எதிரிகள் விலகுவார்கள்."
+          },
+          "health": {
+            "en": "Health is good.",
+            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+          }
+        }
+      },
+      "7": {
+        "areas": [
+          "family",
+          "health"
+        ],
+        "en": "Your spouse's health needs care; there may be running around and worry.",
+        "ta": "வாழ்க்கைத் துணையின் உடல்நலத்தில் கவனம் தேவை. அலைச்சலும் மனதில் பயமும் வரலாம்.",
+        "by_area": {
+          "family": {
+            "en": "Your spouse's health needs care.",
+            "ta": "வாழ்க்கைத் துணையின் உடல்நலத்தில் கவனமாக இருங்கள்."
+          },
+          "health": {
+            "en": "Running around and worry can tire you.",
+            "ta": "அலைச்சலும் மனதில் பயமும் உங்களைச் சோர்வடையச் செய்யலாம்."
+          }
+        }
+      },
+      "8": {
+        "areas": [
+          "money",
+          "health",
+          "family"
+        ],
+        "label": {
+          "en": "Ashtama Sani",
+          "ta": "அஷ்டமச் சனி"
+        },
+        "en": "Losses in money and friendships are possible, and health needs care.",
+        "ta": "பண இழப்பும், நட்பில் விரிசலும் வரலாம். உடல்நலத்திலும் கவனமாக இருங்கள்.",
+        "by_area": {
+          "money": {
+            "en": "Money losses are possible; avoid lending and risky deals.",
+            "ta": "பண இழப்பு வரலாம். யாருக்கும் கடன் கொடுக்காதீர்கள்; ஆபத்தான முதலீடுகளிலும் இறங்காதீர்கள்."
+          },
+          "health": {
+            "en": "Health needs care; do not skip check-ups.",
+            "ta": "உடல்நலத்தில் கவனமாக இருங்கள். மருத்துவப் பரிசோதனைகளைத் தள்ளிப் போடாதீர்கள்."
+          },
+          "family": {
+            "en": "Friendships may be strained.",
+            "ta": "நண்பர்களுடனான உறவில் விரிசல் வரலாம்."
+          }
+        }
+      },
+      "9": {
+        "areas": [
+          "money",
+          "family"
+        ],
+        "en": "Money may be lost, good works may meet obstacles and you may worry about elders.",
+        "ta": "பண இழப்பும், நல்ல காரியங்களில் தடைகளும் வரலாம். வீட்டுப் பெரியவர்களைப் பற்றிய கவலையும் இருக்கும்.",
+        "by_area": {
+          "money": {
+            "en": "Money may be lost.",
+            "ta": "பண இழப்பு வரலாம்."
+          },
+          "family": {
+            "en": "You may worry about elders, and good works may meet obstacles.",
+            "ta": "வீட்டுப் பெரியவர்களைப் பற்றிய கவலையும், நல்ல காரியங்களில் தடைகளும் வரலாம்."
+          }
+        }
+      },
+      "10": {
+        "areas": [
+          "work",
+          "health"
+        ],
+        "en": "Take care over decisions at work and over your reputation; health may dip.",
+        "ta": "வேலையில் எந்த முடிவையும் நன்றாக யோசித்து எடுங்கள்; உங்கள் பெயருக்குக் களங்கம் வராமல் பார்த்துக்கொள்ளுங்கள். உடல்நலமும் சற்றுக் குறையலாம்.",
+        "by_area": {
+          "work": {
+            "en": "Think twice before decisions at work, and guard your reputation.",
+            "ta": "வேலையில் எந்த முடிவையும் நன்றாக யோசித்து எடுங்கள்; உங்கள் பெயருக்குக் களங்கம் வராமல் பார்த்துக்கொள்ளுங்கள்."
+          },
+          "health": {
+            "en": "Health may dip.",
+            "ta": "உங்கள் உடல்நலம் சற்றுக் குறையலாம்."
+          }
+        }
+      },
+      "11": {
+        "areas": [
+          "money",
+          "work"
+        ],
+        "en": "Happiness and wealth grow, and you earn special respect.",
+        "ta": "மகிழ்ச்சியும் செல்வமும் கூடும்; எல்லோரும் உங்களைத் தனி மரியாதையுடன் பார்ப்பார்கள்.",
+        "by_area": {
+          "money": {
+            "en": "Wealth grows.",
+            "ta": "உங்கள் செல்வம் கூடும்."
+          },
+          "work": {
+            "en": "You earn special respect at work.",
+            "ta": "வேலையில் உங்களுக்குத் தனி மரியாதை கிடைக்கும்."
+          }
+        }
+      },
+      "12": {
+        "areas": [
+          "work",
+          "money",
+          "family",
+          "health"
+        ],
+        "label": {
+          "en": "the start of Sade Sati",
+          "ta": "ஏழரைச் சனியின் தொடக்கம்"
+        },
+        "en": "Effort may be wasted, rivals may cause losses and family health may worry you.",
+        "ta": "வீண் அலைச்சலும், எதிரிகளால் இழப்பும் வரலாம். குடும்பத்தினரின் உடல்நலம் பற்றிய கவலையும் இருக்கும்.",
+        "by_area": {
+          "work": {
+            "en": "Effort may be wasted and rivals may cause losses.",
+            "ta": "வீண் அலைச்சலும், எதிரிகளால் இழப்பும் வரலாம்."
+          },
+          "money": {
+            "en": "Expenses and losses rise.",
+            "ta": "செலவுகளும் இழப்புகளும் கூடும்."
+          },
+          "family": {
+            "en": "Family health may worry you.",
+            "ta": "குடும்பத்தினரின் உடல்நலம் பற்றிய கவலை இருக்கும்."
+          },
+          "health": {
+            "en": "Worry may cost you rest; pace yourself.",
+            "ta": "கவலையால் தூக்கமும் ஓய்வும் குறையலாம். நிதானமாக இருங்கள்."
+          }
+        }
+      }
+    },
+    "Rahu": {
+      "sloka": "24",
+      "1": {
+        "areas": [
+          "health"
+        ],
+        "en": "Look after your health.",
+        "ta": "உங்கள் உடல்நலத்தில் கவனமாக இருங்கள்."
+      },
+      "2": {
+        "areas": [
+          "money"
+        ],
+        "en": "Money may be lost.",
+        "ta": "பண இழப்பு வரலாம்."
+      },
+      "3": {
+        "areas": [
+          "work",
+          "family"
+        ],
+        "en": "Happiness comes your way.",
+        "ta": "மனம் மகிழ்ச்சியாக இருக்கும்.",
+        "by_area": {
+          "work": {
+            "en": "Work goes smoothly.",
+            "ta": "வேலை சீராக நடக்கும்."
+          },
+          "family": {
+            "en": "Happiness at home.",
+            "ta": "வீட்டில் மகிழ்ச்சி நிறைந்திருக்கும்."
+          }
+        }
+      },
+      "4": {
+        "areas": [
+          "family"
+        ],
+        "en": "There may be sorrow.",
+        "ta": "மனதில் வருத்தம் வரலாம்."
+      },
+      "5": {
+        "areas": [
+          "money"
+        ],
+        "en": "Financial loss is possible.",
+        "ta": "பண நஷ்டம் வரலாம்."
+      },
+      "6": {
+        "areas": [
+          "work",
+          "health"
+        ],
+        "en": "Happiness comes and rivals give way.",
+        "ta": "மனம் மகிழ்ச்சியாக இருக்கும்; எதிரிகள் விலகுவார்கள்.",
+        "by_area": {
+          "work": {
+            "en": "Rivals give way.",
+            "ta": "எதிரிகள் விலகுவார்கள்."
+          },
+          "health": {
+            "en": "You feel well.",
+            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+          }
+        }
+      },
+      "7": {
+        "areas": [
+          "family",
+          "money"
+        ],
+        "en": "Losses are possible.",
+        "ta": "இழப்புகள் வரலாம்.",
+        "by_area": {
+          "family": {
+            "en": "Relationships may see losses; be patient.",
+            "ta": "உறவுகளில் இழப்புகள் வரலாம். பொறுமையாக இருங்கள்."
+          },
+          "money": {
+            "en": "Money losses are possible.",
+            "ta": "பண இழப்பு வரலாம்."
+          }
+        }
+      },
+      "8": {
+        "areas": [
+          "health"
+        ],
+        "en": "Take extra care of health and safety.",
+        "ta": "உடல்நலத்திலும் உங்கள் பாதுகாப்பிலும் கூடுதல் கவனம் தேவை."
+      },
+      "9": {
+        "areas": [
+          "money"
+        ],
+        "en": "Losses are possible.",
+        "ta": "இழப்புகள் வரலாம்."
+      },
+      "10": {
+        "areas": [
+          "work",
+          "money"
+        ],
+        "en": "Gains come your way.",
+        "ta": "உங்களுக்கு லாபம் கிடைக்கும்.",
+        "by_area": {
+          "work": {
+            "en": "Gains through work.",
+            "ta": "வேலையில் உங்களுக்கு லாபம் கிடைக்கும்."
+          },
+          "money": {
+            "en": "Money comes in.",
+            "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+          }
+        }
+      },
+      "11": {
+        "areas": [
+          "money"
+        ],
+        "en": "You can expect happiness and gains.",
+        "ta": "மகிழ்ச்சியும் லாபமும் உங்களைத் தேடி வரும்."
+      },
+      "12": {
+        "areas": [
+          "money"
+        ],
+        "en": "Expenses go up.",
+        "ta": "உங்கள் செலவுகள் கூடும்."
+      }
+    },
+    "Ketu": {
+      "sloka": "3",
+      "good": {
+        "areas": [
+          "health",
+          "work"
+        ],
+        "en": "Health and work tend to go smoothly.",
+        "ta": "உடல்நலமும் வேலையும் சீராக நடக்கும்.",
+        "by_area": {
+          "health": {
+            "en": "Health tends to be steady.",
+            "ta": "உடல்நலம் சீராக இருக்கும்."
+          },
+          "work": {
+            "en": "Work goes smoothly.",
+            "ta": "வேலை சீராக நடக்கும்."
+          }
+        }
+      },
+      "bad": {
+        "areas": [
+          "health"
+        ],
+        "en": "Go steady and avoid hasty steps.",
+        "ta": "நிதானமாக இருங்கள்; அவசர முடிவுகளைத் தவிருங்கள்."
+      }
+    }
+  }
+}

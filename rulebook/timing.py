@@ -123,10 +123,10 @@ def render(rule_id: str, bindings: dict, lang: str) -> str:
         values["lord"] = PLANETS_TA[lord] if lang == "ta" else lord
         how = bindings.get("how")
         if how == "rules":
-            values["clause"] = (f"உங்கள் {values['ord']} வீட்டை ஆள்கிறது" if lang == "ta"
+            values["clause"] = (f"உங்கள் {values['ord']} வீட்டுக்கு அதிபதி" if lang == "ta"
                                 else f"rules your {values['ord']} house")
         elif how == "sits":
-            values["clause"] = (f"உங்கள் {values['ord']} வீட்டில் அமர்ந்திருக்கிறது" if lang == "ta"
+            values["clause"] = (f"உங்கள் {values['ord']} வீட்டில் இருக்கிறார்" if lang == "ta"
                                 else f"sits in your {values['ord']} house")
     return rule["text"][lang].format_map(values)
 

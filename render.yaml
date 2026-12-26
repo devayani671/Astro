@@ -3,14 +3,31 @@
 # wakes on the next visit (30-60 seconds). Change plan to "starter" to keep it awake.
 services:
   - type: web
-    name: tara
+    name: astroveda
     runtime: python
     plan: free
     region: singapore          # closest to India; other choices: oregon, frankfurt, ohio, virginia
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    # --proxy-headers: Render sits in front of the site, so read the visitor's real address from it
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
     healthCheckPath: /
     autoDeploy: true            # redeploys whenever you push to the main branch
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
+      # Password for /admin. Render asks you for it when you set up the site; the
+      # value is kept on Render only, never in this file or on GitHub.
+      - key: ADMIN_KEY
+        sync: false
+      # Shown on the privacy page as the contact for privacy requests (optional).
+      - key: CONTACT_EMAIL
+        sync: false
+      # Where visits, feedback and saved details are kept. On the free plan this file is
+      # wiped at every deploy. To keep it: change plan to "starter" (paid) and uncomment
+      # the disk below; the database then lives on the disk and survives deploys.
+      - key: INSIGHTS_DB
+        value: /var/data/insights.db
+    # disk:
+    #   name: insights
+    #   mountPath: /var/data
+    #   sizeGB: 1

@@ -41,8 +41,8 @@ different settings, so match these before comparing.
 3. Choose **New +, Blueprint**, pick this repository, and press **Apply**.
    Render reads `render.yaml`, so you do not type any settings.
 4. Wait for the first build (a few minutes). When it says **Live**, open the
-   `https://tara-xxxx.onrender.com` address shown on the page.
-5. Test marriage matching, a chart and the calendar once on that address.
+   `https://astroveda-xxxx.onrender.com` address shown on the page.
+5. Test marriage matching, a chart and the Good Times page once on that address.
 
 If the build fails, open the service's **Logs** tab. The usual cause is the
 Python version: the `PYTHON_VERSION` setting in `render.yaml` must stay on 3.11.

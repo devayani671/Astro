@@ -57,3 +57,10 @@ def sunrise(jd_after: float, latitude: float, longitude: float) -> float | None:
     found, times = swe.rise_trans(jd_after, swe.SUN, swe.CALC_RISE,
                                   (longitude, latitude, 0), 1013.25, 15.0, EPHEMERIS)
     return times[0] if found == 0 else None
+
+
+def sunset(jd_after: float, latitude: float, longitude: float) -> float | None:
+    """Julian day (UT) of the first sunset after jd_after, or None."""
+    found, times = swe.rise_trans(jd_after, swe.SUN, swe.CALC_SET,
+                                  (longitude, latitude, 0), 1013.25, 15.0, EPHEMERIS)
+    return times[0] if found == 0 else None

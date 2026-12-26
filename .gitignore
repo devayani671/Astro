@@ -5,3 +5,6 @@ __pycache__/
 .env
 
 *.log
+
+# visitor insights (SQLite)
+data/

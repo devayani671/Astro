@@ -1,0 +1,297 @@
+/* AstroJothidam home page, header and footer. Classes start with "av-". */
+@font-face{font-family:"Mukta Malar";font-weight:400;font-display:swap;src:url(fonts/mukta-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D}
+@font-face{font-family:"Mukta Malar";font-weight:400;font-display:swap;src:url(fonts/mukta-400-tamil.woff2) format("woff2");unicode-range:U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Av Digits";font-weight:400;font-display:swap;src:url(fonts/digits-400-latin.woff2) format("woff2");unicode-range:U+0030-003A}
+@font-face{font-family:"Mukta Malar";font-weight:500;font-display:swap;src:url(fonts/mukta-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D}
+@font-face{font-family:"Mukta Malar";font-weight:500;font-display:swap;src:url(fonts/mukta-500-tamil.woff2) format("woff2");unicode-range:U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Av Digits";font-weight:500;font-display:swap;src:url(fonts/digits-500-latin.woff2) format("woff2");unicode-range:U+0030-003A}
+@font-face{font-family:"Mukta Malar";font-weight:600;font-display:swap;src:url(fonts/mukta-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D}
+@font-face{font-family:"Mukta Malar";font-weight:600;font-display:swap;src:url(fonts/mukta-600-tamil.woff2) format("woff2");unicode-range:U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Av Digits";font-weight:600;font-display:swap;src:url(fonts/digits-600-latin.woff2) format("woff2");unicode-range:U+0030-003A}
+@font-face{font-family:"Mukta Malar";font-weight:700;font-display:swap;src:url(fonts/mukta-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D}
+@font-face{font-family:"Mukta Malar";font-weight:700;font-display:swap;src:url(fonts/mukta-700-tamil.woff2) format("woff2");unicode-range:U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Av Digits";font-weight:700;font-display:swap;src:url(fonts/digits-700-latin.woff2) format("woff2");unicode-range:U+0030-003A}
+.av-s{--maroon:#5C0319;--wine:#7A0726;--ink:#4A0A1C;--gold:#F6C75C;--cream:#FDEFDD;--card:#FFF7EE;
+  font-family:"Av Digits","Mukta Malar","Noto Sans Tamil",sans-serif;font-size:15px;line-height:1.45;color:var(--ink);background:var(--cream)}
+.av-s *,.av-s *::before,.av-s *::after{box-sizing:border-box}
+.av-s a{color:inherit;text-decoration:none}
+.av-s button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;margin:0;padding:0}
+.av-s :focus-visible{outline:3px solid #D9971E;outline-offset:3px}
+.av-s [hidden]{display:none!important}
+.av-s b{font-weight:700}
+.av-s small{font-size:inherit}
+.av-wrap{width:100%;max-width:1220px;margin:0 auto;padding-left:40px;padding-right:40px}
+
+/* header */
+.av-header{position:sticky;top:0;z-index:5;background:var(--maroon);color:#FFF6EA}
+.av-header::before,.av-header::after,.av-footer::before,.av-footer::after{content:"";position:absolute;width:62px;height:100%;background:url(img/corner.svg) 0 0/70px 70px no-repeat;pointer-events:none}
+.av-header::before{left:0;top:0}
+.av-header::after{right:0;top:0;transform:scaleX(-1)}
+.av-footer::before{left:0;bottom:0;transform:scaleY(-1)}
+.av-footer::after{right:0;bottom:0;transform:scale(-1)}
+.av-bar{position:relative;z-index:1;max-width:1276px;margin:0 auto;min-height:66px;padding:0 64px 0 72px;display:flex;align-items:center}
+.av-logo{display:flex;align-items:center;gap:12px;color:var(--gold)!important}
+.av-logo .av-lotus{width:42px;height:39px}
+.av-logo span{display:flex;flex-direction:column}
+.av-logo b{font-size:26px;line-height:1.05}
+.av-logo small{font-size:13.5px;line-height:1.25;color:#FFF1DE}
+.av-nav{margin-left:auto;margin-right:40px;display:flex;align-items:center;gap:26px;font-size:16.5px;font-weight:500}
+.av-nav>a,.av-drop>button{display:flex;align-items:center;gap:8px;height:44px;padding:3px 6px 0;border-bottom:3px solid transparent;white-space:nowrap}
+.av-s .av-nav .is-current,.av-nav>a:hover,.av-drop>button:hover,.av-drop>button[aria-expanded=true]{color:var(--gold)}
+.av-nav .is-current{border-color:var(--gold);font-weight:600}
+.av-drop{position:relative}
+.av-menu{position:absolute;top:calc(100% + 12px);left:-12px;min-width:250px;padding:8px;background:#FFFBF5;color:var(--maroon);border-radius:12px;box-shadow:0 12px 30px rgba(92,3,25,.3)}
+.av-menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}   /* invisible bridge over the gap, so the pointer can reach the menu */
+.av-menu a{display:flex;align-items:center;min-height:44px;padding:3px 14px 0;border-radius:8px;font-size:16px;font-weight:600}
+.av-menu a:hover{background:#FCE6BC}
+.av-lang{display:flex;border:1.5px solid #C99A45;border-radius:25px;overflow:hidden}
+.av-lang button{height:36px;padding:2px 14px 0;font-size:15px;font-weight:500}
+.av-lang button[aria-pressed=true]{background:linear-gradient(#FFDf8c,#F4BF50);color:var(--maroon);font-weight:700;border-radius:0 18px 18px 0;padding:2px 16px 0}
+.av-lang button[lang=en][aria-pressed=true]{border-radius:18px 0 0 18px}
+
+/* carousel: 1em grows with the window so the text keeps its place on the picture */
+.av-hero{position:relative;overflow:hidden;aspect-ratio:2880/640;width:100%;min-height:270px;max-height:440px;font-size:clamp(12px,1.25vw,20px);background:#FCE8D4}   /* bigger banner text, centred in the plain middle */
+.av-art{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.av-art.is-on{opacity:1;visibility:visible}
+.av-art>img,.av-art>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* previous / next arrows at the banner's left and right edges */
+.av-hero .av-arrowbtn{position:absolute;top:50%;z-index:2;width:46px;height:46px;margin-top:-23px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,248,236,.85);border:1.5px solid #E3B25A;color:var(--wine);box-shadow:0 4px 12px rgba(120,50,10,.18);cursor:pointer;transition:background .2s,color .2s}
+.av-hero .av-arrowbtn.prev{left:22px}.av-hero .av-arrowbtn.next{right:22px}
+.av-hero .av-arrowbtn:hover{background:var(--wine);color:#FFE2A0}
+.av-arrowbtn:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.av-arrowbtn svg{display:block}
+/* arrows appear only while the pointer is over the banner (or a key has focused them); touch screens keep them */
+@media (hover:hover){
+  .av-hero .av-arrowbtn{opacity:0;transition:opacity .25s,background .2s,color .2s}
+  .av-hero:hover .av-arrowbtn,.av-hero .av-arrowbtn:focus-visible{opacity:1}
+}
+/* the Rasi Palan slide's zodiac wheel */
+#av-wheel .zw-line{fill:none;stroke:#C98A2A;stroke-width:4}
+#av-wheel .zw-line .thin{stroke-width:1.5;opacity:.7}
+#av-wheel .zw-dot{fill:#FFF8EA;stroke:#D9A441;stroke-width:3}
+#av-wheel{fill:none;stroke:none}   /* undo the site-wide svg rule (it drew a dark ring) */
+#av-wheel svg{color:#7A0726;--cut:#FFF8EA;fill:currentColor;stroke:currentColor}
+#av-wheel .zw-core{fill:#7A0726;stroke:#E3B25A;stroke-width:5}
+#av-wheel .zw-moon,#av-wheel .zw-star{fill:#F6C75C;stroke:none}
+#av-good{fill:none;stroke:none}   /* undo the site-wide svg rule */
+#av-good .gt-card{fill:#FFFBF2;stroke:#E3B25A;stroke-width:4;filter:drop-shadow(0 14px 22px rgba(120,60,20,.18))}
+#av-good .gt-head{fill:#7A0726}
+#av-good .gt-pin{fill:#F6D27A}
+#av-good .gt-sun circle{fill:#F6C75C}
+#av-good .gt-rays{stroke:#F2B84B;stroke-width:7;stroke-linecap:round}
+#av-good .gt-ic{fill:#FBEFD2;stroke:#E3B25A;stroke-width:2.5}
+#av-good .gt-glyph{fill:none;stroke:#7A0726;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.av-copy{position:absolute;left:40%;top:50%;width:35em;transform:translate(-50%,-50%);text-align:center;display:flex;flex-direction:column;align-items:center}
+.av-copy h1{margin:0;font-size:3em;font-weight:700;line-height:1.2;color:var(--wine);white-space:nowrap}
+.av-rule{display:flex;align-items:center;gap:.8em;color:var(--wine)}
+.av-rule::before,.av-rule::after{content:"";width:6.8em;height:1.5px;background:linear-gradient(to right,transparent,#A8562F)}
+.av-rule::after{transform:scaleX(-1)}
+.av-copy .av-lotus{width:2.7em;height:2.5em}
+.av-copy p{margin:.35em 0 1.1em;min-height:2.8em;font-size:max(1.31em,15px);line-height:1.45;color:var(--ink)}
+.av-cta{display:inline-flex;align-items:center;justify-content:center;gap:1em;min-height:2.7em;padding:.15em 1.55em 0;border-radius:2em;background:linear-gradient(#86062C,#690522);color:#FFE9B8!important;font-size:1.4em;font-weight:600;box-shadow:0 4px 12px rgba(92,3,25,.25)}
+.av-cta .av-arrow{width:1.15em;height:.8em;margin-top:-.15em}
+.av-cta:hover{background:linear-gradient(#9A0A35,#7A0726)}
+.av-dots{display:flex;margin-top:1.3em}
+.av-dots button{width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.av-dots button::before{content:"";width:11px;height:11px;border-radius:50%;background:#E0AFA0}
+.av-dots button[aria-current=true]::before{background:var(--wine)}
+
+/* tiles */
+/* all five tiles in view, no scrolling: one row, then 3 + 2, then 2 + 2 + 1 */
+.av-tiles{margin-top:22px;padding-top:4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.av-tile{min-width:0;min-height:88px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:14px;border-radius:14px;border:1.5px solid #F8E6D2;background:var(--card);box-shadow:0 3px 9px rgba(140,70,20,.13);transition:border-color .2s,box-shadow .2s}
+.av-tile:hover{border-color:#E3B25A;box-shadow:0 6px 16px rgba(140,70,20,.2)}
+.av-tile.is-on{border-color:#EBB95A;background:linear-gradient(100deg,#FBDD98,#FEF0CD)}
+.av-tile svg{flex:none;width:46px;height:46px}
+.av-tile span{display:flex;flex-direction:column;min-width:0}
+.av-tile b{font-size:16.5px;line-height:1.35;white-space:nowrap;color:var(--wine)}
+.av-tile small{font-size:14px;line-height:1.35}
+
+/* today's panchangam */
+.av-today{padding-top:var(--section-gap,48px);padding-bottom:0}
+.av-head{display:flex;align-items:center;gap:20px}
+.av-head h2{margin:0;font-size:25px;font-weight:700;line-height:1.3;color:var(--wine)}
+.av-head i{flex:1;height:1.5px;background:#DDA955}
+.av-head a{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15.5px;font-weight:500;color:var(--wine);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+
+/* footer */
+.av-footer{position:relative;margin-top:auto;background:var(--maroon);color:#FFF1DE;overflow:hidden}
+.av-foot{position:relative;z-index:1;max-width:1284px;margin:0 auto;min-height:70px;padding:0 72px;display:flex;align-items:center;gap:24px}
+.av-foot>b{font-size:21px;color:var(--gold)}
+.av-foot .av-rule{margin:0 auto;gap:12px;color:var(--gold)}
+.av-foot .av-rule::before,.av-foot .av-rule::after{width:92px;background:linear-gradient(to right,transparent,#C08A3A)}
+.av-foot nav{display:flex;flex-wrap:wrap;gap:0 32px;font-size:15.5px;font-weight:500}
+.av-foot nav a{display:inline-flex;align-items:center;min-height:44px}
+.av-foot nav a:hover{color:var(--gold)}
+
+/* laptops */
+@media (max-width:1340px){
+  .av-bar{padding:0 40px}.av-nav{gap:12px;margin-right:24px;font-size:16px}.av-logo b{font-size:24px}.av-logo small{font-size:13px}
+  .av-foot{padding:0 40px}.av-foot nav{gap:0 24px;font-size:15px}
+  .av-tile{padding-left:14px;gap:12px}.av-tile svg{width:42px;height:42px}.av-tile b{font-size:15.5px}.av-tile small{font-size:13.5px}
+  .av-header::before,.av-header::after,.av-footer::before,.av-footer::after{opacity:.5;width:40px}
+}
+@media (max-width:1240px){
+  
+  .av-foot .av-rule{display:none}.av-foot nav{margin-left:auto}
+}
+@media (max-width:1060px){
+  .av-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.av-tile{grid-column:span 2}.av-tile:nth-child(n+4){grid-column:span 3}
+  .av-bar{flex-wrap:wrap;padding-top:12px}.av-lang{margin-left:auto}
+  .av-nav{order:3;width:100%;margin:4px 0 0;justify-content:space-between}
+}
+/* phones and small tablets: picture first, words below */
+@media (max-width:820px){
+  .av-wrap{padding-left:16px;padding-right:16px}
+  .av-bar{padding:10px 16px 0}.av-logo{gap:10px}.av-logo .av-lotus{width:36px;height:33px}.av-logo b{font-size:22px}.av-logo small{display:none}
+  .av-nav{gap:0;font-size:15px}.av-nav>a,.av-drop>button{padding:3px 4px 0;gap:6px;height:44px}
+  .av-drop{position:static}.av-menu{left:16px;right:16px;top:calc(100% + 4px)}
+  .av-lang button,.av-lang button[aria-pressed=true]{height:40px;padding:2px 12px 0;font-size:14.5px}
+  .av-hero{aspect-ratio:auto;max-height:none;padding-top:240px;font-size:12px}
+  .av-art{inset:auto;top:0;right:-151px;width:1080px;height:240px}   /* the picture at full shape; phones see about 50%-86% across */
+  .av-copy{position:static;transform:none;width:auto;padding:20px 16px 14px}
+  .av-hero .av-arrowbtn{top:120px;width:40px;height:40px;margin-top:-20px}.av-hero .av-arrowbtn.prev{left:10px}.av-hero .av-arrowbtn.next{right:10px}
+  .av-copy h1{font-size:min(8vw,32px);white-space:normal}.av-copy p{font-size:15px}.av-copy p br{display:none}.av-cta{font-size:15px}
+  .av-dots{margin-top:10px}.av-dots button{height:40px}.av-dots button::before{width:10px;height:10px}
+  .av-tiles{margin-top:20px;gap:12px;grid-template-columns:1fr 1fr}.av-tile,.av-tile:nth-child(n+4){grid-column:auto}.av-tile:last-child{grid-column:1/-1}
+  .av-tile{flex-direction:column;justify-content:center;text-align:center;padding:14px 8px;gap:6px}.av-tile b{font-size:15px;white-space:normal}.av-tile small{font-size:13px}
+  .av-today{padding-top:var(--section-gap,40px);padding-bottom:0}.av-head{gap:12px}.av-head i{display:none}.av-head a,.av-head .t-nav{margin-left:auto;flex:none}.av-head h2{font-size:21px}.av-head a{font-size:15px}
+  
+  .av-foot{flex-direction:column;align-items:flex-start;padding:22px 16px;gap:6px}.av-foot nav{margin:0;gap:0 24px}
+}
+@media (prefers-reduced-motion:reduce){.av-art,.av-tile{transition:none}}
+/* ---- how this page fits into the rest of the site ---- */
+main.home2.av-s{max-width:none;width:100%;padding:0 0 64px;gap:0;display:block}
+.av-s .h-in{width:100%;max-width:1220px;margin:0 auto;padding:0 40px}
+/* the same gap above each home section: panchangam, what people say, common questions */
+.av-s{--section-gap:56px}
+main.home2 .testimonials{margin-top:var(--section-gap);padding-top:0;gap:12px}
+main.home2 .faq{margin-top:calc(var(--section-gap) - 18px);gap:12px}   /* the card row keeps 18px below for its shadow */
+@media (max-width:820px){.av-s{--section-gap:40px}}
+/* the same heading for every home section: title, gold line, then any action */
+main.home2 .av-head h2{font-size:25px}
+main.home2 .t-head{justify-content:flex-start;align-items:center}
+main.home2 .t-nav{gap:8px}
+main.home2 .t-nav button{width:38px;height:38px;padding:0 0 3px;display:flex;align-items:center;justify-content:center;font-size:24px;border:1.5px solid #E3B25A;background:#FFFBF4;color:var(--wine)}
+main.home2 .t-nav button:hover{background:var(--wine);color:#FFE2A0}
+/* what people say: exactly three cards in view (two, then one, on smaller screens) */
+main.home2 .tcards{gap:20px;padding:6px 2px 18px}
+main.home2 .tcard{flex:0 0 calc((100% - 40px) / 3);padding:30px 26px 22px;box-shadow:0 6px 18px rgba(140,70,20,.1)}
+main.home2 .tcard blockquote{font-size:15.5px}
+@media (max-width:1060px){main.home2 .tcard{flex-basis:calc((100% - 20px) / 2)}}
+@media (max-width:640px){main.home2 .tcard{flex-basis:100%}}
+/* common questions: Tamil only in Tamil (English has its own switch), a +/- button, the open one lifted */
+main.home2 .faq .pair-en{display:none}
+main.home2 .faq details{padding:0;border:1.5px solid #F0D9B5;border-radius:16px;background:#FFFBF4;transition:box-shadow .2s,border-color .2s}
+main.home2 .faq details[open]{border-color:#E3B25A;background:#fff;box-shadow:0 6px 18px rgba(140,70,20,.1)}
+main.home2 .faq summary{min-height:58px;padding:12px 20px 12px 24px;gap:16px;font-size:16px;font-weight:600;color:var(--wine);line-height:1.45}
+main.home2 .faq summary::after{content:"+";flex:none;margin-left:auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#FBE7C4;color:var(--wine);font-size:20px;font-weight:600;line-height:1}
+main.home2 .faq details[open]>summary::after{content:"−";background:var(--wine);color:#FFE2A0}
+main.home2 .faq details p{margin:0;padding:0 24px 18px;font-size:15px;line-height:1.7;color:#4A2A1E}
+main.home2 .faq summary:focus-visible{outline:2px solid var(--wine);outline-offset:-4px;border-radius:16px}
+@media (max-width:820px){main.home2 .av-head h2{font-size:21px}main.home2 .faq summary{font-size:15px;padding:12px 14px 12px 18px}main.home2 .faq details p{padding:0 18px 16px}}
+
+.av-lang button{font-family:inherit}
+.av-s a[aria-current]:not(.is-current){background:none}
+
+@media (max-width:820px){.av-s .h-in{padding:0 16px}}
+/* the site-wide "svg{stroke:currentColor}" rule would override the icon colours set in the markup */
+.av-tile svg{stroke:#D4691A}
+/* today's panchangam with the shareable daily card beside it */
+.av-today-grid{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+/* today's panchangam: one card - date header, then rows split by thin lines */
+.pj{border-radius:20px;border:1.5px solid #F0D3A6;background:#FFFBF4;box-shadow:0 6px 18px rgba(140,70,20,.12);overflow:hidden;color:var(--ink)}
+.pj svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pj small{display:block;font-size:13.5px;line-height:1.3;color:#8A6650}
+.pj b{display:block;font-size:17px;font-weight:700;line-height:1.35;color:var(--wine)}
+.pj i{font-style:normal}
+.pj-wait{margin:0;padding:40px;text-align:center;color:#8A6650}
+.pj-top{padding:18px 26px;display:flex;align-items:center;gap:18px;background:linear-gradient(105deg,#FFF0D4 0%,#FDE3BA 100%);border-bottom:1.5px solid #F0D3A6;position:relative}
+.pj-top::after{content:"";position:absolute;right:0;top:0;bottom:0;width:180px;background:radial-gradient(circle at 100% 50%,rgba(255,255,255,.55),transparent 70%);pointer-events:none}
+.pj-badge{flex:none;width:72px;height:72px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#8E0F2C,#5E0618);box-shadow:0 0 0 3px #FFF6E6,0 0 0 5px #E3B25A,0 6px 14px rgba(94,6,24,.3)}
+.pj-badge b{font-size:28px;line-height:1;color:#FFE2A0}
+.pj-badge span{margin-top:3px;font-size:11.5px;font-weight:600;color:#FDEBD0}
+.pj-date{min-width:0}
+.pj-date b{font-size:22px;line-height:1.25}
+.pj-date span{display:block;margin-top:3px;font-size:15px;color:#6A3A1E}
+.pj-sun{margin-left:auto;display:flex;align-items:center;position:relative;z-index:1}
+.pj-sun span{padding:0 20px;display:grid;grid-template-columns:30px auto;column-gap:10px;align-items:center}
+.pj-sun span+span{border-left:1.5px solid #EBC489}
+.pj-sun span:last-child{padding-right:0}
+.pj-sun svg{grid-row:1/3;width:30px;height:30px;color:#D0631A;stroke-width:2}
+.pj-sun b{font-size:16.5px}
+.pj-row{padding:16px 26px;border-top:1px solid #F3E2C8}
+.pj-top+.pj-row{border-top:0}
+.pj-ic{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.pj-ic.moon{background:#FDEBD3;color:#D9781A}
+.pj-ic.star{background:#FBE4D8;color:#C2471B}
+.pj-ic.clock{background:#E2F1D2;color:#2F7A3A}
+.pj-ic.glass{width:34px;height:34px;background:#FBE3DC;color:#B5451B}
+.pj-ic.glass svg{width:18px;height:18px}
+.pj-two{display:grid;grid-template-columns:1fr 1fr}
+.pj-item{display:flex;align-items:flex-start;gap:14px;min-width:0;align-self:center}
+.pj-two .pj-item+.pj-item{padding-left:26px;border-left:1px solid #F3E2C8}
+.pj-item b{font-size:20px}
+.pj-item em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;line-height:1.45;color:#6A4B3A}
+.pj-good{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,#F3FAE8,#FFFBF4 80%)}
+.pj-good small{font-size:16px;font-weight:700;color:#2F6B33}
+.pj-good p{margin:0 0 0 auto;display:flex;gap:10px;flex-wrap:wrap}
+.pj-good p b{padding:6px 16px 4px;border-radius:99px;background:#fff;border:1.5px solid #CFE3AE;color:#235A2A;font-size:16px;white-space:nowrap}
+.pj-bad{display:grid;grid-template-columns:repeat(3,1fr)}
+.pj-bad>div{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;min-width:0}
+.pj-bad>div+div{padding-left:22px;border-left:1px solid #F3E2C8}
+.pj-bad .pj-ic{grid-row:1/3}
+.pj-bad b{font-size:16px;white-space:nowrap}
+.pc-card{border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(140,70,20,.2);background:#FCE6C4}
+.pc-card svg{display:block;width:100%;height:auto;fill:#000;stroke:none}  /* undo the site-wide svg rule, so the page shows exactly the saved picture */
+.pc-actions{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc-actions button{min-height:44px;padding:2px 8px 0;border-radius:99px;font-weight:700;font-size:14px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}
+.pc-actions .wa{background:#1F8A4C;color:#fff}
+.pc-actions .wa:hover{background:#18753F}
+.pc-actions .dl{background:var(--card,#FFF7EE);color:var(--wine,#7A0726);border:1.5px solid #E3B25A}
+.pc-actions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc-hint{margin:6px 0 0;min-height:18px;text-align:center;font-size:13px;color:#6A4B3A}
+@media (max-width:1060px){.av-today-grid{grid-template-columns:minmax(0,1fr) 300px}.pj-top{flex-wrap:wrap}.pj-sun{margin-left:0;width:100%}.pj-sun span:first-child{padding-left:0}.pj-bad .pj-ic{display:none}.pj-bad>div{grid-template-columns:1fr}.pj-bad b{font-size:15px}.pj-good p{margin-left:0}}
+@media (max-width:820px){.av-today-grid{grid-template-columns:1fr}.av-share{width:100%;max-width:420px;margin:0 auto}}
+@media (max-width:560px){
+  .pj b{font-size:15px}.pj small{font-size:12.5px}
+  .pj-top{padding:14px 16px;gap:12px}.pj-badge{width:58px;height:58px}.pj-badge b{font-size:22px}.pj-badge span{font-size:10px}
+  .pj-date b{font-size:18px}.pj-date span{font-size:13.5px}
+  .pj-sun{display:grid;grid-template-columns:1fr 1fr}.pj-sun span{padding:0 0 0 12px;grid-template-columns:24px auto;column-gap:8px}.pj-sun svg{width:24px;height:24px}.pj-sun b{font-size:14.5px}
+  .pj-row{padding:12px 16px}
+  .pj-ic{width:34px;height:34px}.pj svg{width:18px;height:18px}
+  .pj-two .pj-item{flex-direction:column;gap:6px}.pj-two .pj-item+.pj-item{padding-left:14px}.pj-item b{font-size:17px}.pj-item em{font-size:12.5px}
+  .pj-good{gap:8px 10px}.pj-good small{font-size:15px}.pj-good p{width:100%;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pj-good p b{padding:5px 6px 3px;font-size:13.5px;text-align:center}
+  .pj-bad>div{text-align:center}.pj-bad>div+div{padding-left:8px}.pj-bad b{font-size:13px;white-space:normal}.pj-bad i{display:block}
+}
+/* five tiles in one row: a little tighter so the Tamil names fit */
+/* desktop tiles: three above (icon over the name), two wider ones below (icon beside the name) */
+@media (min-width:1061px){
+  .av-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .av-tile{grid-column:span 2;flex-direction:column;justify-content:center;text-align:center;padding:14px 10px 12px;gap:8px}
+  .av-tile span{align-items:center}.av-tile svg{width:44px;height:44px}.av-tile b{font-size:16.5px}.av-tile small{font-size:13.5px}
+  .av-tile:nth-child(n+4){grid-column:span 3;flex-direction:row;gap:16px;padding:14px 18px}
+  .av-tile:nth-child(n+4) span{align-items:flex-start;text-align:left}
+}
+/* tile decoration: gold circle behind the icon, a kolam corner, and an arrow that moves on hover */
+.av-tile{position:relative;overflow:hidden}
+.av-tile>svg{box-sizing:content-box;padding:11px;border-radius:50%;background:radial-gradient(#FFF6DF,#FBE0AE);border:1px solid #EBC983}
+.av-tile::before{content:"";position:absolute;top:0;right:0;width:64px;height:64px;pointer-events:none;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23D9A441' stroke-width='1.6'%3E%3Cpath d='M64 18A18 18 0 0 1 46 0'/%3E%3Cpath d='M64 42A42 42 0 0 1 22 0' stroke-width='1'/%3E%3Cpath d='M64 10C58 10 54 6 54 0' stroke-width='1.2'/%3E%3Cg fill='%23E3B25A' stroke='none'%3E%3Ccircle cx='61.4' cy='29.9' r='2.2'/%3E%3Ccircle cx='54.2' cy='28.4' r='2.2'/%3E%3Ccircle cx='47.7' cy='25.2' r='2.2'/%3E%3Ccircle cx='42.1' cy='20.5' r='2.2'/%3E%3Ccircle cx='37.8' cy='14.5' r='2.2'/%3E%3Ccircle cx='35.0' cy='7.8' r='2.2'/%3E%3Ccircle cx='34.0' cy='0.5' r='2.2'/%3E%3C/g%3E%3C/svg%3E") no-repeat top right/64px 64px}
+.av-tile::after{content:"→";position:absolute;right:14px;bottom:8px;color:#C2541B;font-size:19px;font-weight:700;opacity:.75;transition:transform .2s,opacity .2s}
+.av-tile:hover::after{transform:translateX(4px);opacity:1}
+
+/* six menu items: on narrow screens the menu wraps onto two centred rows instead of running off the screen */
+@media (max-width:820px){.av-nav{flex-wrap:wrap;justify-content:center;column-gap:16px;row-gap:0}.av-nav>a,.av-drop>button{height:38px}}
+
+/* Slide sub-line (bold, under the lotus) and the "Our services" heading over the tiles */
+.av-copy h1{font-size:2.25em}
+.av-sub{display:block;margin-top:.2em;font-size:1.45em;font-weight:700;line-height:1.3;color:var(--wine)}
+.av-copy p{margin-top:.3em}
+.av-services{margin-top:30px;margin-bottom:-6px;display:flex;align-items:center;justify-content:center;gap:.9em;font-size:26px;font-weight:700;color:var(--wine);text-align:center}
+.av-services small{font-size:15px;font-weight:500;color:#8A5A3C}
+.av-services::before,.av-services::after{content:"";flex:0 1 90px;height:1.5px;background:linear-gradient(to right,transparent,#A8562F)}
+.av-services::after{transform:scaleX(-1)}
+@media (max-width:760px){.av-copy h1{font-size:min(7vw,28px)}.av-sub{font-size:17px}.av-services{margin-top:22px;font-size:21px}.av-services small{display:none}}
+/* slider dots: each one a comfortable 40px to tap */
+.av-dots button{width:40px;height:40px}

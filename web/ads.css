@@ -1,0 +1,17 @@
+/* Ad space: one column on each side of the page content, on large screens only.
+   The columns start below the top banner, stay in view while scrolling (sticky),
+   and stop above the footer. Put an ad network's code inside each .ad-slot.
+   The page content is 1140px wide (570px each side of the centre). */
+.ad-rails{display:none;position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.ad-rail{position:absolute;top:0;bottom:0;width:160px}
+.ad-rail.l{left:calc(50% - 570px - 28px - 160px)}
+.ad-rail.r{right:calc(50% - 570px - 28px - 160px)}
+.ad-slot{position:sticky;top:90px;height:600px;pointer-events:auto;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border:1.5px dashed #E3C08A;background:rgba(255,251,244,.6);color:#A88566;font-size:13px;text-align:center}
+
+/* ads.js picks the size from the room beside the content: w300 (300 x 600) or w160 (160 x 600) */
+.ad-rails.on{display:block}
+.ad-rails.w300 .ad-rail{width:300px}
+.ad-rails.w300 .ad-rail.l{left:calc(50% - 570px - 36px - 300px)}
+.ad-rails.w300 .ad-rail.r{right:calc(50% - 570px - 36px - 300px)}

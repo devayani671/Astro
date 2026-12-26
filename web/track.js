@@ -1,0 +1,86 @@
+"use strict";
+/* Insights: which pages people visit and what they click, so the site can get better.
+   Never sent: names, birth dates, times or places, anything typed into a form, or
+   the places picked in the place list. A visitor is only a random id kept in this
+   browser. Browsers that ask not to be tracked (Do Not Track / Global Privacy
+   Control) send nothing. */
+(() => {
+  const optedOut = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+  const id = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+  const keep = (store, key, make) => {
+    try { let v = store.getItem(key); if (!v) { v = make(); store.setItem(key, v); } return v; } catch { return make(); }
+  };
+  const visitor = keep(localStorage, "aj.visitor", id);
+  // a new visit after 30 minutes away
+  let session;
+  try {
+    const last = +sessionStorage.getItem("aj.seen") || 0;
+    session = Date.now() - last < 30 * 60e3 ? sessionStorage.getItem("aj.session") : null;
+    if (!session) { session = id(); sessionStorage.setItem("aj.session", session); }
+  } catch { session = id(); }
+
+  const page = () => (location.hash.slice(1) || "home").split("?")[0].slice(0, 60);
+  const lang = () => document.documentElement.lang || "ta";
+  let queue = [];
+
+  function track(name, label, detail) {
+    if (optedOut) return;
+    try { sessionStorage.setItem("aj.seen", String(Date.now())); } catch {}
+    queue.push({ t: Date.now() / 1000, page: page(), name, label: label == null ? null : String(label).slice(0, 120), detail });
+    if (queue.length >= 20) flush();
+  }
+  function flush(leaving) {
+    if (!queue.length || optedOut) return;
+    const body = JSON.stringify({ visitor, session, lang: lang(), width: innerWidth,
+      referrer: document.referrer ? document.referrer.split("?")[0].slice(0, 300) : null, events: queue.splice(0, 50) });
+    if (leaving && navigator.sendBeacon) navigator.sendBeacon("/api/events", new Blob([body], { type: "application/json" }));
+    else fetch("/api/events", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+  }
+  setInterval(flush, 5000);
+  addEventListener("pagehide", () => { leave(); flush(true); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { leave(); flush(true); } });
+
+  // ---- pages and time spent on each ----
+  let shown = page(), since = Date.now(), deepest = 0;
+  function leave() {
+    const secs = Math.round((Date.now() - since) / 1000);
+    if (secs > 0) track("page_time", shown, { seconds: secs, scrolled: deepest });
+    since = Date.now(); deepest = 0;
+  }
+  track("page_view", shown, { first: true });
+  addEventListener("hashchange", () => {
+    const now = page();
+    if (now === shown) return;
+    leave(); shown = now; track("page_view", now);
+  });
+  addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const pct = max > 0 ? Math.round((scrollY / max) * 4) * 25 : 100;   // 0, 25, 50, 75, 100
+    if (pct > deepest) deepest = pct;
+  }, { passive: true });
+
+  // ---- every click on something that does a thing ----
+  const PRIVATE = "#place-list, .place-list, [data-private], input, textarea, select";
+  document.addEventListener("click", e => {
+    const t = e.target.closest?.("a, button, summary, [role=button], .sector, .tl-bar, .chip, .tile, label");
+    if (!t || t.closest(PRIVATE)) return;
+    const label = t.dataset.track || t.getAttribute("aria-label") || (t.innerText || t.textContent || "").replace(/\s+/g, " ").trim();
+    track("click", label.slice(0, 80) || t.id || t.className, { el: t.tagName.toLowerCase(), id: t.id || undefined,
+      href: t.tagName === "A" ? (t.getAttribute("href") || "").slice(0, 80) : undefined });
+  }, true);
+
+  // ---- form sends: only which form, never what was typed ----
+  document.addEventListener("submit", e => {
+    const f = e.target;
+    track("form_submit", f.id || f.className || "form");
+  }, true);
+
+  // ---- errors visitors hit ----
+  addEventListener("error", e => track("js_error", `${e.message || "error"} @ ${(e.filename || "").split("/").pop()}:${e.lineno || 0}`));
+  addEventListener("unhandledrejection", e => track("js_error", `promise: ${String(e.reason && e.reason.message || e.reason).slice(0, 100)}`));
+
+  window.ajTrack = track;
+  window.ajIds = () => ({ visitor, session });
+  window.ajFeedback = (item) => fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ visitor, session, page: page(), lang: lang(), ...item }) });
+})();
