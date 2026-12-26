@@ -1,5 +1,5 @@
 "use strict";
-/* Good Times page (#calendar): month-by-month good / average / difficult periods for the chart on screen.
+/* Future Forecast page (#calendar): month-by-month good / average / difficult periods for the chart on screen.
    Uses helpers from app.js (el, T, both, getJson, named, day, month, ruleTag, lang, current). */
 
 const CAL_AREAS = [
@@ -22,14 +22,14 @@ async function showCalendar() {
   if (!current) {
     box.replaceChildren(el("div", { className: "card empty" },
       el("h2", {}, T("முதலில் உங்கள் ஜாதகத்தைக் கணிப்போம்", "Create your kundli first")),
-      el("p", { className: "sub" }, T("உங்கள் நல்ல காலத்தை உங்கள் ஜாதகத்தை வைத்துத்தான் கணிக்கிறோம்.", "Your good times are worked out from your own chart.")),
+      el("p", { className: "sub" }, T("உங்கள் எதிர்காலப் பலனை உங்கள் ஜாதகத்தை வைத்துத்தான் கணிக்கிறோம்.", "Your forecast is worked out from your own chart.")),
       el("a", { className: "primary", href: "#start" }, T("பிறந்த விவரங்களைக் கொடுங்கள்", "Enter birth details"))));
     return;
   }
   const key = calendarKey();
   if (!calCache[key]) {
     if (box.querySelector(".timeline")) box.classList.add("busy");   // keep the page, just dim it
-    else box.replaceChildren(el("p", { className: "note" }, T("உங்கள் நல்ல காலத்தைக் கணக்கிடுகிறோம்…", "Calculating…")));
+    else box.replaceChildren(el("p", { className: "note" }, T("உங்கள் எதிர்காலப் பலனைக் கணக்கிடுகிறோம்…", "Calculating…")));
     try {
       const data = await getJson("/api/calendar", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -52,7 +52,7 @@ function renderCalendar() {
   const cal = calCache[calendarKey()];
   if (!cal.available) {
     box.replaceChildren(el("div", { className: "card empty" },
-      el("h2", {}, T("உங்கள் நல்ல காலத்தைப் பார்க்க பிறந்த நேரம் தேவை", "Good times need your birth time")),
+      el("h2", {}, T("உங்கள் எதிர்காலப் பலனைப் பார்க்க பிறந்த நேரம் தேவை", "Your forecast needs your birth time")),
       el("p", {}, T("தசா காலங்களைச் சொல்ல உங்கள் ஜென்ம நட்சத்திரம் உறுதியாகத் தெரிய வேண்டும். முந்தைய பக்கத்துக்குச் சென்று பிறந்த நேரத்தைக் கொடுங்கள்.",
         "Dasha periods need the Moon's star to be certain. Go back and enter the time of birth.")),
       el("a", { className: "primary", href: "#start" }, T("பிறந்த நேரத்தைக் கொடுங்கள்", "Enter the time"))));

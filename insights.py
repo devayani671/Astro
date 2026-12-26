@@ -43,10 +43,19 @@ CREATE INDEX IF NOT EXISTS people_visitor ON people(visitor);
 TABLES = {"events", "chat", "feedback", "people"}
 
 
+LOCAL_PATH = Path(__file__).with_name("data") / "insights.db"
+
+
 def _db() -> sqlite3.Connection:
-    global _conn
+    global _conn, DB_PATH
     if _conn is None:
-        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            # the folder named in INSIGHTS_DB cannot be made (no disk attached): keep the site
+            # working with a file next to the code; /admin warns that it is temporary
+            DB_PATH = LOCAL_PATH
+            DB_PATH.parent.mkdir(parents=True, exist_ok=True)
         _conn = sqlite3.connect(DB_PATH, check_same_thread=False)
         _conn.executescript(SCHEMA)
         _conn.execute("PRAGMA journal_mode=WAL")
@@ -192,6 +201,27 @@ def summary(days: int = 30) -> dict:
             "errors": q("SELECT label, COUNT(*) FROM events WHERE name='js_error' AND ts>=? GROUP BY label "
                         "ORDER BY 2 DESC LIMIT 20", since),
         }
+
+
+def temporary() -> bool:
+    """True on Render when the database is not on an attached disk: it is wiped at the next deploy."""
+    if not os.environ.get("RENDER"):
+        return False
+    _db()
+    folder = DB_PATH.parent
+    while not folder.exists():
+        folder = folder.parent
+    return not any(os.path.ismount(f) for f in [folder, *folder.parents] if str(f) not in ("/", ""))
+
+
+def export_zip() -> bytes:
+    """Every table as a CSV, in one zip file: a full backup."""
+    import zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for t in sorted(TABLES):
+            z.writestr(f"{t}.csv", export_csv(t))
+    return buf.getvalue()
 
 
 def export_csv(table: str) -> str:

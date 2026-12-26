@@ -4,7 +4,7 @@
   const root = document.getElementById("rasi-body");
   if (!root) return;
   const NS = "http://www.w3.org/2000/svg";
-  const state = { data: null, me: null, role: "bride", cand: 0, angle: 0, shown: 0, reveal: false, failed: false, touched: false, open: false, myStar: 0, stars: new Map(), pop: null };
+  const state = { data: null, me: null, role: "bride", cand: 0, angle: 0, shown: 0, reveal: false, failed: false, touched: false, open: false, myStar: 0, stars: new Map(), pop: null, ptr: 0, ptrShown: 0 };
   const svg = (tag, attrs = {}, ...kids) => {
     const n = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
@@ -40,6 +40,8 @@
     state.cand = c;
     state.open = false;          // details fold away when the pointer moves
   }
+  // a sign picked on the wheel itself: mark it, but keep the wheel where it is
+  function pick(c) { state.cand = c; state.open = false; }
   // a new choice: spin the wheel one extra turn onto the best match, then light up the result
   function spinTo(c) {
     turnTo(c);
@@ -109,7 +111,7 @@
       const choose = e => {
         const at = e && e.clientX != null && e.detail ? local(e) : centre(g);
         state.pop = { c: i, ...at, pinned: true };
-        turnTo(i); draw();
+        pick(i); draw();
       };
       g.addEventListener("click", choose);
       g.addEventListener("mouseenter", e => { if (!state.pop?.pinned) { state.pop = { c: i, ...local(e), pinned: false }; renderPop(); } });
@@ -136,12 +138,16 @@
     s.append(mi,
       svg("text", { x: 300, y: 318, "text-anchor": "middle", class: "clabel" }, document.createTextNode(name(state.me))),
       svg("text", { x: 300, y: 336, "text-anchor": "middle", class: "csub" }, document.createTextNode(mine())));
-    s.append(svg("path", { d: "M300 46L276 4H324Z", fill: "#F2C14E", stroke: "#8C1B27", "stroke-width": 5, "stroke-linejoin": "round" }));
+    // the pointer turns to the chosen sign (the wheel itself stays still when a sign is tapped)
+    const ptr = svg("g", { class: "ptr" });
+    ptr.style.setProperty("--ptr", `${state.ptrShown}deg`);
+    ptr.append(svg("path", { d: "M300 46L276 4H324Z", fill: "#F2C14E", stroke: "#8C1B27", "stroke-width": 5, "stroke-linejoin": "round" }));
+    s.append(ptr);
     return s;
   }
 
   function step(n, focus) {
-    turnTo((state.cand + n + 12) % 12); draw();
+    pick((state.cand + n + 12) % 12); draw();
     if (focus) root.querySelectorAll(".sector")[state.cand]?.focus();
   }
 
@@ -272,7 +278,12 @@
     if (x + pw > W) x = state.pop.x - pw - gap;
     if (y + ph > H) y = state.pop.y - ph - gap;
     pop.style.left = `${Math.max(0, Math.min(x, W - pw))}px`;
-    pop.style.top = `${Math.max(0, Math.min(y, H - ph))}px`;
+    y = Math.max(0, Math.min(y, H - ph));
+    const r = wrap.getBoundingClientRect(), k = W / r.width;          // screen px -> wheel-box px
+    const top = -r.top * k + 8, bottom = (innerHeight - r.top) * k - ph - 8;
+    if (y > bottom) y = Math.max(top, bottom);
+    if (y < top) y = Math.min(top, H - ph);
+    pop.style.top = `${y}px`;
   }
   // for each star of rasi c: average poruthams (of 10) with your rasi's stars, and what usually fails
   function starRows(c) {
@@ -298,9 +309,8 @@
     if (!state.stars.has(starKey(c))) loadStars([c]);
     const rows = starRows(c);
     const bride = state.role === "bride" ? state.me : c, groom = state.role === "bride" ? c : state.me;
-    const check = (ok, title, text) => el("div", { className: `rp-check ${ok ? "ok" : "no"}` },
-      el("i", { "aria-hidden": "true" }, ok ? "✓" : "✗"),
-      el("div", {}, el("b", {}, title), el("span", {}, text)));
+    const check = (ok, title, text) => el("div", { className: `rp-check ${ok ? "ok" : "no"}`, title: text },
+      el("i", { "aria-hidden": "true" }, ok ? "✓" : "✗"), el("b", {}, title));
     const serious = rows && rows.some(r => r.serious);
     const pop = el("div", { className: `rp-pop lv-${lv}${state.pop.pinned ? " pinned" : ""}`, role: "dialog", "aria-label": name(c) },
       el("div", { className: "rp-top" },
@@ -314,8 +324,7 @@
       el("div", { className: "rp-checks" },
         check(p.rasi, T("ராசிப் பொருத்தம்", "Rasi porutham"), p.why.rasi[lang]),
         check(p.adhipati, T("ராசி அதிபதிப் பொருத்தம்", "Rasi lord porutham"), p.why.lord[lang])),
-      el("h4", {}, T(`${name(c)} ராசியின் நட்சத்திரங்கள்`, `The stars of ${name(c)}`),
-        el("small", {}, T(" · 10 பொருத்தங்களில் எத்தனை சேர்கின்றன", " · how many of the 10 poruthams match"))),
+      el("h4", {}, T(`${name(c)} ராசியின் நட்சத்திரங்கள்`, `The stars of ${name(c)}`)),
       rows === undefined ? el("p", { className: "rp-why" }, T("சற்றுப் பொறுங்கள்…", "Loading…"))
         : rows === null ? el("p", { className: "rp-why" }, T("நட்சத்திர விவரம் கிடைக்கவில்லை.", "Star details are not available."))
         : el("ul", { className: "rp-stars" }, ...rows.map((r, k) => el("li", {},
@@ -328,11 +337,8 @@
             r.fails.length ? el("small", { className: "rp-fail" }, T("சேராதவை: ", "Not matching: ") + r.fails.map(f => f[lang]).join(", "))
               : el("small", { className: "rp-fail ok" }, T("பெரும்பாலான பொருத்தங்கள் சேர்கின்றன", "Nearly all match"))))),
       serious ? el("p", { className: "rp-warn" }, el("span", { className: "rp-flag" }, "!"),
-        T(" குறியிட்ட நட்சத்திரங்களில், உங்கள் நட்சத்திரத்தைப் பொறுத்து ரஜ்ஜு அல்லது வேதை சேராமல் போகலாம். இவை முக்கியமான பொருத்தங்கள்; ஜாதகம் பார்த்தே முடிவு செய்யுங்கள்.",
-          " For marked stars, Rajju or Vedha can fail depending on your own star. These matter most; decide only after matching the charts.")) : null,
-      el("p", { className: "rp-note" }, T("% என்பது, உங்கள் ராசியில் உள்ள எல்லா நட்சத்திரங்களுடனும் சராசரியாக எத்தனை பொருத்தங்கள் சேர்கின்றன என்பது.",
-        "% = on average, how many poruthams match across all the stars of your rasi.")),
-      el("a", { className: "rcta-btn", href: "#match" }, T("இருவரின் ஜாதகத்தையும் பொருத்திப் பாருங்கள் →", "Match both charts →")));
+        T(" குறியிட்டவற்றில் ரஜ்ஜு அல்லது வேதை சேராமல் போகலாம்.", " Marked stars may fail Rajju or Vedha.")) : null,
+      el("a", { className: "rcta-btn", href: "#match" }, T("ஜாதகப்படி பொருத்திப் பாருங்கள் →", "Match both charts →")));
     pop.addEventListener("click", e => e.stopPropagation());
     wrap.append(pop);
     placePop();
@@ -384,6 +390,12 @@
     const spin = root.querySelector(".spin"), to = state.angle;
     if (spin && state.shown !== to) requestAnimationFrame(() => requestAnimationFrame(() => spin.style.setProperty("--wheel", `${to}deg`)));
     state.shown = to;
+    // point at the chosen sign, the short way round
+    const want = ((state.cand * 30 + state.angle) % 360 + 360) % 360;
+    state.ptr += ((want - state.ptr) % 360 + 540) % 360 - 180;
+    const ptr = root.querySelector(".ptr"), pto = state.ptr;
+    if (ptr && state.ptrShown !== pto) requestAnimationFrame(() => requestAnimationFrame(() => ptr.style.setProperty("--ptr", `${pto}deg`)));
+    state.ptrShown = pto;
     state.reveal = false;
     renderPop();
     if (hadFocus) root.querySelectorAll(".sector")[state.cand]?.focus({ preventScroll: true });

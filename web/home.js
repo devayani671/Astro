@@ -13,7 +13,7 @@
     tagline: ["பாரம்பரிய வேத ஜோதிடம்", "Traditional Vedic astrology"],
     // one line under the top home tiles: what each page really does
     home: ["முகப்பு", "Home"], horoscope: ["ஜாதகம்", "Horoscope"], match: ["பொருத்தம்", "Matchmaking"],
-    marriage: ["திருமணப் பொருத்தம்", "Marriage Match"], rasi: ["ராசிப் பொருத்தம்", "Rasi Match"], calendar: ["நல்ல காலம்", "Good Times"],
+    marriage: ["திருமணப் பொருத்தம்", "Marriage Match"], rasi: ["ராசிப் பொருத்தம்", "Rasi Match"], calendar: ["எதிர்காலப் பலன்", "Future Forecast"],
     palan: ["ராசி பலன்", "Rasi Palan"],
     prev: ["முந்தைய படம்", "Previous slide"], next: ["அடுத்த படம்", "Next slide"],
     today: ["இன்றைய பஞ்சாங்கம்", "Today’s panchangam"], panchangam: ["பஞ்சாங்கம்", "Panchangam"], loading: ["சற்றுப் பொறுங்கள்…", "Loading…"],
@@ -27,7 +27,7 @@
       text: [["ராசி, நட்சத்திரம், லக்னம், நவாம்சம் —", "எல்லாவற்றையும் ஒரே பார்வையில் காணுங்கள்."], ["Rasi, star, lagnam and navamsam —", "all of it at a glance."]], cta: ["என் ஜாதகத்தைப் பார்க்க", "See my chart"] },
     { link: "rasi", title: ["ராசிப் பொருத்தம்", "Rasi Matching"], sub: ["எந்த ராசி உங்களுக்குப் பொருத்தம்?", "Which rasi suits yours?"],
       text: [["ஒவ்வொரு ராசியும் ஏன் பொருந்துகிறது,", "ஏன் பொருந்தவில்லை என்று பாருங்கள்."], ["See why each rasi matches yours —", "or why it doesn’t."]], cta: ["ராசிப் பொருத்தம் பாருங்கள்", "Find my rasi match"] },
-    { link: "calendar", title: ["உங்கள் நல்ல காலம்", "Your Good Times"], sub: ["உங்கள் எதிர்காலம் என்ன சொல்கிறது?", "What does your future hold?"],
+    { link: "calendar", title: ["உங்கள் எதிர்காலப் பலன்", "Your Future Forecast"], sub: ["உங்கள் எதிர்காலம் என்ன சொல்கிறது?", "What does your future hold?"],
       text: [["அடுத்த 2 ஆண்டுகளில் தொழில், திருமணம், கல்வியில்", "வரவிருக்கும் மாற்றங்களை அறிந்துகொள்ளுங்கள்."], ["See the changes your next 2 years bring", "to your career, marriage and education."]], cta: ["எனது எதிர்காலத்தை அறிய", "Reveal my future"] },
     { link: "palan", title: ["ராசி பலன்", "Rasi Palan"], sub: ["இன்று உங்கள் நாள் எப்படி?", "How will your day go?"],
       text: [["கிரகப் பெயர்ச்சிப்படி உங்கள் ராசிக்கான", "பலன்களை இப்போதே படியுங்கள்."], ["See what the planets’ transits mean", "for your rasi, right now."]], cta: ["இன்றைய பலன் பாருங்கள்", "See today’s reading"] },
@@ -178,7 +178,7 @@
       <g class="zw-star"><path d="M${cx + 46} ${cy - 46}l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M${cx + 64} ${cy + 2}l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>`;
   })();
 
-  /* "Good times" slide: a month-by-month card like the Good Times page (a picture only, not anyone's reading) */
+  /* "Future Forecast" slide: a month-by-month card like the Future Forecast page (a picture only, not anyone's reading) */
   (() => {
     const box = document.getElementById("av-good");
     if (!box) return;

@@ -220,8 +220,49 @@ function renderMatch() {
       el("div", { className: `res ${sv.outcome}` }, el("small", {}, T("முடிவு", "Result")), el("b", {}, sv.text))),
     el("p", { className: "note" }, sv.note));
   const actions = el("div", { className: "pactions" },
-    el("button", { type: "button", className: "primary", onclick: () => window.print() }, T("PDF / அச்சிடுங்கள்", "PDF / Print")));
+    el("button", { type: "button", className: "primary", onclick: saveMatchPdf }, T("PDF-ஆகப் பதிவிறக்குங்கள்", "Download PDF")));
   box.replaceChildren(couple, verdict, legend, chips, list, sevvai, actions, el("p", { className: "note status" }, plain.status));
+}
+
+// The matching as a one-page PDF: the two people, the result, all 10 poruthams and Sevvai dosham.
+function matchSheet() {
+  const plain = lang === "ta" ? matchResult.plain_ta : matchResult.plain;
+  const n = matchResult.names, sv = plain.sevvai;
+  const person = (p, key, en) => el("div", { className: "jp-person" },
+    el("small", {}, lang === "ta" ? `${p.role} · ${en}` : p.role),
+    el("b", {}, n[key] || p.role),
+    el("span", {}, `${p.star} · ${p.sign}`),
+    el("small", {}, matchResult.shown[key]));
+  const word = { true: T("✓ பொருந்துகிறது", "✓ Matches"), false: T("✗ பொருந்தவில்லை", "✗ Does not match"), null: T("? பார்க்க முடியவில்லை", "? Not checked") };
+  const rows = plain.items.map(i => el("tr", {},
+    el("td", {}, el("b", {}, i.title), lang === "ta" ? ` · ${i.title_alt}` : "", i.critical ? el("small", {}, T(" (முக்கியம்)", " (key)")) : null),
+    el("td", { className: MARK[i.ok][1] }, word[i.ok]),
+    el("td", {}, i.meaning)));
+  return el("div", { id: "match-print" },
+    el("div", { className: "jp-head" },
+      el("div", {}, el("b", {}, "AstroJothidam"), el("small", {}, T("பாரம்பரிய வேத ஜோதிடம்", "Traditional Vedic astrology"))),
+      el("h1", {}, T("திருமணப் பொருத்தம்", "Marriage matching"))),
+    el("div", { className: "jp-pair" }, person(plain.people[0], "bride", "Bride"), person(plain.people[1], "groom", "Groom")),
+    el("div", { className: "jp-result" },
+      el("div", { className: "jp-score" }, String(plain.matched), el("small", {}, " / 10")),
+      el("div", {}, el("b", {}, `${plain.grade.label} — ${plain.grade.proceed}`), el("p", {}, plain.headline), el("p", {}, plain.summary))),
+    el("h2", {}, T("10 பொருத்தங்கள்", "The 10 poruthams")),
+    el("table", { className: "jp-table" },
+      el("thead", {}, el("tr", {}, ...[T("பொருத்தம்", "Porutham"), T("முடிவு", "Result"), T("எதைக் குறிக்கிறது", "What it is about")].map(h => el("th", { scope: "col" }, h)))),
+      el("tbody", {}, ...rows)),
+    el("h2", {}, T("செவ்வாய் தோஷம்", "Sevvai dosham")),
+    el("table", { className: "jp-table" }, el("tbody", {},
+      el("tr", {}, el("td", {}, n.bride || plain.people[0].role), el("td", {}, sv.bride)),
+      el("tr", {}, el("td", {}, n.groom || plain.people[1].role), el("td", {}, sv.groom)),
+      el("tr", {}, el("td", {}, el("b", {}, T("முடிவு", "Result"))), el("td", {}, el("b", {}, sv.text))))),
+    el("p", { className: "jp-note" }, sv.note),
+    el("div", { className: "jp-foot" }, T(`AstroJothidam · ${day(todayIso())} அன்று கணித்தது`, `AstroJothidam · worked out on ${day(todayIso())}`)));
+}
+
+function saveMatchPdf() {
+  if (!matchResult) return;
+  const n = matchResult.names;
+  printSheet(matchSheet(), `AstroJothidam - ${T("பொருத்தம்", "Porutham")} - ${n.bride || T("மணமகள்", "Bride")} - ${n.groom || T("மணமகன்", "Groom")}`);
 }
 
 // "Forget my details" empties both forms (see forgetAll in app.js).

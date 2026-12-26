@@ -36,6 +36,22 @@ def tamil_date(day: dt.date) -> dict:
     return {"month": MONTHS_TA[month], "month_en": MONTHS_EN[month], "day": number}
 
 
+def birth_tamil_date(local: dt.datetime, latitude: float, longitude: float, time_known: bool = True) -> dict:
+    """The Tamil date of a birth, as a printed jathagam gives it: year name, month and day.
+    A Tamil day runs from sunrise to sunrise, so a birth before sunrise belongs to the day before."""
+    from rasi_palan import YEAR_NAMES, tamil_new_year
+    day = local.date()
+    if time_known:
+        midnight = dt.datetime(day.year, day.month, day.day, tzinfo=local.tzinfo)
+        rise = ephemeris.sunrise(ephemeris.julian_day(midnight), latitude, longitude)
+        if rise is not None and ephemeris.julian_day(local) < rise:
+            day -= dt.timedelta(days=1)
+    t = tamil_date(day)
+    year = day.year if day >= tamil_new_year(day.year) else day.year - 1
+    ta, en = YEAR_NAMES[(year - 1987) % 60]
+    return {"year": ta, "year_en": en, "month": t["month"], "month_en": t["month_en"], "day": t["day"]}
+
+
 def _slot(part: int) -> str:
     start = 6 * 60 + (part - 1) * 90
     return f"{start // 60}:{start % 60:02d}-{(start + 90) // 60}:{(start + 90) % 60:02d}"

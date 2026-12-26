@@ -3,7 +3,7 @@
 const USED_LABEL = {
   matching: ["திருமணப் பொருத்தம்", "Marriage matching"],
   kundli: ["ஜாதகம்", "Kundli"],
-  calendar: ["நல்ல காலம்", "Good Times"],
+  calendar: ["எதிர்காலப் பலன்", "Future Forecast"],
 };
 let testimonialList = [];
 

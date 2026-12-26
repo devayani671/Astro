@@ -53,7 +53,7 @@ TEXT = {
         "house": "House", "sign": "Sign", "planets": "Planets", "covers": "Covers", "empty": "none",
         "uses_title": "What you can do with this",
         "uses": [
-            {"text": "See when things are likely to feel easier or harder: your dasha periods and your good times month by month.", "links": [["#kundli/dasha", "Dasha & timing"], ["#calendar", "Your good times"]]},
+            {"text": "See when things are likely to feel easier or harder: your dasha periods and your forecast month by month.", "links": [["#kundli/dasha", "Dasha & timing"], ["#calendar", "Your future forecast"]]},
             {"text": "Check marriage compatibility. It starts from the Moon's birth star shown in these charts.", "links": [["#match", "Marriage matching"]]},
             {"text": "Read what the chart suggests for career, money, marriage, home and learning.", "links": [["#kundli/life", "Life analysis"]]},
             {"text": "Save your whole horoscope as a PDF and show it to an astrologer you trust, so you can ask about the points that matter to you.", "print": "Download as PDF"},
@@ -99,7 +99,7 @@ TEXT = {
         "house": "வீடு", "sign": "ராசி", "planets": "கிரகங்கள்", "covers": "எதைப் பற்றியது", "empty": "இல்லை",
         "uses_title": "இதைக் கொண்டு நீங்கள் என்ன செய்யலாம்?",
         "uses": [
-            {"text": "உங்களுக்கு எப்போது காலம் சாதகமாக இருக்கும், எப்போது கடினமாக இருக்கும் என்று பாருங்கள்: தசா காலங்களும், மாதவாரியாக உங்கள் நல்ல காலமும்.", "links": [["#kundli/dasha", "தசை & காலம்"], ["#calendar", "உங்கள் நல்ல காலம்"]]},
+            {"text": "உங்களுக்கு எப்போது காலம் சாதகமாக இருக்கும், எப்போது கடினமாக இருக்கும் என்று பாருங்கள்: தசா காலங்களும், மாதவாரியாக உங்கள் நல்ல காலமும்.", "links": [["#kundli/dasha", "தசை & காலம்"], ["#calendar", "உங்கள் எதிர்காலப் பலன்"]]},
             {"text": "திருமணப் பொருத்தம் பாருங்கள். இந்தக் கட்டத்தில் உள்ள உங்கள் சந்திர நட்சத்திரத்தை வைத்தே பொருத்தம் கணக்கிடப்படும்.", "links": [["#match", "திருமணப் பொருத்தம்"]]},
             {"text": "உங்கள் தொழில், பணம், திருமணம், குடும்பம், கல்வி பற்றி ஜாதகம் என்ன சொல்கிறது என்று படியுங்கள்.", "links": [["#kundli/life", "வாழ்க்கைப் பலன்கள்"]]},
             {"text": "உங்கள் முழு ஜாதகத்தையும் PDF-ஆகச் சேமித்து, நீங்கள் நம்பும் ஜோதிடரிடம் காட்டுங்கள்; உங்களுக்கு முக்கியமான விஷயங்களைப் பற்றி அவரிடம் விரிவாகக் கேட்கலாம்.", "print": "PDF-ஆகப் பதிவிறக்குங்கள்"},

@@ -75,37 +75,26 @@ def source_texts():
                 yield path.read_text(encoding="utf-8")
 
 
-def generated_texts():
-    """Run the site's own endpoints over many days, signs, charts and couples."""
+def _units():
+    """Every request the check makes, as plain data, so the work can be shared out between processes."""
     sys.path.insert(0, str(ROOT))
-    from fastapi.testclient import TestClient
-    from server import app
     import readings_ta
-    import today as today_panchangam
-
-    client = TestClient(app)
     start = dt.date(2026, 1, 1)
     days = [start + dt.timedelta(days=d) for d in range(0, 731, 7)]   # two years, weekly
-
+    out = []
     for day in days:
-        yield from _strings(client.get("/api/card", params={"day": str(day)}).json())
-        yield from _strings(today_panchangam.today(
-            dt.datetime.combine(day, dt.time(6, 30), today_panchangam.IST)))
+        out.append(("get", "/api/card", {"day": str(day)}))
+        out.append(("today", str(day), None))
         for rasi in range(12):
-            yield from _strings(client.get("/api/palan", params={
-                "rasi": rasi, "period": "day", "day": str(day)}).json())
+            out.append(("get", "/api/palan", {"rasi": rasi, "period": "day", "day": str(day)}))
     for day in days[::4]:
         for rasi in range(12):
             for period in ("week", "month", "year"):
-                yield from _strings(client.get("/api/palan", params={
-                    "rasi": rasi, "period": period, "day": str(day)}).json())
-
-    yield from _strings(client.get("/api/rasi-porutham").json())
+                out.append(("get", "/api/palan", {"rasi": rasi, "period": period, "day": str(day)}))
+    out.append(("get", "/api/rasi-porutham", {}))
     for bride in range(12):
         for groom in range(12):
-            yield from _strings(client.get("/api/rasi-stars", params={
-                "bride": bride, "groom": groom}).json())
-
+            out.append(("get", "/api/rasi-stars", {"bride": bride, "groom": groom}))
     questions = list(readings_ta.SUGGESTIONS) + [
         "என் லக்னாதிபதி யார்?", "சுக்கிரன் நல்லவரா கெட்டவரா?", "எனக்கு செவ்வாய் தோஷம் இருக்கிறதா?",
         "என் நட்சத்திரம் என்ன?", "யோகம் இருக்கிறதா?", "நவாம்சம் என்றால் என்ன?", "xyz"]
@@ -114,14 +103,56 @@ def generated_texts():
         body = {"date": date, "time": time, "latitude": lat, "longitude": lon, "timezone": tz}
         bodies.append(body)
         for extra in ({}, {"certainty": "approx"}, {"time": None, "certainty": "unknown"}):
-            yield from _strings(client.post("/api/chart", json={**body, **extra}).json())
+            out.append(("post", "/api/chart", {**body, **extra}))
         for months in (12, 24):
-            yield from _strings(client.post("/api/calendar", json={**body, "months": months}).json())
+            out.append(("post", "/api/calendar", {**body, "months": months}))
         for q in questions:
-            yield from _strings(client.post("/api/ask", json={**body, "question": q, "lang": "ta"}).json())
+            out.append(("post", "/api/ask", {**body, "question": q, "lang": "ta"}))
     for i, bride in enumerate(bodies):
         for groom in bodies[i + 1::3]:
-            yield from _strings(client.post("/api/match", json={"bride": bride, "groom": groom}).json())
+            out.append(("post", "/api/match", {"bride": bride, "groom": groom}))
+    return out
+
+
+def generated_texts(part: int = 0, parts: int = 1):
+    """Run the site's own endpoints over many days, signs, charts and couples
+    (every parts-th request, starting at part, when the work is shared out)."""
+    sys.path.insert(0, str(ROOT))
+    # its questions go to a throwaway file, never to data/insights.db (run on its own, it skips conftest)
+    import os, tempfile
+    os.environ["INSIGHTS_DB"] = str(Path(tempfile.mkdtemp()) / "insights-check.db")
+    import insights
+    insights.DB_PATH = Path(os.environ["INSIGHTS_DB"])
+    from fastapi.testclient import TestClient
+    from server import app
+    import today as today_panchangam
+
+    client = TestClient(app)
+    for kind, url, data in _units()[part::parts]:
+        if kind == "today":
+            day = dt.date.fromisoformat(url)
+            yield from _strings(today_panchangam.today(dt.datetime.combine(day, dt.time(6, 30), today_panchangam.IST)))
+        elif kind == "get":
+            yield from _strings(client.get(url, params=data).json())
+        else:
+            yield from _strings(client.post(url, json=data).json())
+
+
+def _check_part(part: int, parts: int) -> dict[str, set[str]]:
+    return problems(generated_texts(part, parts), known_words())
+
+
+def check() -> dict[str, set[str]]:
+    """The whole check, with the site's text made in several processes at once (same coverage, less waiting)."""
+    import os
+    from concurrent.futures import ProcessPoolExecutor
+    parts = max(1, min(6, (os.cpu_count() or 2) - 1))
+    found = problems(source_texts(), known_words())
+    with ProcessPoolExecutor(parts) as pool:
+        for got in pool.map(_check_part, range(parts), [parts] * parts):
+            for kind, items in got.items():
+                found[kind] |= items
+    return found
 
 
 def all_texts():
@@ -148,7 +179,7 @@ def problems(texts, words: set[str]) -> dict[str, set[str]]:
 
 if __name__ == "__main__":
     # python -m tests.tamil_check --new   lists words not yet on the checked list
-    found = problems(all_texts(), known_words())
+    found = check()
     for kind, items in found.items():
         print(f"## {kind} ({len(items)})")
         print(" ".join(sorted(items)))

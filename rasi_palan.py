@@ -253,19 +253,30 @@ def _label(p: str, house: int, lang: str) -> str | None:
     return _effect(p, house).get("label", {}).get(lang)
 
 
+WHOLE = {"day": ("இன்று முழுவதும்", "all day"), "week": ("இந்த வாரம் முழுவதும்", "all this week"),
+         "month": ("இந்த மாதம் முழுவதும்", "all this month"), "year": ("இந்த ஆண்டு முழுவதும்", "all this year")}
+REST = {"day": ("இன்று நள்ளிரவு வரை", "for the rest of the day"), "week": ("இந்த வாரம் முடியும் வரை", "for the rest of this week"),
+        "month": ("இந்த மாதம் முடியும் வரை", "for the rest of this month"), "year": ("இந்த ஆண்டு முடியும் வரை", "for the rest of this year")}
+
+
 def _stay(p: str, seg: dict, house: int, period: str, lang: str, first: bool = True) -> str:
-    """Where the planet is and for how long, as a sentence."""
+    """Where the planet is and for how long, as a sentence. Only dates inside the
+    period are named: a stay that runs past its end is "all this week" and so on."""
     P, end = _pname(p, lang), _when(seg["end"], period, lang) if seg.get("end") else ""
+    if first and not seg.get("current", True):
+        first = False                       # it moves in later in the period
+    # there from the start of the period, or moved in earlier and still there
+    whole = (WHOLE if seg.get("began", True) else REST)[period][0 if lang == "ta" else 1]
     if lang == "ta":
         if first:
-            t = f"{end + ' வரை ' if end else 'இப்போது '}{P} {_place(house)} இருக்கிறார்."
+            t = f"{end + ' வரை ' if end else whole + ' '}{P} {_place(house)} இருக்கிறார்."
         else:
             start = _when(seg["start"], period, lang)
             t = (f"{start} முதல் {end} வரை {P} {_place(house)} இருப்பார்." if end
-                 else f"{start} முதல் {P} {_place(house, True)} பெயர்ச்சியாகிறார்.")
+                 else f"{start} முதல் {P} {_place(house, True)}ப் பெயர்ச்சியாகிறார்.")
     else:
         if first:
-            t = f"{_cap(P)} is in your {_ord(house, 'en')}{' until ' + end if end else ''}."
+            t = f"{_cap(P)} is in your {_ord(house, 'en')} {'until ' + end if end else whole}."
         else:
             t = f"From {_when(seg['start'], period, lang)}, {P} moves to your {_ord(house, 'en')}{' until ' + end if end else ''}."
     lab = _label(p, house, lang)
@@ -326,7 +337,7 @@ def _then(p: str, cur: dict, nxt: dict, period: str, lang: str, area: str | None
     lab = f" ({lab})" if lab else ""
     touched = area is None or area in cur["areas"]
     if area and area not in nxt["areas"]:
-        move = (f"{when} முதல் {_pname(p, lang)} {_place(h, True)} பெயர்ச்சியாகிறார்{lab}." if lang == "ta"
+        move = (f"{when} முதல் {_pname(p, lang)} {_place(h, True)}ப் பெயர்ச்சியாகிறார்{lab}." if lang == "ta"
                 else f"From {when}, {_pname(p, lang)} moves to your {_ord(h, 'en')}{lab}.")
         if not touched:
             return ""
@@ -335,7 +346,7 @@ def _then(p: str, cur: dict, nxt: dict, period: str, lang: str, area: str | None
     if not touched:
         cur = None      # nothing to compare with for this area: just say how it will be
     if lang == "ta":
-        move = f"{when} முதல் {_pname(p, lang)} {_place(h, True)} பெயர்ச்சியாகிறார்{lab}."
+        move = f"{when} முதல் {_pname(p, lang)} {_place(h, True)}ப் பெயர்ச்சியாகிறார்{lab}."
         if cur and _ok(nxt) and not _ok(cur):
             return f"{move} அப்போது உங்கள் நிலைமை நல்லபடியாக மாறும். {e}"
         if cur and _ok(cur) and not _ok(nxt):
@@ -392,11 +403,14 @@ def reading(rasi: int, period: str, today: dt.date | None = None, year: str = "t
     factors = []
     for p in lead:
         for seg in segs[p]:
+            full = seg
+            seg = dict(seg, end=seg["end"] if seg["end"] is not None and seg["end"] <= b else None,
+                       began=seg["start"] <= a + 1e-6, current=seg["start"] <= max(a, now) + 1e-6)
             mid = max(seg["start"], a) + (min(seg["end"] or b, b) - max(seg["start"], a)) / 2
             j = next(x for x in judge(rasi, mid, movers) if x["planet"] == p)
             factors.append({"planet": p, "house": j["house"], "good": j["good"], "blocked": j["blocked"],
                             "from": _time(seg["start"]).isoformat(timespec="minutes"),
-                            "until": _time(seg["end"]).isoformat(timespec="minutes") if seg["end"] else None,
+                            "until": _time(full["end"]).isoformat(timespec="minutes") if full["end"] else None,
                             "weight": w[p], "seg": seg, "j": j,
                             "areas": _effect(p, j["house"])["areas"]})
 
@@ -410,7 +424,7 @@ def reading(rasi: int, period: str, today: dt.date | None = None, year: str = "t
             if period == "week":
                 ch = [x for x in factors if x["planet"] == "Moon" and x["house"] == 8]
                 if ch:
-                    spans = "; ".join(f"{_when(max(x['seg']['start'], a), 'week', lang)} – {_when(x['seg']['end'], 'week', lang)}" for x in ch)
+                    spans = "; ".join(f"{_when(max(x['seg']['start'], a), 'week', lang)} – {_when(x['seg']['end'] or b, 'week', lang)}" for x in ch)
                     out.append(f"இந்த வாரம் {spans} உங்களுக்குச் சந்திராஷ்டமம். அந்த நேரத்தில் முக்கியமான முடிவுகளை எடுக்காமல் தள்ளிப் போடுங்கள்." if lang == "ta"
                                else f"Your Chandrashtama this week: {spans}. Hold off on big decisions during that time.")
             live = lambda x: (x["seg"]["end"] or 1e12) > now      # already over: leave it out
@@ -421,13 +435,6 @@ def reading(rasi: int, period: str, today: dt.date | None = None, year: str = "t
                 xs = [x for x in factors if x["planet"] == p and live(x)]
                 for i, x in enumerate(xs):
                     out.append(_say(p, x["seg"], x["j"], period, lang, first=i == 0))
-                if period == "year" and xs and xs[-1]["seg"]["end"]:
-                    # what comes next, even if it is past the year
-                    nxt_jd = xs[-1]["seg"]["end"] + 1e-4
-                    nj = next(y for y in judge(rasi, nxt_jd, movers) if y["planet"] == p)
-                    after = _segments(p, nxt_jd, nxt_jd + 1)[0]
-                    if xs[-1]["seg"]["end"] > b:
-                        out.append(_say(p, after, nj, period, lang, first=False))
             return out
 
         def area_line(ar: str) -> str:

@@ -14,18 +14,26 @@
 
   const open = make("button", { type: "button", className: "sg-open" });
   open.innerHTML = icon + "<span></span>";
+  // a small × beside the button hides it for the rest of this visit
+  const hide = make("button", { type: "button", className: "sg-hide" }, "×");
+  const dock = make("div", { className: "sg-dock" }, open, hide);
+  const hidden = () => { try { return sessionStorage.getItem("aj.sg-hide") === "1"; } catch { return false; } };
+  dock.hidden = hidden();
+  hide.onclick = () => { dock.hidden = true; try { sessionStorage.setItem("aj.sg-hide", "1"); } catch {} };
   const panel = make("div", { className: "sg-panel", hidden: true, role: "dialog" });
   panel.setAttribute("aria-modal", "false");
-  document.body.append(open, panel);
+  document.body.append(dock, panel);
 
   function label() {
     open.querySelector("span").textContent = tx("கருத்து சொல்லுங்கள்", "Suggestions");
     open.setAttribute("aria-label", tx("உங்கள் கருத்தைச் சொல்லுங்கள்", "Share a suggestion"));
+    hide.setAttribute("aria-label", tx("இந்தப் பொத்தானை மறைக்கவும்", "Hide this button"));
+    hide.title = tx("மறைக்கவும்", "Hide");
   }
   label();
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  function close() { panel.hidden = true; open.hidden = false; open.focus(); }
+  function close() { panel.hidden = true; dock.hidden = hidden(); if (!dock.hidden) open.focus(); }
 
   function show() {
     const box = make("textarea", { maxLength: 1000, rows: 4,
@@ -60,10 +68,17 @@
     panel.replaceChildren(shut, make("h2", {}, tx("உங்கள் கருத்தைச் சொல்லுங்கள்", "Share your suggestion")),
       box, err, send);
     panel.hidden = false;
-    open.hidden = true;
+    dock.hidden = true;
     box.focus();
   }
   open.onclick = show;
+  // the footer link opens the box too, even after the floating button was hidden with ×
+  document.addEventListener("click", e => {
+    const link = e.target.closest && e.target.closest("[data-suggest]");
+    if (!link) return;
+    e.preventDefault();
+    show();
+  });
   // on phones, step aside while someone types into a form (the keyboard is up)
   const field = t => t && t.matches && t.matches("input, textarea, select") && !panel.contains(t);
   document.addEventListener("focusin", e => { if (field(e.target)) document.body.classList.add("sg-typing"); });

@@ -85,7 +85,7 @@ def good_now(chart, certainty, now, lang):
             lines.append(f"இப்போது நடப்பது: {ta._dasha_name(this['main'], this['antar'])}.")
         if rating != "good":
             lines.append(f"அடுத்த நல்ல மாதம்: {ym(nxt)}." if nxt else "அடுத்த 12 மாதங்களில் தனியாக நல்ல மாதம் என்று எதுவும் தெரியவில்லை; நிதானமாக முயற்சி செய்யுங்கள்.")
-        lines.append("ஒவ்வொரு மாதத்தையும் 'நல்ல காலம்' பக்கத்தில் விரிவாகப் பாருங்கள். இவை ஜோதிட நூல்கள் சொல்லும் போக்கு; உறுதி அல்ல.")
+        lines.append("ஒவ்வொரு மாதத்தையும் 'எதிர்காலப் பலன்' பக்கத்தில் விரிவாகப் பாருங்கள். இவை ஜோதிட நூல்கள் சொல்லும் போக்கு; உறுதி அல்ல.")
         return {"answer": "\n".join(lines), "why": f"விம்சோத்தரி தசை புக்தி · குரு, சனி பெயர்ச்சி · {cal['library_version']}"}
     head = {"good": "Yes! This month is a good time for you.",
             "steady": "This month is an average time for you: no big rise, no big fall.",
@@ -99,7 +99,7 @@ def good_now(chart, certainty, now, lang):
         lines.append(f"Running period: {this['main']} – {this['antar']}.")
     if rating != "good":
         lines.append(f"Your next good month: {ym(nxt)}." if nxt else "No month in the next 12 stands out as good; keep going steadily.")
-    lines.append("See every month on the Good Times page. These are tendencies astrology texts point to, not certainties.")
+    lines.append("See every month on the Future Forecast page. These are tendencies astrology texts point to, not certainties.")
     return {"answer": "\n".join(lines), "why": f"Vimshottari dasha · Jupiter and Saturn transits · {cal['library_version']}"}
 
 

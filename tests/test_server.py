@@ -24,6 +24,7 @@ def test_website_gives_the_same_chart_as_the_engine():
     assert chart.pop("certainty") == "exact"
     chart.pop("plain")
     chart.pop("plain_ta")
+    assert chart.pop("tamil_date")["month"] == "ஆடி"        # 15 August 1995 falls in Aadi
     assert chart == compute_chart(BirthDetails(
         datetime(1995, 8, 15, 10, 30), 13.0827, 80.2707, "Asia/Kolkata"))
 
@@ -591,3 +592,13 @@ def test_unknown_time_answers_offer_to_add_the_time():
     a = client.post("/api/ask", json={**PRIYA, "certainty": "unknown", "question": "When will I get married?",
                                       "lang": "en"}).json()
     assert a.get("needs_time") is True
+
+
+def test_chart_gives_the_tamil_birth_date():
+    r = client.post("/api/chart", json={"date": "1995-06-15", "time": "10:30", "latitude": 13.08, "longitude": 80.27,
+                                        "timezone": "Asia/Kolkata"}).json()
+    assert r["tamil_date"] == {"year": "யுவ", "year_en": "Yuva", "month": "ஆனி", "month_en": "Aani", "day": 1}
+    # before sunrise, the Tamil day is still the one before
+    early = client.post("/api/chart", json={"date": "2000-01-01", "time": "03:00", "latitude": 13.08, "longitude": 80.27,
+                                            "timezone": "Asia/Kolkata"}).json()["tamil_date"]
+    assert (early["month"], early["day"]) == ("மார்கழி", 16)

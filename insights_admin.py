@@ -23,6 +23,7 @@ input{width:100%;box-sizing:border-box;padding:10px;font-size:16px;margin:10px 0
 td.pii{filter:blur(5px);user-select:none}body.pii-on td.pii{filter:none;user-select:auto}
 #show-pii{width:auto;margin:0 4px 0 0}button.del{padding:4px 10px;font-size:13px}
 header a.out{margin-left:auto}
+.warn{background:#FDECEA;border:1px solid #E8A39A;border-radius:10px;padding:10px 14px;color:#7A1410}
 button{padding:10px 16px;border:0;border-radius:8px;background:#A4161A;color:#fff;font-size:15px;cursor:pointer}
 </style>"""
 
@@ -87,13 +88,17 @@ def page(s: dict) -> str:
     up, down = ratings.get("up", 0), ratings.get("down", 0)
     kpi = lambda label, value: f'<div class="kpi"><b>{escape(str(value))}</b>{escape(label)}</div>'
     ranges = " · ".join(f'<a href="/admin?days={d}">{d} day{"s" if d > 1 else ""}</a>' for d in (1, 7, 30, 90, 365))
-    exports = " · ".join(f'<a href="/admin/export/{t}.csv">{t}.csv</a>' for t in ("events", "chat", "feedback", "people"))
+    exports = '<a href="/admin/export/all.zip"><b>everything (zip)</b></a> · ' + " · ".join(
+        f'<a href="/admin/export/{t}.csv">{t}.csv</a>' for t in ("events", "chat", "feedback", "people"))
+    warn = ('<p class="warn"><b>Storage is temporary on this server.</b> Everything on this page is wiped at the next deploy. '
+            'Download <a href="/admin/export/all.zip">everything (zip)</a> before you push, or attach a disk '
+            '(see the disk lines in render.yaml).</p>') if s.get("temporary") else ""
     sec = lambda title, inner, wide=False: f'<section class="{"wide" if wide else ""}"><h2>{escape(title)}</h2>{inner}</section>'
     return _doc(
         f'<header><b>AstroJothidam · Insights</b><span>Last {s["days"]} day{"s" if s["days"] > 1 else ""} · show: {ranges}</span><span>Download: {exports}</span><a href="/admin/logout" class="out">Log out</a></header><main>'
         '<div class="kpis">' + kpi("visitors", s["visitors"]) + kpi("visits (sessions)", s["sessions"])
         + kpi("chat answers 👍", up) + kpi("chat answers 👎", down) + kpi("details saved (with consent)", s["people_count"])
-        + '</div><div class="grid">'
+        + '</div>' + warn + '<div class="grid">'
         + sec(f"Suggestions from visitors ({len(s['suggestions'])})", _table(["When", "Suggestion", "Page", "Language"], s["suggestions"]), True)
         + sec("Visitors per day (India time)", _table(["Day", "Visitors", "Events"], s["per_day"], (1, 2)))
         + sec("Pages viewed", _table(["Page", "Views", "Visitors"], s["pages"], (1, 2)))

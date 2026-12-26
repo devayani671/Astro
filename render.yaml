@@ -23,8 +23,9 @@ services:
       - key: CONTACT_EMAIL
         sync: false
       # Where visits, feedback and saved details are kept. On the free plan this file is
-      # wiped at every deploy. To keep it: change plan to "starter" (paid) and uncomment
-      # the disk below; the database then lives on the disk and survives deploys.
+      # wiped at every deploy (and /admin shows a red warning). To keep it: change plan to
+      # "starter" (paid) and uncomment the disk below; the database then lives on the disk
+      # and survives deploys. Until then, use "everything (zip)" on /admin before each push.
       - key: INSIGHTS_DB
         value: /var/data/insights.db
     # disk:

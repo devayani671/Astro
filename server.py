@@ -148,7 +148,12 @@ def calculate(request: ChartRequest):
 @app.post("/api/chart")
 def chart(request: ChartRequest) -> dict:
     result, now = calculate(request)
-    return {"certainty": request.certainty, **result,
+    local = dt.datetime.fromisoformat(result["birth"]["local_time"])
+    try:
+        tamil = today_panchangam.birth_tamil_date(local, request.latitude, request.longitude, request.certainty != "unknown")
+    except Exception:            # the date still shows without it
+        tamil = None
+    return {"certainty": request.certainty, **result, "tamil_date": tamil,
             "plain": readings.explain(result, request.certainty, now),
             "plain_ta": readings.explain(result, request.certainty, now, "ta")}
 
@@ -313,7 +318,7 @@ def admin(request: Request, days: int = Query(30, ge=1, le=365)):
         return HTMLResponse(insights_admin.off(), status_code=404)
     if not _admin_ok(request):
         return HTMLResponse(insights_admin.login())
-    return HTMLResponse(insights_admin.page(insights.summary(days)))
+    return HTMLResponse(insights_admin.page({**insights.summary(days), "temporary": insights.temporary()}))
 
 
 @app.post("/admin")
@@ -351,6 +356,15 @@ def admin_logout():
 def site_info() -> dict:
     """Small public settings for the pages: the privacy contact, if the owner set one."""
     return {"contact_email": os.environ.get("CONTACT_EMAIL") or None}
+
+
+@app.get("/admin/export/all.zip")
+def admin_export_all(request: Request):
+    if not _admin_ok(request):
+        raise HTTPException(404)
+    stamp = dt.datetime.now().strftime("%Y-%m-%d")
+    return Response(insights.export_zip(), media_type="application/zip",
+                    headers={"Content-Disposition": f"attachment; filename=astrojothidam-insights-{stamp}.zip"})
 
 
 @app.get("/admin/export/{table}.csv")

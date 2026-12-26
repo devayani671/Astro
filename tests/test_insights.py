@@ -69,6 +69,22 @@ def test_admin_needs_the_right_key(monkeypatch):
     csv = c.get("/admin/export/feedback.csv")
     assert csv.status_code == 200 and csv.headers["content-type"].startswith("text/csv")
     assert c.get("/admin/export/secrets.csv").status_code == 404
+    z = c.get("/admin/export/all.zip")
+    assert z.status_code == 200 and z.headers["content-type"] == "application/zip"
+    import io, zipfile
+    assert sorted(zipfile.ZipFile(io.BytesIO(z.content)).namelist()) == ["chat.csv", "events.csv", "feedback.csv", "people.csv"]
+    assert TestClient(app).get("/admin/export/all.zip").status_code == 404      # not logged in
+
+
+def test_admin_warns_when_storage_is_temporary(monkeypatch):
+    import insights
+    monkeypatch.setenv("ADMIN_KEY", "test-secret")
+    c = TestClient(app)
+    c.post("/admin", content="key=test-secret", headers={"Content-Type": "application/x-www-form-urlencoded"})
+    monkeypatch.setattr(insights, "temporary", lambda: True)
+    assert "Storage is temporary" in c.get("/admin").text
+    monkeypatch.setattr(insights, "temporary", lambda: False)
+    assert "Storage is temporary" not in c.get("/admin").text
 
 
 PERSON = {"date": "1995-08-15", "time": "10:30", "certainty": "exact", "place": "Chennai", "region": "Tamil Nadu",

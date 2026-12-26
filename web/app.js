@@ -42,7 +42,45 @@ function remember(key, person) {
   try { localStorage.setItem(SAVED, JSON.stringify({ ...savedAll(), [key]: person })); } catch { /* private mode: just don't remember */ }
   syncForget();
 }
+/* People looked up on this device (newest first, at most 8), shown on the birth form so
+   switching between family members is one tap. Kept with the rest, in this browser only. */
+const FAMILY_MAX = 8;
+const samePerson = (a, b) => a.date === b.date && (a.time || "") === (b.time || "") && (a.place?.name || "") === (b.place?.name || "");
+function family() {
+  const all = savedAll();
+  return Array.isArray(all.family) ? all.family : all.me ? [all.me] : [];
+}
+function rememberFamily(person) {
+  remember("family", [person, ...family().filter(p => !samePerson(p, person))].slice(0, FAMILY_MAX));
+}
+function forgetFamily(person) {
+  remember("family", family().filter(p => !samePerson(p, person)));
+}
+function fillForm(p) {
+  $("name").value = p.name || "";
+  $("gender").value = p.gender || "";
+  $("date").value = p.date;
+  $("time").value = p.time || "";
+  const pick = document.querySelector(`[name=certainty][value="${p.certainty || "exact"}"]`);
+  if (pick) pick.checked = true;
+  syncCertainty();
+  choosePlace(p.place);
+}
+function renderFamily() {
+  const box = document.getElementById("family");
+  if (!box) return;
+  const list = family().filter(p => p && p.date && p.place);
+  box.hidden = !list.length;
+  if (!list.length) return box.replaceChildren();
+  box.replaceChildren(el("b", {}, T("சேமித்தவர்கள்", "Saved people")),
+    el("div", { className: "fam-list" }, ...list.map(p => el("span", { className: "fam" },
+      el("button", { type: "button", className: "fam-open", onclick: () => { fillForm(p); $("birth-form").requestSubmit(); } },
+        el("span", {}, p.name || day(p.date)), el("small", {}, p.name ? `${day(p.date)} · ${p.place.name}` : p.place.name)),
+      el("button", { type: "button", className: "fam-x", "aria-label": T(`${p.name || day(p.date)}: நீக்குங்கள்`, `Remove ${p.name || day(p.date)}`),
+        title: T("நீக்குங்கள்", "Remove"), onclick: () => forgetFamily(p) }, "×")))));
+}
 function syncForget() {
+  renderFamily();
   const any = Object.keys(savedAll()).length > 0;
   for (const id of ["forget", "m-forget"]) {
     const b = document.getElementById(id);
@@ -284,7 +322,9 @@ $("birth-form").addEventListener("submit", async e => {
     });
     current = { chart, name, place: chosen, request };
     const gender = $("gender").value || null;
-    remember("me", { name, gender, date: request.date, time: request.time, certainty: request.certainty, place: chosen });
+    const person = { name, gender, date: request.date, time: request.time, certainty: request.certainty, place: chosen };
+    remember("me", person);
+    rememberFamily(person);
     if ($("save-ok").checked) saveDetails("chart", [{ ...personForServer("self", name, request, chosen), gender }]);
     resetChat();
     render();
@@ -682,29 +722,94 @@ function showSection() {
   $("back").textContent = T("← ஜாதக முகப்புக்குத் திரும்புங்கள்", "← Back to your horoscope");
 }
 
-// The whole horoscope as a PDF: the browser's own "Save as PDF", which shapes Tamil text correctly.
-// Every section is shown and every "why" opened for the print, then put back as it was.
-function savePdf() {
-  if (!current) return;
-  // the dasha list stays as it is: only the running dasha is open, else it would run to 2100 and beyond
-  const shut = [...$("kundli").querySelectorAll("details:not([open])")].filter(d => !d.closest("#sec-dasha"));
-  shut.forEach(d => { d.open = true; });
-  const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  const head = el("div", { id: "print-head" }, el("b", {}, "AstroJothidam"),
-    el("span", {}, T(`ஜாதகம் · ${day(today)} அன்று எடுத்தது`, `Horoscope · made on ${day(today)}`)));
-  $("chart").prepend(head);
+// The horoscope as a PDF, kept to what a printed jathagam carries: birth details, the
+// panchangam at birth, the Rasi and Navamsa charts, planet positions and the dasha periods.
+// The browser's own "Save as PDF" is used, as it shapes Tamil text correctly.
+function dashaBalance(from, to) {
+  const s = new Date(from), e = new Date(to);
+  let y = e.getFullYear() - s.getFullYear(), m = e.getMonth() - s.getMonth(), d = e.getDate() - s.getDate();
+  if (d < 0) { m -= 1; d += new Date(e.getFullYear(), e.getMonth(), 0).getDate(); }
+  if (m < 0) { y -= 1; m += 12; }
+  return T(`${y} வருடம் ${m} மாதம் ${d} நாள்`, `${y} years ${m} months ${d} days`);
+}
+
+function jathagamSheet() {
+  const { chart, name, place } = current, noTime = timeUnknown(), pc = chart.panchangam || {};
+  const born = chart.birth.local_time, moon = chart.planets.Moon, star = moon.nakshatra, first = chart.dashas[0];
+  const pn = x => x ? (tamil ? x.name_ta : x.name) : "–";
+  const paksha = pc.tithi ? (pc.tithi.paksha === "shukla" ? T("வளர்பிறை", "Shukla paksha") : T("தேய்பிறை", "Krishna paksha")) : "";
+  const lat = chart.birth.latitude, lon = chart.birth.longitude;
+  const rows = [
+    name ? [T("பெயர்", "Name"), name] : null,
+    [T("பிறந்த தேதி", "Date of birth"), day(born)],
+    current.chart.tamil_date ? [T("தமிழ்த் தேதி", "Tamil date"), T(`${current.chart.tamil_date.year} வருடம் ${current.chart.tamil_date.month} ${current.chart.tamil_date.day}`,
+      `${current.chart.tamil_date.year_en} year, ${current.chart.tamil_date.month_en} ${current.chart.tamil_date.day}`)] : null,
+    [T("கிழமை", "Weekday"), pn(pc.vara)],
+    [T("பிறந்த நேரம்", "Time of birth"), noTime ? T("தெரியாது", "Not known") : (chart.certainty === "approx" ? T("சுமார் ", "about ") : "") + clock(born)],
+    [T("பிறந்த இடம்", "Place of birth"), place && place.name || "–"],
+    [T("அட்சரேகை / தீர்க்கரேகை", "Latitude / Longitude"), `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(2)}° ${lon >= 0 ? "E" : "W"}`],
+    [T("லக்னம்", "Lagna"), noTime ? T("நேரம் தேவை", "Needs time") : `${named(chart.lagna.sign)} ${degrees(chart.lagna.degree)}`],
+    [T("ராசி", "Rasi (Moon sign)"), named(moon.sign)],
+    [T("நட்சத்திரம்", "Nakshatra"), `${named(star.name)}${noTime ? "" : T(` · ${star.pada}-ஆம் பாதம்`, ` · pada ${star.pada}`)}`],
+    [T("திதி", "Tithi"), pc.tithi ? `${paksha} ${pn(pc.tithi)}` : "–"],
+    [T("யோகம்", "Yoga"), pn(pc.yoga)],
+    [T("கரணம்", "Karana"), pn(pc.karana)],
+    [T("அயனாம்சம்", "Ayanamsa"), `${T("லஹிரி", "Lahiri")} ${chart.settings.ayanamsa_degrees.toFixed(2)}°`],
+    [T("பிறப்பில் தசா இருப்பு", "Dasha balance at birth"), `${named(first.lord)} ${T("தசை", "dasha")} · ${dashaBalance(chart.birth.utc_time, first.end)}`],
+  ].filter(Boolean);
+  const facts = el("table", { className: "jp-facts" }, el("tbody", {},
+    ...rows.map(([k, v]) => el("tr", {}, el("th", { scope: "row" }, k), el("td", {}, v)))));
+  const charts = el("div", { className: "charts jp-charts" }, grid("sign", T("ராசி", "Rasi")),
+    noTime ? needsTime({ ta: "நவாம்சக் கட்டத்துக்கு", en: "The Navamsa chart needs" }) : grid("d9_sign", T("நவாம்சம்", "Navamsa")));
+  const period = p => [day(p.start), day(p.end)];
+  const table = (heads, list) => el("table", { className: "jp-table" },
+    el("thead", {}, el("tr", {}, ...heads.map(h => el("th", { scope: "col" }, h)))),
+    el("tbody", {}, ...list.map(p => el("tr", { className: isNow(p) ? "now" : "" },
+      el("td", {}, named(p.lord) + (isNow(p) ? T(" (இப்போது)", " (now)") : "")), ...period(p).map(x => el("td", {}, x))))));
+  const running = chart.dashas.find(isNow);
+  const h2 = (ta, en) => el("h2", {}, T(ta, en));
+  const today = todayIso();
+  return el("div", { id: "jathagam-print" },
+    el("div", { className: "jp-head" },
+      el("div", {}, el("b", {}, "AstroJothidam"), el("small", {}, T("பாரம்பரிய வேத ஜோதிடம்", "Traditional Vedic astrology"))),
+      el("h1", {}, name ? T(`${name} · ஜாதகம்`, `${name} · Horoscope`) : T("ஜாதகம்", "Horoscope"))),
+    h2("பிறப்பு விவரங்கள்", "Birth details"), facts,
+    h2("ராசி, நவாம்சக் கட்டங்கள்", "Rasi and Navamsa charts"), charts,
+    h2("கிரக நிலைகள்", "Planet positions"), planetTable(),
+    el("div", { className: "jp-page2" },
+      h2("தசா காலங்கள் (விம்சோத்தரி)", "Dasha periods (Vimshottari)"),
+      table([T("தசை", "Dasha"), T("தொடக்கம்", "From"), T("முடிவு", "To")], chart.dashas),
+      running ? h2(`${named(running.lord)} தசையில் புக்திகள்`, `${named(running.lord)} dasha: bhuktis`) : null,
+      running ? table([T("புக்தி", "Bhukti"), T("தொடக்கம்", "From"), T("முடிவு", "To")], running.antardashas) : null),
+    el("div", { className: "jp-foot" },
+      T(`AstroJothidam · ${day(today)} அன்று கணித்தது · லஹிரி அயனாம்சம், முழு ராசி வீட்டு முறை`,
+        `AstroJothidam · worked out on ${day(today)} · Lahiri ayanamsa, whole-sign houses`)));
+}
+
+// Print one sheet on its own (the browser's "Save as PDF"); the page is put back afterwards.
+// fileName becomes the suggested PDF file name.
+function printSheet(sheet, fileName) {
+  document.querySelectorAll(".jp-sheet").forEach(n => n.remove());
+  sheet.classList.add("jp-sheet");
+  document.body.append(sheet);
   const title = document.title;
-  document.title = `AstroJothidam - ${current.name || T("ஜாதகம்", "Horoscope")} - ${current.chart.birth.local_time.slice(0, 10)}`;
-  document.body.classList.add("print-kundli");
+  document.title = fileName;
+  document.body.classList.add("print-sheet");
   const done = () => {
     removeEventListener("afterprint", done);
-    document.body.classList.remove("print-kundli");
-    head.remove();
-    shut.forEach(d => { d.open = false; });
+    document.body.classList.remove("print-sheet");
+    sheet.remove();
     document.title = title;
   };
   addEventListener("afterprint", done);
   window.print();
+}
+
+const todayIso = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; };
+
+function savePdf() {
+  if (!current) return;
+  printSheet(jathagamSheet(), `AstroJothidam - ${current.name || T("ஜாதகம்", "Horoscope")} - ${current.chart.birth.local_time.slice(0, 10)}`);
 }
 
 // Rule numbers (TIM-004 and so on) are for checking the rule book, not for readers: never shown.
@@ -856,6 +961,7 @@ function setLanguage(next) {
   render();
   if (typeof renderMatch === "function") renderMatch();
   if (typeof showCalendar === "function") showCalendar();
+  renderFamily();
 }
 document.querySelectorAll("[data-lang]").forEach(b =>
   b.addEventListener("click", () => setLanguage(b.dataset.lang)));
@@ -894,14 +1000,7 @@ async function restoreMe() {
   const me = remembered("me");
   syncForget();
   if (!me || !me.place || !me.date) return;
-  $("name").value = me.name || "";
-  $("gender").value = me.gender || "";
-  $("date").value = me.date;
-  $("time").value = me.time || "";
-  const pick = document.querySelector(`[name=certainty][value="${me.certainty}"]`);
-  if (pick) pick.checked = true;
-  syncCertainty();
-  choosePlace(me.place);
+  fillForm(me);
   if (current) return;
   const request = { date: me.date, time: me.time || null, certainty: me.certainty || "exact",
     latitude: me.place.latitude, longitude: me.place.longitude, timezone: me.place.timezone };
@@ -917,3 +1016,12 @@ async function restoreMe() {
 
 /* Opening "#palan" (or any view id) directly makes the browser jump to that view's top, under the sticky header; start at the very top instead. */
 addEventListener("load", () => { if (scrollY && !location.hash.includes("/")) scrollTo(0, 0); });
+
+/* "Jump to a section" links stop just below the sticky header, not under it. */
+(() => {
+  const head = document.querySelector("header.av-header");
+  if (!head) return;
+  const fit = () => { document.documentElement.style.scrollPaddingTop = `${Math.round(head.getBoundingClientRect().height) + 12}px`; };
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(head); else addEventListener("resize", fit);
+})();

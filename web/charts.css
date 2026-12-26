@@ -71,6 +71,14 @@
 #kundli .side>.secondary{order:5}
 #kundli.kc-main .side>.secondary{grid-column:1/-1;justify-self:center}
 
+/* chart hub on wide screens: "see another kundli" top-left, PDF and names top-right */
+@media (min-width:821px){
+#kundli:not(.kc-inner) .title-actions{left:24px;display:grid;grid-template-columns:auto auto;justify-content:space-between;justify-items:end;align-items:start;pointer-events:none}
+#kundli:not(.kc-inner) .title-actions>*{pointer-events:auto}
+#kundli:not(.kc-inner) .title-actions .other-btn{grid-column:1;grid-row:1;justify-self:start}
+#kundli:not(.kc-inner) .title-actions .pdf-btn{grid-column:2;grid-row:1}
+#kundli:not(.kc-inner) .title-actions #names{grid-column:2;grid-row:2}
+}
 /* section pages: links on top, one wide card, period and questions below */
 #kundli.kc-inner #kc-top{padding:16px 24px 14px;background-position:center;background-size:auto 675px}
 #kundli.kc-inner #chart-title{font-size:33px}
@@ -154,39 +162,44 @@
 #sec-life .area{padding:15px 15px 12px}
 }
 
-/* the whole horoscope as a PDF (see savePdf in app.js): every section, nothing to click */
-#print-head{display:none}
+/* the jathagam and porutham PDFs (see printSheet in app.js): only the sheet is printed */
+.jp-sheet{display:none}
 @media print{
-@page{size:A4;margin:14mm 12mm}
-body.print-kundli{display:block;min-height:0;background:#fff}
-body.print-kundli>:not(#kundli){display:none!important}
-body.print-kundli #kundli{display:block!important;max-width:none;margin:0;padding:0}
-body.print-kundli #kundli *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body.print-kundli #print-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px;margin-bottom:10px;border-bottom:2px solid var(--g);color:var(--w);font-size:13px}
-body.print-kundli #print-head b{font-size:18px}
-body.print-kundli #no-chart,body.print-kundli .title-actions,body.print-kundli #kc-nav,body.print-kundli #period,body.print-kundli #now a,body.print-kundli #sec-charts .charts,body.print-kundli #sec-charts .hint,body.print-kundli #sec-charts .chart-detail,
-body.print-kundli #tiles,body.print-kundli #chat,body.print-kundli .side>.secondary,body.print-kundli #back,body.print-kundli #kc-pager,
-body.print-kundli .no-print,body.print-kundli .kc-glance,body.print-kundli #sec-learn,body.print-kundli .uses,body.print-kundli h3:has(+ .uses){display:none!important}
-body.print-kundli #kc-top{padding:0 0 8px;background:none;border-radius:0}
-body.print-kundli #chart-title{font-size:30px}
-body.print-kundli #kc-charts{display:grid!important;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
-body.print-kundli #kc-charts a{box-shadow:none}
-body.print-kundli #kc-charts .cell b{font-size:15px;gap:0 5px}body.print-kundli #kc-charts .cell small{font-size:10.5px}
-body.print-kundli #kc-charts .middle{font-size:20px}body.print-kundli #kc-charts .middle svg{width:54px;margin-bottom:3px}body.print-kundli #kc-charts .middle small{font-size:10.5px}
-body.print-kundli #kc-facts{display:flex!important;margin:12px 0 14px;box-shadow:none}
-body.print-kundli #kc-facts b{font-size:19px}
-body.print-kundli .columns{display:block!important;margin:0!important}
-body.print-kundli .main-col,body.print-kundli #hub,body.print-kundli .side{display:block!important}
-body.print-kundli #hub[hidden],body.print-kundli #detail[hidden],body.print-kundli #detail>section[hidden]:not(#sec-learn){display:block!important}
-body.print-kundli #now,body.print-kundli #period{margin:0 0 12px!important;box-shadow:none}
-body.print-kundli #detail>section{break-before:page;margin:0;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
-body.print-kundli #sec-life:not([hidden]),body.print-kundli #sec-life{display:block!important}
-body.print-kundli #sec-life .feature,body.print-kundli #sec-life .areas{margin-top:14px}
-body.print-kundli #sec-life .areas{display:block}
-body.print-kundli .why,body.print-kundli .yoga,body.print-kundli tr,body.print-kundli .grid,body.print-kundli .finding{break-inside:avoid}
-body.print-kundli h2,body.print-kundli h3{break-after:avoid}
-body.print-kundli #sec-life .headline,body.print-kundli #sec-life .headline-en,body.print-kundli #sec-life .status,body.print-kundli #sec-life summary{display:none}
-body.print-kundli .area{margin-bottom:12px}
-body.print-kundli .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-body.print-kundli a{color:inherit;text-decoration:none}
+@page{size:A4;margin:12mm 12mm}
+body.print-sheet{display:block;min-height:0;background:#fff}
+body.print-sheet>:not(.jp-sheet){display:none!important}
+body.print-sheet .jp-sheet{display:block;color:#2A1A12;font-size:12px}
+body.print-sheet .jp-sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.jp-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:6px;margin-bottom:10px;border-bottom:2px solid #A4161A}
+.jp-head div{display:grid}.jp-head b{font-size:17px;color:#6B0F1A}.jp-head small{font-size:10.5px;color:#7A6050}
+.jp-head h1{margin:0;font-size:22px;color:#6B0F1A}
+.jp-sheet h2{margin:12px 0 6px;font-size:14px;color:#6B0F1A;break-after:avoid}
+.jp-facts{width:100%;border-collapse:collapse}
+.jp-facts tbody{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.jp-facts tr{display:grid;grid-template-columns:44% 56%;border-bottom:1px solid #EAD9B8}
+.jp-facts th,.jp-facts td{padding:4px 6px;text-align:left;font-size:11.5px}
+.jp-facts th{font-weight:600;color:#7A6050}.jp-facts td{font-weight:700}
+.jp-charts{display:grid!important;grid-template-columns:1fr 1fr;gap:18px;margin-top:4px}
+.jp-charts .grid{grid-auto-rows:66px;outline-offset:2px}
+.jp-charts .cell b{font-size:13px}.jp-charts .cell small{font-size:10px}
+.jp-charts .cell button.pl{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;box-shadow:none}
+.jp-charts .cell button.pl::after{display:none}
+.jp-sheet .table{border:0;box-shadow:none;padding:0;border-radius:0;background:none}
+.jp-charts .middle{font-size:17px}
+.jp-page2{break-before:page}
+.jp-sheet .table{overflow:visible}
+.jp-sheet table{width:100%;border-collapse:collapse}
+.jp-sheet .table th,.jp-sheet .table td,.jp-table th,.jp-table td{padding:4px 6px;border-bottom:1px solid #EAD9B8;text-align:left;font-size:11px}
+.jp-sheet thead th{background:#FBEFD2;color:#6B0F1A}
+.jp-table tr.now td{font-weight:700;background:#FFF6DE}
+.jp-table{break-inside:avoid}
+.jp-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.jp-person{border:1px solid #EAD9B8;border-radius:8px;padding:8px 10px;display:grid;gap:2px}
+.jp-person small{color:#7A6050;font-size:10.5px}.jp-person b{font-size:15px;color:#6B0F1A}
+.jp-result{display:flex;gap:16px;align-items:center;margin:12px 0 4px;padding:10px 12px;border-radius:8px;background:#FFF6DE;border:1px solid #EAD9B8}
+.jp-score{font-size:30px;font-weight:800;color:#6B0F1A;white-space:nowrap}.jp-score small{font-size:14px;color:#7A6050}
+.jp-result p{margin:2px 0;font-size:11.5px}
+.jp-table td.yes,.jp-table td.no,.jp-table td.unknown{white-space:nowrap}.jp-table td.yes{color:#1E6B47;font-weight:700}.jp-table td.no{color:#A4161A;font-weight:700}.jp-table td.unknown{color:#7A6050;font-weight:700}
+.jp-note{font-size:10.5px;color:#5A4030;margin:6px 0 0}
+.jp-foot{margin-top:14px;padding-top:6px;border-top:1px solid #EAD9B8;font-size:10px;color:#7A6050}
 }

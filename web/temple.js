@@ -255,12 +255,7 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
   const goHome = () => { toDoors = true; location.hash = "#home"; };
   const track = (name, label) => window.ajTrack && window.ajTrack(name, label);   // insights (track.js)
   shutTop.onclick = () => { track("door_close", "top button"); goHome(); };
-  /* the பஞ்சாங்கம் menu item also brings you to the closed doors, to open them yourself */
-  document.querySelectorAll('a[data-link="panchangam"]').forEach(a => a.addEventListener("click", e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || !sec) return;
-    e.preventDefault();
-    if (["", "home"].includes(location.hash.slice(1))) { toDoors = true; place(); } else goHome();
-  }));
+  /* the பஞ்சாங்கம் menu item opens the Panchangam page straight away (its link is #panchangam) */
   document.querySelector("#panchangam .av-head")?.append(shutTop);
   const onPage = () => location.hash.slice(1).split("/")[0] === "panchangam";
   function place() {
