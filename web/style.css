@@ -690,3 +690,19 @@ ul.uses li span{flex:1 1 260px}
 .fam-open:hover,.fam-open:focus-visible{background:#FCE6BC}
 .fam-x{min-width:36px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
 .fam-x:hover,.fam-x:focus-visible{background:#FBE3DF;color:var(--maroon)}
+/* AstroJothidam: controls on the matching page in the theme's wine and gold.
+   Green ✓ and red ✗ keep their colours: they say good or bad. */
+#match .page-head h1{color:#7A0726}
+#match .match-forms h2{color:#7A0726}
+#match .primary{background:linear-gradient(#8A0A2C,#5C0319);border:1px solid #5C0319;color:#FFE9C4;
+  border-radius:26px;padding:0 28px;box-shadow:0 4px 12px rgba(92,3,25,.22)}
+#match .primary:hover{background:#5C0319}
+#match .ghost{color:#7A0726;border-color:#D9B66B;border-radius:24px}
+#match .ghost:hover{background:#FCE6BC}
+#match .ptabs button{border-color:#D9B66B;color:#4A0A1C}
+#match .ptabs button:not(.on):hover{background:#FCE6BC}
+#match .ptabs button.on{background:#7A0726;border-color:#7A0726;color:#FFE9C4}
+#match input:focus,#match select:focus{border-color:#7A0726}
+#match .consent-more{color:#7A0726}
+#match .couple .big,#match .phint,#match .vpill{color:#7A0726}
+#match .pchip.sel{outline-color:#7A0726}

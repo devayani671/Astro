@@ -1,0 +1,76 @@
+/* AstroJothidam: a soft temple scene (leaves, brass lamp, gopuram) behind two forms:
+   the jathagam birth form (#start) and marriage matching (#match).
+   The pictures never sit on a card, a button or a line of text:
+   - on wide screens they stand in the space beside or below the form, and their size is
+     worked out from that space (100% here is the width of the panel);
+   - on narrow screens the panel keeps empty space at the top and bottom just for them.
+   Each picture's height is its width times its shape: leaves .5, lamp 1.26, gopuram 1.4. */
+
+/* ---------- jathagam birth form ---------- */
+#start .start-scene{
+  --leaf:min(240px,calc((100% - 560px) / 2 - 20px));
+  --lamp:min(220px,calc((100% - 560px) / 2 - 24px));
+  --gopuram:min(230px,calc((100% - 560px) / 2 - 24px));
+  padding:64px 24px;border:1.5px solid #E8C48A;border-radius:24px;
+  background:url("/img/scene-leaves.webp") left top/var(--leaf) auto no-repeat,
+    url("/img/scene-lamp.webp") left 6px bottom/var(--lamp) auto no-repeat,
+    url("/img/scene-gopuram.webp") right bottom/var(--gopuram) auto no-repeat,
+    linear-gradient(#EBD6DA 0,#F6DFD4 30%,#FBE8D4 62%,#FBDDB4 100%);
+  box-shadow:0 12px 30px rgba(107,15,26,.10)}
+#start .start-scene .form{box-shadow:0 14px 36px rgba(107,15,26,.18)}
+/* too narrow to stand beside the form: leaves above it, lamp and gopuram below it */
+@media (max-width:900px){
+  #start .start-scene{--leaf:200px;--lamp:150px;--gopuram:146px;padding:112px 16px 222px}
+}
+@media (max-width:700px){
+  #start .start-scene{--leaf:166px;--lamp:118px;--gopuram:114px;padding:94px 10px 176px;border-radius:18px}
+}
+
+/* ---------- marriage matching: the title and the form make one panel ---------- */
+#match .page-head{--leaf:235px;padding:34px 36px 22px;text-align:center;border:1.5px solid #E8C48A;border-bottom:0;
+  border-radius:24px 24px 0 0;
+  background:url("/img/scene-leaves.webp") left top/var(--leaf) auto no-repeat,linear-gradient(#EBD6DA,#F3DBD5)}
+/* the title and its line stay clear of the leaves on both sides */
+#match .page-head h1,#match .page-head .sub{max-width:calc(100% - 2 * var(--leaf) - 24px);margin-inline:auto}
+#match .page-head .sub{width:640px}
+#match-form{
+  --lamp:min(170px,calc((100% - 400px) / 2 - 24px));
+  --gopuram:min(160px,calc((100% - 400px) / 2 - 24px));
+  position:relative;margin-top:-28px;padding:6px 32px 96px;border:1.5px solid #E8C48A;border-top:0;
+  border-radius:0 0 24px 24px;
+  background:url("/img/scene-lamp.webp") left 10px bottom/var(--lamp) auto no-repeat,
+    url("/img/scene-gopuram.webp") right bottom/var(--gopuram) auto no-repeat,
+    linear-gradient(#F3DBD5 0,#FBE8D4 55%,#FBDDB4 100%);
+  box-shadow:0 18px 30px -12px rgba(107,15,26,.14)}
+/* the controls under the cards stay in a middle column, so the lamp and gopuram have the sides */
+#match-form .consent{width:max-content;max-width:min(100%,400px);margin:30px auto 4px;box-sizing:border-box;
+  padding:8px 18px 8px 14px;border-radius:14px;background:rgba(255,251,242,.82);align-items:center}
+#match-form #match-submit{display:block;margin:14px auto 0;min-width:300px;max-width:100%}
+#match-form .forget{margin-top:12px}
+#match-form #match-error{text-align:center}
+#match-form #match-error:not(:empty){width:max-content;max-width:min(100%,400px);box-sizing:border-box;
+  margin:10px auto 0;padding:8px 16px;border-radius:12px;background:#FFF6EE}
+
+@media (max-width:1099px){
+  #match .page-head{--leaf:170px}
+}
+/* one card under the other: the leaves go above the title, the lamp and gopuram below the button */
+@media (max-width:860px){
+  #match .page-head{--leaf:190px;padding-top:106px}
+  #match .page-head h1,#match .page-head .sub{max-width:100%}
+  #match-form{--lamp:140px;--gopuram:136px;padding-bottom:206px}
+}
+@media (max-width:700px){
+  #match .page-head{--leaf:166px;padding:94px 16px 18px;border-radius:18px 18px 0 0}
+  #match-form{--lamp:118px;--gopuram:114px;padding:4px 10px 176px;border-radius:0 0 18px 18px}
+  #match-form #match-submit{min-width:0;width:100%}
+}
+@media print{#match .page-head,#match-form,#start .start-scene{background:none;border:0;box-shadow:none}}
+
+/* ---------- controls in the theme's wine and gold on the jathagam form too ---------- */
+#start .primary{background:linear-gradient(#8A0A2C,#5C0319);border:1px solid #5C0319;color:#FFE9C4;
+  border-radius:26px;box-shadow:0 4px 12px rgba(92,3,25,.22)}
+#start .primary:hover{background:#5C0319}
+#start .choices input:checked+span{background:#7A0726;border-color:#7A0726;color:#FFE9C4}
+#start input:focus,#start select:focus{border-color:#7A0726}
+#start .consent-more{color:#7A0726}

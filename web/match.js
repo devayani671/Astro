@@ -253,7 +253,9 @@ function renderMatch() {
     el("h2", {}, T("தோஷங்கள்", "Doshas")), el("p", {}, plain.no_dosham)) : null;
   const actions = el("div", { className: "pactions" },
     el("button", { type: "button", className: "primary", onclick: saveMatchPdf }, T("PDF-ஆகப் பதிவிறக்குங்கள்", "Download PDF")));
-  box.replaceChildren(couple, verdict, legend, chips, list, sevvai, rahuKetu, kalaSarpa, noDosham, actions, el("p", { className: "note status" }, plain.status));
+  // a missing card is left out (replaceChildren would print it as the word "null")
+  box.replaceChildren(...[couple, verdict, legend, chips, list, sevvai, rahuKetu, kalaSarpa, noDosham, actions,
+    el("p", { className: "note status" }, plain.status)].filter(Boolean));
 }
 
 // The matching as a one-page PDF: the two people, the result, all 10 poruthams and the doshas.
