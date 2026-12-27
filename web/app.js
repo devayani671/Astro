@@ -170,7 +170,11 @@ async function getJson(url, options) {
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error(typeof body?.detail === "string" ? body.detail
+    throw new Error(response.status === 429
+      ? both("சிறிது நேரத்தில் நிறைய கேள்விகள் வந்துவிட்டன. ஒரு நிமிடம் கழித்து மீண்டும் முயன்று பாருங்கள்.",
+        "Too many requests in a short time. Wait a minute and try again.")
+      : typeof body?.detail === "string" ? body.detail
+      : body?.detail && typeof body.detail.en === "string" ? (lang === "ta" ? body.detail.ta : body.detail.en)
       : response.status === 422 ? both("பிறந்த விவரங்களில் ஏதோ தவறு இருக்கிறது. ஒருமுறை சரிபார்த்துவிட்டு மீண்டும் முயன்று பாருங்கள்.",
         "Something in the birth details isn't right. Check them and try again.")
       : both("எங்கள் பக்கம் ஒரு சிறு சிக்கல். சற்று நேரம் கழித்து மீண்டும் முயன்று பாருங்கள்.", "The server had a problem. Try again in a moment."));
@@ -182,21 +186,28 @@ async function getJson(url, options) {
 
 function showView() {
   const views = [...document.querySelectorAll(".view")];
-  const asked = location.hash.slice(1).split("/")[0];
+  const asked = here().slice(1).split("/")[0];
   const id = views.some(v => v.id === asked) ? asked : "home";
   views.forEach(v => { v.hidden = v.id !== id; });
-  const here = `#${id === "start" ? "kundli" : id}`;
+  const at = pathOf(id === "start" ? "kundli" : id), kundliAt = pathOf("kundli"), startAt = pathOf("start");
+  const matches = a => { const h = new URL(a.href, location.href).pathname; return h === at || (at === kundliAt && h === startAt); };
   document.querySelectorAll(".av-nav > a").forEach(a => {
-    const on = a.getAttribute("href") === here || (a.dataset.link === "horoscope" && here === "#kundli");
+    const on = matches(a);
     a.classList.toggle("is-current", on);
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  document.querySelector(".av-drop > button")?.classList.toggle("is-current", here === "#match" || here === "#rasi");
+  document.querySelector(".av-drop > button")?.classList.toggle("is-current", id === "match" || id === "rasi");
+  // phones: the menu is one sideways-scrolling row; bring this page's item into view
+  const nav = document.querySelector(".av-nav"), on = nav && nav.querySelector(".is-current");
+  if (on && nav.scrollWidth > nav.clientWidth) {
+    const n = nav.getBoundingClientRect(), c = on.getBoundingClientRect();
+    nav.scrollLeft += c.left - n.left - (n.width - c.width) / 2;
+  }
   document.querySelectorAll(".av-menu a").forEach(a => {
-    if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (matches(a)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   const goKundli = document.getElementById("go-kundli");   // built by home.js
-  if (goKundli) goKundli.href = current ? "#kundli" : "#start";
+  if (goKundli) goKundli.href = pathOf(current ? "kundli" : "start");
   showSection();
   scrollTo(0, 0);
 }
@@ -328,7 +339,8 @@ $("birth-form").addEventListener("submit", async e => {
     if ($("save-ok").checked) saveDetails("chart", [{ ...personForServer("self", name, request, chosen), gender }]);
     resetChat();
     render();
-    location.hash = "kundli";
+    if (window.prefetchCalendar) prefetchCalendar();
+    go("kundli");
   } catch (error) {
     $("form-error").textContent = error.message;
   } finally {
@@ -380,7 +392,7 @@ async function ask(question) {
     chatTopic = reply.topic || null;
     const bubble = say("bot", reply.answer);
     if (reply.why) bubble.append(el("p", { className: "note" }, `${T("ஜாதகக் கணக்கு —", "Based on:")} ${reply.why}`));
-    if (reply.needs_time) bubble.append(el("a", { href: "#start", className: "chip time-chip" },
+    if (reply.needs_time) bubble.append(el("a", { href: pathOf("start"), className: "chip time-chip" },
       T("பிறந்த நேரத்தைச் சேர்க்கவும் →", "Add your birth time →")));
     rateAnswer(bubble, question);
     showChips(reply.suggestions);
@@ -599,15 +611,22 @@ const heading = (ta, en) => el("h2", {}, T(ta, en),
 const DOSHAM_PILL = { present: "pill-mixed", reduced: "pill-mixed", none: "pill-strong", unclear: "pill-patience" };
 
 function renderYogas() {
-  const { dosham, yogas } = plainText().rules;
+  const rules = plainText().rules, yogas = rules.yogas;
   const parts = [heading("யோகமும் தோஷமும்", "Yogas & Doshas")];
-  parts.push(el("div", { className: "dosh" },
-    el("div", { className: "row" }, el("h3", {}, dosham.title),
-      el("span", { className: `pill ${DOSHAM_PILL[dosham.status]}` }, dosham.label)),
-    el("p", {}, dosham.text),
-    el("ul", {}, ...dosham.facts.map(f => el("li", {}, f))),
-    ...dosham.reliefs.map(r => el("div", { className: "factor plus" }, el("b", {}, "+"), el("span", {}, r))),
-    el("p", { className: "note" }, dosham.note)));
+  // A full box only for a dosham the person has (or that needs the exact time);
+  // the doshas they do not have are listed together in one short box.
+  const all = [rules.dosham, rules.rahu_ketu, rules.kala_sarpa].filter(Boolean);
+  const absent = all.filter(d => d.shown === false);
+  for (const d of all.filter(d => d.shown !== false)) parts.push(el("div", { className: "dosh" },
+    el("div", { className: "row" }, el("h3", {}, d.title),
+      el("span", { className: `pill ${DOSHAM_PILL[d.status]}` }, d.label)),
+    el("p", {}, d.text),
+    el("ul", {}, ...d.facts.map(f => el("li", {}, f))),
+    ...d.reliefs.map(r => el("div", { className: "factor plus" }, el("b", {}, "+"), el("span", {}, r))),
+    el("p", { className: "note" }, d.note)));
+  if (absent.length) parts.push(el("div", { className: "dosh" },
+    el("h3", {}, absent.length === all.length ? T("தோஷங்கள் எதுவும் இல்லை", "No doshas") : T("இல்லாத தோஷங்கள்", "Doshas you do not have")),
+    ...absent.map(d => el("p", {}, el("b", {}, `${d.title}: `), d.text))));
   parts.push(el("div", {}, el("h3", {}, yogas.title), el("p", { className: "note" }, yogas.intro)));
   parts.push(...yogas.items.map(y => el("div", { className: "yoga" }, el("b", {}, y.name),
     el("p", {}, y.meaning), el("p", { className: "note" }, `${T("ஏன்?", "Why?")} ${y.why}`))));
@@ -708,12 +727,12 @@ function renderNow() {
     life.available ? el("p", { className: "headline" }, ...rich(life.headline))
       : el("p", { className: "muted" }, life.note),
     life.available ? el("div", { className: "row" }, el("span", { className: "status" }, life.status),
-      el("a", { href: "#kundli/life", className: "more-link" }, T("முழுப் பலனையும் பாருங்கள் →", "Full analysis →"))) : null);
+      el("a", { href: pathOf("kundli/life"), className: "more-link" }, T("முழுப் பலனையும் பாருங்கள் →", "Full analysis →"))) : null);
 }
 
 // Shows the profile page, or one section when the address is #kundli/<section>.
 function showSection() {
-  const wanted = location.hash.slice(1).split("/")[1];
+  const wanted = here().slice(1).split("/")[1];
   const open = Boolean(current) && SECTIONS.some(s => s.key === wanted && !s.off);
   $("hub").hidden = open;
   $("facts").hidden = !open;   // the hub banner already shows these
@@ -842,7 +861,6 @@ function renderLife() {
     parts.push(el("p", { className: "muted" }, life.note));
   } else {
     parts.push(el("p", { className: "headline" }, ...rich(life.headline)));
-    if (lang === "ta") parts.push(el("p", { className: "headline-en" }, current.chart.plain.life.headline));
     parts.push(el("div", { className: "status" }, life.status));
     // The area the running period puts furthest in front is shown in full.
     const lead = life.areas.reduce((best, a) => (a.spotlight > best.spotlight ? a : best), life.areas[0]);
@@ -928,8 +946,7 @@ function render() {
   const time = noTime ? T("நேரம் தெரியாது", "time not known")
     : (chart.certainty === "approx" ? T("சுமார் ", "about ") : "") + clock(born);
   $("chart-title").textContent = name ? T(`${name} · ஜாதகம்`, `${name}'s kundli`) : T("உங்கள் ஜாதகம்", "Your kundli");
-  $("chart-birth").textContent = [day(born), time, current.place.name].join(" · ") +
-    (name && lang === "ta" ? ` · ${name}'s kundli` : "");
+  $("chart-birth").textContent = [day(born), time, current.place.name].join(" · ");
 
   const moon = chart.planets.Moon, star = moon.nakshatra;
   const either = (fact, value) => unsure[fact] ? anyOf(unsure[fact]) : value;
@@ -949,15 +966,19 @@ function render() {
   showSection();
 }
 
+const LANG_KEY = "aj.lang";   // the language choice, kept in this browser (the privacy page says so)
+
 function setLanguage(next) {
   lang = next;
+  try { localStorage.setItem(LANG_KEY, next); } catch { /* private mode: just don't remember */ }
   tamil = next === "ta";       // planet and sign names follow the language; the names button can still switch them
   document.documentElement.lang = next;
   applyStatic(next);
   if (typeof renderTestimonials === "function") renderTestimonials();
   document.querySelectorAll("[data-lang]").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === next)));
-  if (current) resetChat();
+  // keep the conversation; only the suggested questions change language
+  if (current) { if ($("chat-log").children.length) showChips(FIRST_QUESTIONS[lang]); else resetChat(); }
   render();
   if (typeof renderMatch === "function") renderMatch();
   if (typeof showCalendar === "function") showCalendar();
@@ -965,6 +986,8 @@ function setLanguage(next) {
 }
 document.querySelectorAll("[data-lang]").forEach(b =>
   b.addEventListener("click", () => setLanguage(b.dataset.lang)));
+// come back in the language picked last time (the pages built by later scripts read `lang` as they draw)
+try { if (localStorage.getItem(LANG_KEY) === "en") setLanguage("en"); } catch { /* storage blocked: Tamil */ }
 
 $("pdf").addEventListener("click", savePdf);
 $("names").addEventListener("click", () => {
@@ -976,16 +999,18 @@ addEventListener("hashchange", showView);
 // privacy page: the owner's contact email, when one is set on the server (CONTACT_EMAIL)
 getJson("/api/site").then(site => {
   if (!site.contact_email) return;
-  const link = document.querySelector("#pv-email a");
-  link.href = `mailto:${site.contact_email}`;
-  link.textContent = site.contact_email;
-  $("pv-email").hidden = false;
+  document.querySelectorAll("#pv-email, .tm-email").forEach(box => {
+    const link = box.querySelector("a");
+    link.href = `mailto:${site.contact_email}`;
+    link.textContent = site.contact_email;
+    box.hidden = false;
+  });
 }).catch(() => {});
 // privacy page contents: scroll to a section (a # link would switch page)
-document.querySelector(".legal-toc")?.addEventListener("click", e => {
+document.querySelectorAll(".legal-toc").forEach(toc => toc.addEventListener("click", e => {
   const b = e.target.closest("[data-goto]");
   if (b) document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth", block: "start" });
-});
+}));
 getJson("/api/names").then(names => { tamilNames = names; render(); }).catch(() => {});
 syncCertainty();
 render();
@@ -1011,11 +1036,12 @@ async function restoreMe() {
     current = { chart, name: me.name || "", place: me.place, request };
     resetChat();
     render();
+    if (window.prefetchCalendar) prefetchCalendar();
   } catch { /* the form is filled in; they can send it themselves */ }
 }
 
 /* Opening "#palan" (or any view id) directly makes the browser jump to that view's top, under the sticky header; start at the very top instead. */
-addEventListener("load", () => { if (scrollY && !location.hash.includes("/")) scrollTo(0, 0); });
+addEventListener("load", () => { if (scrollY && !here().includes("/")) scrollTo(0, 0); });
 
 /* "Jump to a section" links stop just below the sticky header, not under it. */
 (() => {

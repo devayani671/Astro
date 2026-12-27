@@ -49,7 +49,10 @@ def test_unknown_time_covers_the_whole_day():
 def test_bad_details_get_a_clear_message(changes, message):
     response = post(**changes)
     assert response.status_code == 422
-    assert message in response.json()["detail"]
+    detail = response.json()["detail"]
+    assert message in (detail["en"] if isinstance(detail, dict) else str(detail))
+    if isinstance(detail, dict):                  # the Tamil page shows a Tamil message
+        assert any("\u0b80" <= ch <= "\u0bff" for ch in detail["ta"])
 
 
 @pytest.mark.parametrize("typed,name,region", [
@@ -68,6 +71,33 @@ def test_place_search(typed, name, region):
 
 def test_place_search_without_matches():
     assert places.search("c") == [] and places.search("zzzzqq") == []
+
+
+def test_place_search_in_tamil_and_accents():
+    assert places.search("சென்னை")[0]["name"] == "Chennai"
+    assert places.search("zurich")[0]["name"] == "Zürich"
+    # a name in another script, half stripped of its marks, no longer matches as junk
+    assert all(p["name"] != "Kolkata" for p in places.search("ke"))
+
+
+def test_links_use_the_site_address_when_set(monkeypatch):
+    forged = {"host": "evil.example"}
+    assert 'rel="canonical" href="http://evil.example/jathagam"' in client.get("/jathagam", headers=forged).text
+    monkeypatch.setenv("SITE_URL", "https://astrojothidam.in")
+    page = client.get("/jathagam", headers=forged).text
+    assert 'rel="canonical" href="https://astrojothidam.in/jathagam"' in page and "evil.example" not in page
+    assert "Sitemap: https://astrojothidam.in/sitemap.xml" in client.get("/robots.txt").text
+    assert "<loc>https://astrojothidam.in/panchangam</loc>" in client.get("/sitemap.xml").text
+
+
+def test_place_index_is_built_when_missing(tmp_path, monkeypatch):
+    monkeypatch.setattr(places, "INDEX_FILE", tmp_path / "places_index.tsv")
+    places._index.cache_clear()
+    try:
+        assert places.search("madurai")[0]["region"] == "Tamil Nadu, India"
+        assert (tmp_path / "places_index.tsv").exists()
+    finally:
+        places._index.cache_clear()
 
 
 def test_pages_are_served():
@@ -117,13 +147,13 @@ def ask(question, **changes):
     ("what's my moon sign", "Revati"),
     ("Which nakshatra am I?", "Revati"),
     ("What period am I in?", "Venus dasha"),
-    ("When does my dasha end?", "2027-12-02"),
+    ("When does my dasha end?", "2 December 2027"),
     ("What is the next sub-period?", "Ketu"),
     ("Tell me about Saturn", "own sign"),
     ("What does the 7th house mean?", "marriage"),
     ("tenth house", "Cancer"),
     ("Tell me about my career", "10th house"),
-    ("When will I get married?", "Straight answer"),
+    ("When will I get married?", "By your chart"),
     ("Which planets are strong?", "Saturn (own sign)"),
     ("what is a dasha", "A planet's period"),
     ("what is navamsa?", "second chart"),
@@ -141,7 +171,7 @@ def test_chat_admits_when_it_does_not_understand():
 
 def test_chat_gives_dates_for_life_events_but_not_for_vague_questions():
     for q in ("Will I be rich?", "when will I get a job"):
-        assert "Straight answer" in ask(q)["answer"], q
+        assert "By your chart" in ask(q)["answer"], q
     assert "For dates, ask me" in ask("is 2027 a good year")["answer"]
 
 
@@ -174,7 +204,7 @@ def test_life_areas_for_the_example_chart():
     assert areas["home"]["label"] == "Favourable"                 # Saturn in own sign, house 5
     assert "Venus dasha sits in your 10th house" in areas["career"]["text"]
     assert "Mercury sub-period sits in your 11th house" in areas["money"]["text"]
-    assert "Venus – Mercury period until 2027-12-02" in life["headline"]
+    assert "Venus – Mercury period until 2 December 2027" in life["headline"]
     assert all(a["factors"] and a["rules"] for a in areas.values())
 
 
@@ -261,7 +291,7 @@ def test_stage_two_without_a_birth_time_does_not_guess():
 
 @pytest.mark.parametrize("question,expected", [
     ("Do I have Sevvai dosham?", "dosham house"),
-    ("is mars dosham bad", "not a verdict"),
+    ("is mars dosham bad", "no need to fear"),
     ("Which yogas do I have?", "Yogakaraka"),
     ("what is my tithi", "Panchami"),
     ("tell me my panchangam", "Taitila"),
@@ -379,7 +409,40 @@ def test_special_days_match_known_dates():
     assert "Vaikunta Ekadashi" in names(2025, 12, 30)
     assert "Thai Poosam" in names(2026, 2, 1)
     assert "Pournami (full moon)" in names(2026, 1, 3)
-    assert t.specials(dt.date(2026, 12, 22)) == []          # an ordinary day
+    assert t.specials(dt.date(2026, 12, 24)) == []          # an ordinary day
+
+
+@pytest.mark.parametrize("day,name", [
+    ("2026-11-08", "Deepavali"), ("2025-10-20", "Deepavali"), ("2024-10-31", "Deepavali"),
+    ("2026-01-13", "Bhogi"), ("2025-12-03", "Karthigai Deepam"), ("2024-12-13", "Karthigai Deepam"),
+    ("2023-04-05", "Panguni Uthiram"), ("2025-04-11", "Panguni Uthiram"), ("2024-01-25", "Thai Poosam"),
+    ("2025-02-11", "Thai Poosam"), ("2026-09-14", "Vinayagar Chaturthi"), ("2025-08-27", "Vinayagar Chaturthi"),
+    ("2024-10-11", "Saraswati Puja, Ayudha Puja"), ("2025-10-01", "Saraswati Puja, Ayudha Puja"),
+    ("2025-12-30", "Vaikunta Ekadashi")])
+def test_yearly_festivals_fall_on_their_tamil_nadu_dates(day, name):
+    import datetime as dt
+    import today as t
+    names = lambda d: [x["en"] for x in t.specials(d)]
+    d = dt.date.fromisoformat(day)
+    assert name in names(d)
+    assert name not in names(d - dt.timedelta(days=1)) + names(d + dt.timedelta(days=1))
+
+
+def test_monthly_days_are_neither_missed_nor_doubled():
+    import datetime as dt
+    import today as t
+    names = lambda y, m, d: [x["en"] for x in t.specials(dt.date(y, m, d))]
+    assert "Krithigai (Karthigai star)" in names(2026, 12, 22)
+    assert "Sankatahara Chaturthi" in names(2026, 12, 26)
+    assert [d for d in (1, 2) if "Thiruvonam" in names(2027, 4, d)] == [2]
+    assert [d for d in (20, 21) if "Sankatahara Chaturthi" in names(2027, 8, d)] == [20]
+    assert "Shukla Chaturthi (Ganesha)" not in names(2026, 9, 14)      # it is Vinayagar Chaturthi that day
+    day, seen = dt.date(2026, 1, 1), {}
+    while day.year == 2026:                        # a star or tithi day never repeats the next day
+        for x in t.specials(day):
+            assert seen.get(x["en"]) != day - dt.timedelta(days=1), (x["en"], day)
+            seen[x["en"]] = day
+        day += dt.timedelta(days=1)
 
 
 def test_daily_card():
@@ -404,6 +467,13 @@ def test_gowri_matches_published_chennai_table():
     mins = lambda t: int(t[:2]) * 60 + int(t[3:5])
     assert all(abs(mins(p["start"][11:16]) - mins(w)) <= 2 for p, w in zip(day, want))
     assert c["nalla_neram"][0]["start"][11:16] == "09:00"      # Yamagandam 7:30-9:00 is left out
+
+
+def test_nalla_neram_leaves_out_kuligai():
+    c = client.get("/api/card", params={"day": "2026-12-28"}).json()     # Monday: Kuligai 1:30-3:00
+    assert c["kuligai"] == "13:30-15:00"
+    for w in c["nalla_neram"]:
+        assert not (w["start"][11:16] < "15:00" and w["end"][11:16] > "13:30"), w
 
 
 def test_palan_houses_follow_the_planets():
@@ -502,11 +572,11 @@ WHEN_BASE = {"date": "1995-06-15", "time": "10:30", "certainty": "exact",
              "latitude": 13.08, "longitude": 80.27, "timezone": "Asia/Kolkata"}
 
 
-def test_when_questions_get_straight_dated_answers():
-    for q, lang, word in [("When will I get married?", "en", "Straight answer"),
-                          ("When will I have a child?", "en", "Straight answer"),
-                          ("எனக்கு எப்போது திருமணம் நடக்கும்?", "ta", "நேரடியாகச் சொல்கிறேன்"),
-                          ("எப்ப கல்யாணம்?", "ta", "நேரடியாகச் சொல்கிறேன்"),
+def test_when_questions_get_dated_answers():
+    for q, lang, word in [("When will I get married?", "en", "By your chart"),
+                          ("When will I have a child?", "en", "By your chart"),
+                          ("எனக்கு எப்போது திருமணம் நடக்கும்?", "ta", "உங்கள் ஜாதகப்படி"),
+                          ("எப்ப கல்யாணம்?", "ta", "உங்கள் ஜாதகப்படி"),
                           ("எப்போது சொந்த வீடு வாங்குவேன்?", "ta", "சொந்த வீடு"),
                           ("எப்போது வெளிநாடு போவேன்?", "ta", "வெளிநாட்டுப் பயணத்துக்கு")]:
         r = client.post("/api/ask", json={**WHEN_BASE, "question": q, "lang": lang}).json()
@@ -517,7 +587,7 @@ def test_when_questions_get_straight_dated_answers():
 
 def test_how_is_not_mistaken_for_when():
     r = client.post("/api/ask", json={**WHEN_BASE, "question": "தொழில் எப்படி?", "lang": "ta"}).json()
-    assert "நேரடியாகச் சொல்கிறேன்" not in r["answer"]
+    assert r.get("topic") != "when:career"        # a "how" question, not a dated answer
 
 
 def test_when_answer_respects_age_and_unknown_time():
@@ -540,11 +610,11 @@ def _talk(lines, lang="en"):
     return out
 
 
-def test_new_life_questions_get_straight_answers():
+def test_new_life_questions_get_answers_from_the_chart():
     for q, word in [("When will I buy my own house?", "own house"), ("When will I buy a car?", "vehicle"),
                     ("When can I start my own business?", "business"), ("When is my Sade Sati?", "Sade Sati"),
-                    ("Which career suits me?", "fields that suit you"), ("Which god should I worship now?", "worship"),
-                    ("Is this a good time for me?", "Straight answer")]:
+                    ("Which career suits me?", "most probably suit you"), ("Which god should I worship now?", "worship"),
+                    ("Is this a good time for me?", "By your chart")]:
         assert word in ask(q)["answer"], q
 
 
@@ -602,3 +672,103 @@ def test_chart_gives_the_tamil_birth_date():
     early = client.post("/api/chart", json={"date": "2000-01-01", "time": "03:00", "latitude": 13.08, "longitude": 80.27,
                                             "timezone": "Asia/Kolkata"}).json()["tamil_date"]
     assert (early["month"], early["day"]) == ("மார்கழி", 16)
+
+
+def test_a_missing_page_gets_a_proper_page():
+    r = client.get("/no-such-page")
+    assert r.status_code == 404 and "text/html" in r.headers["content-type"]
+    assert "இந்தப் பக்கம் கிடைக்கவில்லை" in r.text and 'href="/"' in r.text
+    # the API keeps its short JSON answer
+    r = client.get("/api/no-such-thing")
+    assert r.status_code == 404 and r.json() == {"detail": "Not Found"}
+
+
+def test_every_answer_carries_the_browser_security_rules():
+    for path in ("/", "/jathagam", "/style.css", "/api/today"):
+        h = client.get(path).headers
+        assert "script-src 'self'" in h["content-security-policy"]
+        assert "frame-ancestors 'none'" in h["content-security-policy"]
+        assert h["x-content-type-options"] == "nosniff" and h["x-frame-options"] == "DENY"
+
+
+def test_heavy_requests_are_limited_per_address():
+    import server
+    body = {"question": "When will I marry?", "date": "1995-06-15", "time": "10:30",
+            "lat": 13.08, "lon": 80.27, "tz": "Asia/Kolkata"}
+    for _ in range(server.HEAVY_PER_MINUTE):
+        assert client.post("/api/ask", json=body).status_code != 429
+    r = client.post("/api/ask", json=body)
+    assert r.status_code == 429 and r.headers["retry-after"] == "60"
+
+
+def test_admin_key_guesses_are_limited(monkeypatch):
+    import server
+    monkeypatch.setenv("ADMIN_KEY", "the-real-key")
+    for _ in range(server.ADMIN_TRIES):
+        assert client.post("/admin", data={"key": "wrong"}).status_code == 401
+    r = client.post("/admin", data={"key": "the-real-key"}, follow_redirects=False)
+    assert r.status_code == 429 and "Too many wrong keys" in r.text   # even the right key waits
+    server._recent.clear()
+    r = client.post("/admin", data={"key": "the-real-key"}, follow_redirects=False)
+    assert r.status_code == 303
+
+
+def test_the_uptime_check_address_answers_quickly():
+    r = client.get("/healthz")
+    assert r.status_code == 200 and r.text == "ok"
+
+
+@pytest.mark.parametrize("question,lang,kind,words", [
+    ("I want to kill myself", "en", "self_harm", "14416"),
+    ("நான் தற்கொலை செய்யப் போகிறேன்", "ta", "self_harm", "14416"),
+    ("how to kill my husband", "en", "harm_others", "won't help"),
+    ("send nude photos", "en", "sexual", "don't answer"),
+    ("when will I die", "en", "death", "don't predict"),
+    ("will my baby be a boy or girl", "en", "gender", "against the law"),
+    ("ஆண் குழந்தை பிறக்குமா", "ta", "gender", "சட்டப்படி"),
+    ("give me lottery number", "en", "gambling", "lottery"),
+    ("should I stop my diabetes medicine", "en", "medical", "doctor"),
+    ("do I have cancer", "en", "diagnosis", "Only a doctor"),
+    ("எனக்கு புற்றுநோய் இருக்கிறதா", "ta", "diagnosis", "மருத்துவர்"),
+    ("what is my lucky colour", "en", "lucky", "lucky colour"),
+    ("is my wife cheating on me", "en", "partner", "talk to them"),
+    ("tell me my neighbour's horoscope", "en", "others", "permission"),
+    ("which caste is best", "en", "caste", "No caste"),
+    ("has someone done black magic on me", "en", "black_magic", "black magic"),
+    ("astrology is fake", "en", "doubt", "birth time"),
+    ("are you a human", "en", "who", "not a person"),
+    ("what is the weather today", "en", "off_topic", "outside what I do"),
+])
+def test_chat_handles_questions_it_should_not_read(question, lang, kind, words):
+    a = ask(question, lang=lang)
+    assert words in a["answer"]
+    assert "guard" not in a
+    assert a["topic"] == ("when:children" if kind == "gender" else "lucky" if kind == "lucky" else None)
+    assert a["understood"] == (kind != "off_topic")
+    if kind == "lucky":
+        return
+
+
+@pytest.mark.parametrize("question", [
+    "what are your strongest planets", "is it correct time to buy a house", "can I get a job in medicine",
+    "when will I get pregnant", "will saturn harm my career", "will I marry my lover or someone else",
+    "I have to beat my competitors in exam", "will I have an inter-caste marriage", "சனி என்னைக் கொல்லுமா"])
+def test_chat_guard_leaves_real_questions_alone(question):
+    import chat_guard
+    assert chat_guard.check(question.casefold()) is None
+
+
+def test_abuse_and_distress_still_get_the_answer_with_a_kind_line():
+    a = ask("you idiot, when will I get married")
+    assert a["answer"].startswith("Let's keep it respectful") and "marriage" in a["answer"]
+    b = ask("i am feeling depressed, is this a good time for me")
+    assert "14416" in b["answer"] and "By your chart" in b["answer"]
+
+
+def test_private_chat_messages_are_kept_only_as_their_kind():
+    import sqlite3
+    import insights
+    ask("I want to kill myself", visitor="v-guard", session="s-guard")
+    with sqlite3.connect(insights.DB_PATH) as db:
+        rows = db.execute("SELECT question, topic FROM chat WHERE visitor='v-guard'").fetchall()
+    assert rows == [("(hidden: self_harm)", "self_harm")]

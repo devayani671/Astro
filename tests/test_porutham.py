@@ -76,6 +76,8 @@ def test_rasi_adhipati_vasya_rajju_vedha():
     assert check("vedha", person(0, 0), person(17, 0))[0] is False            # Ashwini–Jyeshtha
     assert check("vedha", person(17, 0), person(0, 0))[0] is False            # either order
     assert check("vedha", person(0, 0), person(1, 0))[0] is True
+    for a, b in ((4, 13), (4, 22), (13, 22)):                                 # Mrigasira, Chitra, Dhanishta
+        assert check("vedha", person(a, 0), person(b, 0))[0] is False
 
 
 def test_unknown_star_or_sign_gives_unknown_not_a_guess():
@@ -129,6 +131,9 @@ def test_match_with_an_unknown_time_says_what_is_missing():
     assert data["plain"]["verdict"]["key"] in ("incomplete", "needs_review")
     unknown = [i for i in data["plain"]["items"] if i["ok"] is None]
     assert all("Cannot be checked yet" in i["text"] for i in unknown)
+    summary = data["plain"]["summary"]
+    if any(not i["critical"] for i in unknown):
+        assert "All the other checks match" not in summary and "cannot be checked until" in summary
 
 
 def test_match_rejects_a_bad_person_and_names_who():
@@ -161,3 +166,33 @@ def test_grade_labels():
     assert _grade("acceptable", 6) == "acceptable"
     assert _grade("needs_review", 8) == "not_acceptable"
     assert _grade("incomplete", 3) == "unknown"
+
+
+def doshas(sevvai, rahu_ketu):
+    return {"doshas": {"sevvai": {"status": sevvai}, "rahu_ketu": {"status": rahu_ketu}}}
+
+
+def test_rahu_ketu_comparison_and_cross_balance():
+    b, g = doshas("none", "present"), doshas("none", "none")
+    rk = pt.sevvai_comparison(b, g, "rahu_ketu")
+    assert rk["outcome"] == "bride_only"
+    assert pt.verdict(8, 0, set(), "none", rk["outcome"]) == "acceptable"     # one-sided lowers a level
+    # Sevvai on one side is balanced by Rahu-Ketu on the other
+    b, g = doshas("present", "none"), doshas("none", "present")
+    sv, rk = pt.sevvai_comparison(b, g), pt.sevvai_comparison(b, g, "rahu_ketu")
+    pt.cross_balance(sv, rk)
+    assert sv["outcome"] == rk["outcome"] == "balanced_other"
+    assert pt.verdict(8, 0, set(), sv["outcome"], rk["outcome"]) == "good"
+
+
+def test_a_match_carries_rahu_ketu_and_kala_sarpa_in_both_languages():
+    import readings_porutham
+    from engine import BirthDetails, compute_chart
+    from datetime import datetime
+    b = compute_chart(BirthDetails(datetime(1997, 3, 10, 9, 15), 9.93, 78.12, "Asia/Kolkata"))
+    g = compute_chart(BirthDetails(datetime(1994, 8, 21, 9, 15), 9.93, 78.12, "Asia/Kolkata"))
+    result = pt.match(b, g)
+    assert {"rahu_ketu", "kala_sarpa"} <= set(result)
+    for lang in ("en", "ta"):
+        plain = readings_porutham.render(result, {}, lang)
+        assert plain["rahu_ketu"]["text"] and plain["rahu_ketu"]["bride"] and plain["kala_sarpa"]["groom"]

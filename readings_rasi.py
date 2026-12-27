@@ -30,13 +30,13 @@ COUNT_SHORT = {
            "ta": "மணமகள் ராசியிலிருந்து எண்ணினால், மணமகன் ராசி {count}-ஆவதாக வருகிறது. இது நல்ல எண்."},
     "low": {"en": "Counted from the bride's sign, the groom's sign is number {count}: 6 or less, so this one does not match.",
             "ta": "மணமகள் ராசியிலிருந்து எண்ணினால், மணமகன் ராசி {count}-ஆவதாக வருகிறது. 6 அல்லது அதற்குக் குறைவு என்பதால் இது பொருந்தவில்லை."},
-    "eight": {"en": "Counted from the bride's sign, the groom's sign is number 8 (ashtamam), which tradition avoids.",
-              "ta": "மணமகள் ராசியிலிருந்து எண்ணினால், மணமகன் ராசி 8-ஆவதாக (அஷ்டமம்) வருகிறது. இதை மரபுப்படி தவிர்ப்பார்கள்."},
+    "eight": {"en": "Counted from the bride's sign, the groom's sign is number 8 (ashtamam), a pairing that is usually avoided.",
+              "ta": "மணமகள் ராசியிலிருந்து எண்ணினால், மணமகன் ராசி 8-ஆவதாக (அஷ்டமம்) வருகிறது. இந்த ராசி ஜோடியைப் பொதுவாகத் தவிர்ப்பார்கள்."},
 }
 LORDS_SHORT = {
     "same": {"en": "Both signs have the same lord, {a}.", "ta": "இரு ராசிகளுக்கும் அதிபதி ஒருவரே: {a}."},
     "ok": {"en": "The lords {a} and {b} are not enemies.", "ta": "அதிபதிகள் {a}, {b}. இவர்களுக்குள் பகை இல்லை."},
-    "enemy": {"en": "The lords {a} and {b} are enemies in tradition.", "ta": "அதிபதிகள் {a}, {b}. மரபுப்படி இவர்கள் பகைவர்கள்."},
+    "enemy": {"en": "The lords {a} and {b} are enemies of each other.", "ta": "அதிபதிகள் {a}, {b} — இவர்கள் ஒருவருக்கொருவர் பகைவர்கள்."},
 }
 VERDICT = {
     "good": {"en": "Both checks pass. A good start: go ahead and match the two charts.",
@@ -50,8 +50,8 @@ LORDS = {
     "same": {"en": "The same planet, {a}, rules both signs.", "ta": "இரு ராசிகளுக்கும் அதிபதி ஒரே கிரகம்தான் — {a}. இது நல்லது."},
     "ok": {"en": "The sign lords are {a} and {b}, and they are not enemies.",
            "ta": "ராசி அதிபதிகள் {a}, {b} — இவர்களுக்குள் பகை இல்லை."},
-    "enemy": {"en": "The sign lords are {a} and {b}, and tradition counts them as enemies.",
-              "ta": "ராசி அதிபதிகள் {a}, {b} — மரபுப்படி இவர்கள் ஒருவருக்கொருவர் பகை."},
+    "enemy": {"en": "The sign lords are {a} and {b}, and the two are enemy planets.",
+              "ta": "ராசி அதிபதிகள் {a}, {b} — இவர்கள் இருவரும் பகைக் கிரகங்கள்."},
 }
 
 

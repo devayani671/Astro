@@ -57,7 +57,7 @@ addEventListener("resize", () => { if (testimonialList.length) startSlider(); })
 
 (async function loadTestimonials() {
   try {
-    const response = await fetch("testimonials.json", { cache: "no-cache" });
+    const response = await fetch("/testimonials.json", { cache: "no-cache" });
     if (!response.ok) return;
     const data = await response.json();
     testimonialList = (data.testimonials || []).filter(t => t && (t.ta || t.en));

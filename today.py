@@ -5,6 +5,7 @@ Worked out for Chennai in Indian time. Rahu kalam and Emakandam use the common
 """
 
 import datetime as dt
+from functools import lru_cache
 from zoneinfo import ZoneInfo
 
 from engine import ephemeris, panchangam, zodiac
@@ -65,61 +66,181 @@ def _limbs(day: dt.date, hour: int, minute: int = 0) -> tuple[dict, int]:
     return tithi, zodiac.nakshatra(moon)["index"]
 
 
-def specials(day: dt.date) -> list[dict]:
-    """Observances for a day, worked out from the tithi, star and Tamil date.
+# ---------- which day an observance falls on ----------
+# Each observance is kept at a set time of day: sunrise for a star and for Ekadashi, midday for
+# most tithis, sunset for Pradosham, moonrise for Sankatahara Chaturthi, midnight for Shivaratri.
+# A tithi or star that runs past two of those times would show on both days, and one that falls
+# between two of them would be missed. So each one belongs to exactly one day: the first day it is
+# running at that time, or, if it starts and ends between two of them, the day holding most of it.
 
-    Each tithi is read at the time its observance is kept (midday for most, sunset about 18:00, moonrise about 20:00, midnight), the common
-    practice. A local panchangam can differ by a day when a tithi straddles two days.
+RISE, NOON, SUNSET, MOONRISE, NIGHT, DAWN = "rise", (12, 0), (18, 0), (21, 0), (23, 30), (5, 0)
+EVENING = (19, 0)   # Karthigai Deepam: the star running in the evening the lamps are lit
+
+
+@lru_cache(maxsize=8192)
+def _moment(day: dt.date, when) -> float:
+    if when == RISE:
+        midnight = dt.datetime(day.year, day.month, day.day, tzinfo=IST)
+        rise = ephemeris.sunrise(ephemeris.julian_day(midnight), *CHENNAI)
+        return rise if rise is not None else ephemeris.julian_day(midnight + dt.timedelta(hours=6))
+    return ephemeris.julian_day(dt.datetime(day.year, day.month, day.day, *when, tzinfo=IST))
+
+
+@lru_cache(maxsize=8192)
+def _value(kind: str, day: dt.date, when) -> int:
+    """The tithi number (1-30, 15 is full moon, 30 is new moon) or star index (0-26) at that time."""
+    jd = _moment(day, when)
+    return _tithi_index(jd) + 1 if kind == "tithi" else _star_index(jd)
+
+
+def _between(day: dt.date, kind: str, value: int, when) -> dt.date | None:
+    """If this tithi or star starts and ends between the set time on `day` and on the next day,
+    the date holding the middle of it; else None."""
+    size = 30 if kind == "tithi" else 27
+    nxt = day + dt.timedelta(days=1)
+    a, b = _value(kind, day, when), _value(kind, nxt, when)
+    if a == value or b == value or not 0 < (value - a) % size < (b - a) % size:
+        return None
+    f = _tithi_index if kind == "tithi" else _star_index
+    want = value - 1 if kind == "tithi" else value
+    x, limit = _moment(day, when), _moment(nxt, when)
+    while x < limit:
+        x = _end_of(x, f)
+        if f(x + 1 / 1440) == want:
+            middle = (x + _end_of(x + 1 / 1440, f)) / 2
+            return _jd_to_ist(middle).date()
+    return None
+
+
+def _falls_on(day: dt.date, kind: str, value: int, when) -> bool:
+    """True if this tithi or star is kept on this day (see above)."""
+    before, now = _value(kind, day - dt.timedelta(days=1), when), _value(kind, day, when)
+    if now == value:
+        return before != value
+    yesterday = day - dt.timedelta(days=1)
+    return day in (_between(yesterday, kind, value, when), _between(day, kind, value, when))
+
+
+def _full_moon_star_day(day: dt.date, star: int, month: str) -> bool:
+    """Thai Poosam, Panguni Uthiram: of the days the star runs at sunrise or midday, the one
+    nearest the full moon of that Tamil month (on a tie, the day the star runs at sunrise)."""
+    on = lambda d: _value("star", d, RISE) == star or _value("star", d, NOON) == star
+    if not on(day):
+        return False
+    one = dt.timedelta(days=1)
+    days = [d for d in (day - one, day, day + one) if on(d)]
+    score = lambda d: (abs(_value("tithi", d, NOON) - 15), _value("star", d, RISE) != star)
+    best = min(days, key=score)
+    return best == day and score(day)[0] <= 2 and _full_moon_in(day, month)
+
+
+def _full_moon_in(day: dt.date, month: str) -> bool:
+    """A star festival is kept by the full moon of its Tamil month: is there a full moon within
+    two days of this one, and does it fall in that month?"""
+    for k in range(-2, 3):
+        d = day + dt.timedelta(days=k)
+        if _falls_on(d, "tithi", 15, NOON):
+            return tamil_date(d)["month_en"] == month
+    return False
+
+
+def _elongation(jd: float) -> float:
+    b = ephemeris.planets(jd)
+    return (b["Moon"][0] - b["Sun"][0]) % 360
+
+
+def _new_moon_before(jd: float) -> float:
+    t = jd - _elongation(jd) / 12.19
+    for _ in range(5):
+        e = _elongation(t)
+        t -= (e - 360 if e > 180 else e) / 12.19
+    return t
+
+
+@lru_cache(maxsize=4096)
+def _lunar_month(day: dt.date) -> tuple[int, bool]:
+    """The lunar month (amanta, as Tamil temples count it) by the Sun's sign at the new moon that
+    began it: 4 (Simha) is Avani/Bhadrapada, 5 (Kanni) is Purattasi/Ashwin. Second value: a leap
+    month (adhika), when the Sun does not change sign during it; festivals skip that month."""
+    start = _new_moon_before(_moment(day, NOON))
+    end = _new_moon_before(start + 31)
+    sign = lambda jd: int(ephemeris.planets(jd)["Sun"][0] // 30)
+    return sign(start), sign(start) == sign(end)
+
+
+def _in_lunar_month(day: dt.date, sign: int) -> bool:
+    month, leap = _lunar_month(day)
+    return month == sign and not leap
+
+
+def specials(day: dt.date) -> list[dict]:
+    """Observances for a day, worked out from the tithi, star and Tamil date (see _falls_on for
+    which day each one is kept on). A local panchangam can still differ by a day at the edges.
     Each entry has `key` (picks the picture), Tamil and English names, `kind`.
     """
     out: list[dict] = []
     add = lambda key, ta, en, kind="vrata": out.append({"key": key, "ta": ta, "en": en, "kind": kind})
-    noon, noon_star = _limbs(day, 12)
-    sunset, ss_star = _limbs(day, 18)
-    moonrise, _ = _limbs(day, 20)
-    night, _ = _limbs(day, 23, 30)
+    tithi = lambda n, when=NOON: _falls_on(day, "tithi", n, when)
+    star = lambda n, when=RISE: _falls_on(day, "star", n, when)
     t = tamil_date(day)
     month, dnum = t["month_en"], t["day"]
-    krishna = lambda x: x["paksha"] == "krishna"
+    tomorrow = tamil_date(day + dt.timedelta(days=1))
 
     # yearly festivals first, so they lead the list
     if month == "Chithirai" and dnum == 1:
         add("newyear", "தமிழ்ப் புத்தாண்டு", "Tamil New Year", "festival")
+    if tomorrow["month_en"] == "Thai" and tomorrow["day"] == 1:
+        add("pongal", "போகிப் பண்டிகை", "Bhogi", "festival")
     if month == "Thai" and dnum == 1:
         add("pongal", "தைப் பொங்கல்", "Thai Pongal", "festival")
     if month == "Thai" and dnum == 2:
         add("pongal", "மாட்டுப் பொங்கல்", "Mattu Pongal", "festival")
     if month == "Aadi" and dnum == 18:
         add("water", "ஆடிப் பெருக்கு", "Aadi Perukku", "festival")
-    if month == "Thai" and noon_star == 7 and noon["number"] in (14, 15):
+    if month in ("Thai", "Maasi") and _full_moon_star_day(day, 7, "Thai"):
         add("murugan", "தைப்பூசம்", "Thai Poosam", "festival")
-    if month == "Maasi" and krishna(night) and night["in_paksha"] == 14:
-        add("shiva", "மகா சிவராத்திரி", "Maha Shivaratri", "festival")
-    elif krishna(night) and night["in_paksha"] == 14:
-        add("shiva", "மாத சிவராத்திரி", "Masa Shivaratri")
-    if month == "Margazhi" and noon["paksha"] == "shukla" and noon["in_paksha"] == 11:
-        add("perumal", "வைகுண்ட ஏகாதசி", "Vaikunta Ekadashi", "festival")
-    elif noon["in_paksha"] == 11:
-        add("perumal", "ஏகாதசி", "Ekadashi")
+    if month in ("Panguni", "Chithirai") and _full_moon_star_day(day, 11, "Panguni"):
+        add("murugan", "பங்குனி உத்திரம்", "Panguni Uthiram", "festival")
+    if star(2, EVENING) and _full_moon_in(day, "Karthigai"):
+        add("shiva", "திருக்கார்த்திகை தீபம்", "Karthigai Deepam", "festival")
+    vinayagar = _in_lunar_month(day, 4) and tithi(4)
+    if vinayagar:
+        add("ganesha", "விநாயகர் சதுர்த்தி", "Vinayagar Chaturthi", "festival")
+    if _in_lunar_month(day, 5) and tithi(9):
+        add("amman", "சரஸ்வதி பூஜை, ஆயுத பூஜை", "Saraswati Puja, Ayudha Puja", "festival")
+    if _in_lunar_month(day, 5) and tithi(10):
+        add("amman", "விஜயதசமி", "Vijayadashami", "festival")
+    if _in_lunar_month(day, 5) and tithi(29, DAWN):
+        add("newyear", "தீபாவளி", "Deepavali", "festival")
+    if tithi(29, NIGHT):
+        if month == "Maasi":
+            add("shiva", "மகா சிவராத்திரி", "Maha Shivaratri", "festival")
+        else:
+            add("shiva", "மாத சிவராத்திரி", "Masa Shivaratri")
+    if tithi(11, RISE) or tithi(26, RISE):
+        if month == "Margazhi" and tithi(11, RISE):
+            add("perumal", "வைகுண்ட ஏகாதசி", "Vaikunta Ekadashi", "festival")
+        else:
+            add("perumal", "ஏகாதசி", "Ekadashi")
 
     # monthly observances
-    if noon["number"] == 15:
+    if tithi(15):
         add("moon", "பௌர்ணமி", "Pournami (full moon)")
-    if noon["number"] == 30:
+    if tithi(30):
         names = {"Aadi": ("ஆடி அமாவாசை", "Aadi Amavasai"), "Thai": ("தை அமாவாசை", "Thai Amavasai"),
                  "Purattasi": ("மகாளய அமாவாசை", "Mahalaya Amavasai")}
         add("newmoon", *names.get(month, ("அமாவாசை", "Amavasai")))
-    if sunset["in_paksha"] == 13:
+    if tithi(13, SUNSET) or tithi(28, SUNSET):
         add("shiva", "பிரதோஷம்", "Pradosham")
-    if krishna(moonrise) and moonrise["in_paksha"] == 4:
+    if tithi(19, MOONRISE):
         add("ganesha", "சங்கடஹர சதுர்த்தி", "Sankatahara Chaturthi")
-    if noon["paksha"] == "shukla" and noon["in_paksha"] == 4:
+    if tithi(4) and not vinayagar:
         add("ganesha", "விநாயகர் சதுர்த்தி (மாதச் சதுர்த்தி)", "Shukla Chaturthi (Ganesha)")
-    if noon["paksha"] == "shukla" and noon["in_paksha"] == 6:
+    if tithi(6):
         add("murugan", "சஷ்டி", "Sashti")
-    if noon_star == 2:
+    if star(2):
         add("murugan", "கிருத்திகை (கார்த்திகை நட்சத்திரம்)", "Krithigai (Karthigai star)")
-    if noon_star == 21:
+    if star(21):
         add("perumal", "திருவோணம்", "Thiruvonam")
     return out
 
@@ -217,7 +338,7 @@ def gowri(rise: float, sets: float, next_rise: float, weekday: int) -> list[dict
 
 
 def nalla_neram(parts: list[dict], day: dt.date, avoid: list[str]) -> list[dict]:
-    """Good Gowri time with Rahu kalam and Yamagandam taken out: the longest
+    """Good Gowri time with Rahu kalam, Yamagandam and Kuligai taken out: the longest
     stretch before noon, and the longest from noon to sunset (or, if the
     afternoon has none, from sunset to 9 pm)."""
     at = lambda h, m=0: ephemeris.julian_day(dt.datetime(day.year, day.month, day.day, h, m, tzinfo=IST))
@@ -228,7 +349,7 @@ def nalla_neram(parts: list[dict], day: dt.date, avoid: list[str]) -> list[dict]
                 good[-1][1] = p["end"]
             else:
                 good.append([p["start"], p["end"]])
-    for slot in avoid:                                # cut out Rahu kalam and Yamagandam
+    for slot in avoid:                                # cut out Rahu kalam, Yamagandam and Kuligai
         h1, m1, h2, m2 = (int(x) for x in slot.replace("-", ":").split(":"))
         a, b = at(h1, m1), at(h2, m2)
         cut = []
@@ -275,10 +396,12 @@ def card(day: dt.date) -> dict:
     return {
         "date": day.isoformat(), "tamil": tamil_date(day), "vara": limbs["vara"],
         "sunrise": iso(rise), "sunset": iso(sets) if sets else None,
-        "tithi": {**limbs["tithi"], "ends": iso(tithi_end), "next": next_tithi},
-        "star": {**star, "ends": iso(star_end), "next": next_star},
+        "tithi": {**limbs["tithi"], "ends": iso(tithi_end), "next": next_tithi,
+                  "next_ends": iso(_end_of(tithi_end + 1 / 1440, _tithi_index))},
+        "star": {**star, "ends": iso(star_end), "next": next_star,
+                 "next_ends": iso(_end_of(star_end + 1 / 1440, _star_index))},
         "rahu": _slot(RAHU[weekday]), "ema": _slot(EMA[weekday]), "kuligai": _slot(KULIGAI[weekday]),
-        "nalla_neram": nalla_neram(parts, day, [_slot(RAHU[weekday]), _slot(EMA[weekday])]),
+        "nalla_neram": nalla_neram(parts, day, [_slot(RAHU[weekday]), _slot(EMA[weekday]), _slot(KULIGAI[weekday])]),
         "gowri": [{**p, "ta": GOWRI_TA[p["name"]], "start": iso(p["start"]), "end": iso(p["end"])} for p in parts],
         "specials": sp,
         "weekday_worship": {"key": WEEKDAY[weekday][0], "ta": WEEKDAY[weekday][1], "en": WEEKDAY[weekday][2]},

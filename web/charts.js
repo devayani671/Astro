@@ -20,7 +20,7 @@
     return `<a href="#kundli/charts">${g.outerHTML}</a>`;
   }
   function draw() {
-    const now = location.hash.split("/")[1] || "", tiles = [...chart.querySelectorAll("#tiles a.tile")];
+    const now = here().split("/")[1] || "", tiles = [...chart.querySelectorAll("#tiles a.tile")];
     page.classList.toggle("kc-main", !now);
     page.classList.toggle("kc-inner", !!now);
     if (!tiles.length) return;

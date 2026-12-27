@@ -60,7 +60,7 @@ const PalanCard = (() => {
   async function lookUp(deity) {
     for (const ext of ["jpg", "png", "webp"]) {
       try {
-        const r = await fetch(`img/deities/${deity}.${ext}`);
+        const r = await fetch(`/img/deities/${deity}.${ext}`);
         if (!r.ok || !(r.headers.get("content-type") || "").startsWith("image/")) continue;
         const b = await r.blob();
         const url = await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); });
@@ -247,7 +247,7 @@ ${T(640, 1162, 32, esc(blessing), { anchor: "middle", fill: CREAM, w: 600, fit: 
   async function fontStyle() {
     if (fontCss) return fontCss;
     const parts = await Promise.all(FONT_FILES.map(async ([fam, w, file, range]) => {
-      const b = await (await fetch(`fonts/${file}.woff2`)).blob();
+      const b = await (await fetch(`/fonts/${file}.woff2`)).blob();
       const url = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
       return `@font-face{font-family:"${fam}";font-weight:${w};src:url(${url}) format("woff2");unicode-range:${range}}`;
     }));

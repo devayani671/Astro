@@ -8,7 +8,7 @@ import pytest
 from engine import BirthDetails, compute_chart
 from engine import panchangam as pc
 from engine.constants import SIGNS
-from engine.yogas import sevvai_dosham, yogas
+from engine.yogas import kala_sarpa, rahu_ketu_dosham, sevvai_dosham, yogas
 from engine.zodiac import dignity
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -84,14 +84,15 @@ BASE = dict(Sun="Leo", Moon="Taurus", Mars="Gemini", Mercury="Virgo", Jupiter="A
             Venus="Libra", Saturn="Cancer", Rahu="Aries", Ketu="Libra")
 
 
-def test_sevvai_dosham_present_without_relief():
-    c = chart("Aries", {**BASE, "Mars": "Libra", "Jupiter": "Cancer"})   # Mars 7th from lagna
-    result = sevvai_dosham(c)["status"]
-    assert result in ("present", "reduced")
-    c = chart("Aries", {**BASE, "Mars": "Libra", "Jupiter": "Taurus", "Moon": "Pisces"})
-    got = sevvai_dosham(c)
+# Sevvai dosham with the exception rules (Vikatan / Astrosiva). The base for
+# "present": Mars in Libra, 7th from an Aries lagna, with nothing that cancels it.
+CLEAR = {**BASE, "Mars": "Libra", "Jupiter": "Taurus", "Moon": "Pisces", "Sun": "Virgo", "Venus": "Gemini"}
+
+
+def test_sevvai_dosham_present_when_no_exception_applies():
+    got = sevvai_dosham(chart("Aries", CLEAR))
     assert got["status"] == "present" and got["houses"]["lagna"] == 7
-    assert "lagna" in got["flagged"] and got["reliefs"] == []
+    assert got["flagged"] == ["lagna", "moon"] and got["cancels"] == []
 
 
 def test_sevvai_dosham_absent_when_mars_is_in_other_houses():
@@ -99,20 +100,38 @@ def test_sevvai_dosham_absent_when_mars_is_in_other_houses():
     assert sevvai_dosham(c)["status"] == "none"
 
 
-def test_sevvai_dosham_is_reduced_by_own_sign_or_jupiter():
-    own = chart("Aries", {**BASE, "Mars": "Scorpio", "Jupiter": "Gemini", "Moon": "Leo", "Venus": "Leo"})
-    got = sevvai_dosham(own)
-    assert got["status"] == "reduced" and "strong_mars" in got["reliefs"]
-    looked = chart("Aries", {**BASE, "Mars": "Libra", "Jupiter": "Aquarius", "Moon": "Leo", "Venus": "Leo"})
-    assert "jupiter_looks" in sevvai_dosham(looked)["reliefs"]   # Aquarius to Libra is the 9th
-    together = chart("Aries", {**BASE, "Mars": "Libra", "Jupiter": "Libra", "Moon": "Leo", "Venus": "Leo"})
-    assert "with_jupiter" in sevvai_dosham(together)["reliefs"]
+@pytest.mark.parametrize("change,lagna,reason", [
+    ({"Mars": "Scorpio"}, "Aries", "mars_sign"),             # own sign, 8th house
+    ({"Jupiter": "Aquarius"}, "Aries", "jupiter_looks"),     # Aquarius to Libra is the 9th
+    ({"Jupiter": "Libra"}, "Aries", "with_jupiter"),
+    ({"Moon": "Libra"}, "Aries", "with_moon"),
+    ({"Mercury": "Aries"}, "Aries", "mercury_looks"),        # Mercury's 7th look
+    ({"Sun": "Libra"}, "Aries", "with_sun"),
+    ({"Venus": "Cancer"}, "Aries", "lord_strong"),          # Venus, lord of Libra, in the 4th (a kendra)
+])
+def test_sevvai_dosham_is_cancelled_by_an_exception(change, lagna, reason):
+    got = sevvai_dosham(chart(lagna, {**CLEAR, **change}))
+    assert got["status"] == "cancelled" and reason in got["cancels"]
 
 
-def test_sevvai_dosham_without_birth_time_does_not_claim_absence():
-    c = chart("Aries", {**BASE, "Mars": "Gemini"}, {"lagna": ["Aries", "Taurus"], "moon_sign": ["Aries", "Taurus"]})
-    got = sevvai_dosham(c)
-    assert got["status"] == "unclear" and got["not_checked"] == ["lagna", "moon"]
+def test_sevvai_dosham_exception_lagna_and_house_sign():
+    assert "lagna" in sevvai_dosham(chart("Leo", {**CLEAR, "Mars": "Libra"}))["cancels"]    # 3rd from Leo, 8th from the Moon
+    # Mars in Gemini as the 2nd house is itself an exception position
+    got = sevvai_dosham(chart("Taurus", {**CLEAR, "Mars": "Gemini", "Moon": "Gemini", "Venus": "Gemini"}))
+    assert got["status"] == "cancelled" and got["house_sign"] == ["lagna"] and got["candidates"] == []
+
+
+def test_sevvai_dosham_from_venus_alone_is_mild():
+    got = sevvai_dosham(chart("Aries", {**CLEAR, "Mars": "Gemini", "Moon": "Aries", "Venus": "Pisces"}))
+    assert got["status"] == "reduced" and got["flagged"] == ["venus"]
+
+
+def test_sevvai_dosham_with_an_uncertain_lagna_checks_every_possible_lagna():
+    differs = chart("Aries", {**CLEAR, "Moon": "Taurus"}, {"lagna": ["Aries", "Taurus"]})
+    assert sevvai_dosham(differs)["status"] == "unclear"      # present from Aries, absent from Taurus
+    same = chart("Gemini", {**CLEAR, "Mars": "Gemini", "Moon": "Gemini", "Venus": "Gemini"}, {"lagna": ["Gemini", "Cancer"]})
+    got = sevvai_dosham(same)                                  # no dosham for either lagna
+    assert got["status"] in ("none", "cancelled") and got["not_checked"] == ["lagna"]
 
 
 def keys(c):
@@ -172,3 +191,61 @@ def test_full_chart_carries_the_new_facts():
     assert got["doshas"]["sevvai"]["status"] == "present"
     assert [y["key"] for y in got["yogas"]["found"]] == ["yogakaraka"]
     assert got["panchangam"]["tithi"]["name"] == "Panchami"
+
+
+# ---- Rahu-Ketu and Kala Sarpa dosham ------------------------------------------
+
+# From a Cancer lagna the 1-7 axis is Cancer-Capricorn: no benefic sign, so nothing softens it.
+NODES = {**BASE, "Rahu": "Cancer", "Ketu": "Capricorn", "Jupiter": "Gemini"}
+
+
+def test_rahu_ketu_dosham_on_the_1_7_or_2_8_axis_from_lagna():
+    got = rahu_ketu_dosham(chart("Cancer", NODES))
+    assert got["status"] == "present" and got["houses"]["lagna"] == {"rahu": 1, "ketu": 7}
+
+
+def test_rahu_ketu_dosham_absent_on_other_houses():
+    assert rahu_ketu_dosham(chart("Leo", NODES))["status"] == "none"       # Rahu in the 12th
+
+
+def test_rahu_ketu_dosham_is_cancelled_by_jupiter_and_softened_by_a_benefic():
+    assert rahu_ketu_dosham(chart("Cancer", {**NODES, "Jupiter": "Cancer"}))["cancels"] == ["with_jupiter"]
+    looks = rahu_ketu_dosham(chart("Cancer", {**NODES, "Jupiter": "Scorpio"}))   # Scorpio to Cancer is the 9th
+    assert looks["status"] == "cancelled" and looks["cancels"] == ["jupiter_looks"]
+    soft = rahu_ketu_dosham(chart("Cancer", {**NODES, "Venus": "Cancer"}))
+    assert soft["status"] == "reduced" and soft["reliefs"] == ["with_benefic"]
+    sign = rahu_ketu_dosham(chart("Aries", {**NODES, "Rahu": "Aries", "Ketu": "Libra", "Jupiter": "Capricorn"}))
+    assert sign["status"] == "reduced" and "benefic_sign" in sign["reliefs"]   # Ketu in Libra, a Venus sign
+
+
+def test_rahu_ketu_dosham_with_an_uncertain_lagna():
+    assert rahu_ketu_dosham(chart("Cancer", NODES, {"lagna": ["Cancer", "Leo"]}))["status"] == "unclear"
+    got = rahu_ketu_dosham(chart("Gemini", NODES, {"lagna": ["Gemini", "Leo"]}))     # 2nd from Gemini, 12th from Leo
+    assert got["status"] == "unclear"
+    assert rahu_ketu_dosham(chart("Leo", NODES, {"lagna": ["Leo", "Virgo"]}))["status"] == "none"
+
+
+def test_kala_sarpa_when_all_seven_planets_are_on_one_side():
+    one_side = dict(Sun="Taurus", Moon="Gemini", Mars="Cancer", Mercury="Taurus", Jupiter="Leo",
+                    Venus="Gemini", Saturn="Virgo", Rahu="Aries", Ketu="Libra")
+    got = kala_sarpa(chart("Aries", one_side))
+    assert (got["status"], got["side"], got["outside"], got["type"]) == ("present", "rahu_to_ketu", [], "anantha")
+    other_side = {**one_side, "Rahu": "Libra", "Ketu": "Aries"}
+    assert kala_sarpa(chart("Aries", other_side))["side"] == "ketu_to_rahu"
+    got = kala_sarpa(chart("Aries", {**one_side, "Saturn": "Capricorn"}))
+    assert got["status"] == "none" and got["outside"] == ["Saturn"]
+
+
+def test_kala_sarpa_is_unclear_when_an_uncertain_moon_sits_near_a_node():
+    planets = dict(Sun="Taurus", Moon="Gemini", Mars="Cancer", Mercury="Taurus", Jupiter="Leo",
+                   Venus="Gemini", Saturn="Virgo", Rahu="Aries", Ketu="Libra")
+    c = chart("Aries", planets)
+    c["planets"]["Moon"]["longitude"] = c["planets"]["Rahu"]["longitude"] + 2   # 2 degrees past Rahu
+    assert kala_sarpa(c)["status"] == "present"                                 # exact time
+    c["birth_time"]["uncertainty_minutes"] = 720                                # time not known
+    assert kala_sarpa(c)["status"] == "unclear"
+
+
+def test_every_chart_carries_the_three_doshas():
+    c = compute_chart(BirthDetails(datetime(1995, 6, 15, 10, 30), *CHENNAI, "Asia/Kolkata"))
+    assert set(c["doshas"]) == {"sevvai", "rahu_ketu", "kala_sarpa"}

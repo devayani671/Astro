@@ -1,6 +1,38 @@
 /* English text for the fixed (written-in-the-page) Tamil strings.
    Swaps each matching text node when the language button changes. */
 const STATIC_EN = {
+  "பயன்பாட்டு விதிமுறைகள்": "Terms of Use",
+  "விதிமுறைகள்": "Terms",
+  "இங்கே தரப்படும் பலன்கள் ஜோதிட நூல்களின் விதிகளின்படி கணிக்கப்பட்டவை; அவை பெரும்பாலும் நடக்கக்கூடியவற்றைக் காட்டுகின்றன.": "The readings here are worked out by the rules of the astrology texts; they show what will most probably happen.",
+  "திருமணம், உடல்நலம், பணம், வேலை போன்ற முடிவுகளை நீங்களே, உங்கள் குடும்பத்துடன் சேர்ந்து எடுக்க வேண்டும்.": "Decisions about marriage, health, money and work are yours to make, together with your family.",
+  "இந்தச் சேவை இலவசம். இதைப் பயன்படுத்துவதன் மூலம் இந்த விதிமுறைகளை ஏற்றுக்கொள்கிறீர்கள்.": "This service is free. By using it, you accept these terms.",
+  "இந்த விதிமுறைகள்": "These terms",
+  "AstroJothidam இணையதளத்தைப் பயன்படுத்தும்போது இந்த விதிமுறைகளை நீங்கள் ஏற்றுக்கொள்கிறீர்கள். ஏற்கவில்லை என்றால், இந்த இணையதளத்தைப் பயன்படுத்த வேண்டாம்.": "When you use the AstroJothidam website, you accept these terms. If you do not accept them, please do not use the website.",
+  "எங்கள் சேவை": "Our service",
+  "ஜாதகம், திருமணப் பொருத்தம், ராசிப் பொருத்தம், ராசி பலன், பஞ்சாங்கம், எதிர்காலப் பலன் ஆகியவற்றை இலவசமாகத் தருகிறோம். இவை அனைத்தும் கணினி மூலம், பாரம்பரிய ஜோதிட நூல்களின் விதிகளின்படி கணக்கிடப்படுகின்றன.": "We give the jathagam, marriage matching, rasi matching, rasi palan, panchangam and future forecast free of charge. All of them are worked out by computer, by the rules of the traditional astrology texts.",
+  "பலன்களைப் புரிந்துகொள்ள": "How to read the readings",
+  "ஜோதிடம் நம்பிக்கை சார்ந்த ஒரு பாரம்பரியக் கலை. இங்கே சொல்லப்படும் காலங்களும் பலன்களும் ஜோதிட நூல்களின்படி பெரும்பாலும் நடக்கக்கூடியவை; அவற்றை வாக்குறுதியாகவோ உத்தரவாதமாகவோ எடுத்துக்கொள்ள வேண்டாம்.": "Astrology is a traditional art based on belief. The periods and readings given here are what will most probably happen by the astrology texts; do not take them as a promise or a guarantee.",
+  "பலன்கள் நீங்கள் கொடுக்கும் பிறந்த தேதி, நேரம், ஊர் ஆகியவற்றைப் பொறுத்தவை. இவற்றில் தவறு இருந்தால், பலன்களும் மாறும்.": "The readings depend on the birth date, time and place you enter. If any of these is wrong, the readings change too.",
+  "உங்கள் முடிவுகள்": "Your decisions",
+  "திருமணம், வேலை, முதலீடு, சொத்து, பயணம், படிப்பு போன்ற முடிவுகளை இந்தப் பலன்களை மட்டும் வைத்து எடுக்காமல், உங்கள் சொந்த ஆய்வுடனும் குடும்பத்தினருடனும் கலந்து எடுங்கள். அந்த முடிவுகளுக்கும் அவற்றின் விளைவுகளுக்கும் நீங்களே பொறுப்பு.": "Do not make decisions about marriage, work, investment, property, travel or study on these readings alone; make them with your own judgement and with your family. You are responsible for those decisions and what follows from them.",
+  "உடல்நலம், சட்டம், பணம்": "Health, law and money",
+  "இந்த இணையதளம் மருத்துவ, சட்ட, நிதி ஆலோசனைகளைத் தருவதில்லை. உடல்நலம் சார்ந்த முடிவுகளுக்கு மருத்துவரின் ஆலோசனையைப் பின்பற்றுங்கள்.": "This website does not give medical, legal or financial advice. For health decisions, follow your doctor's advice.",
+  "இங்கே சொல்லப்படும் வழிபாடுகளும் பரிகாரங்களும் ஜோதிட நூல்கள் சொல்லும் மரபு முறைகள்; அவை மருத்துவச் சிகிச்சைக்கு மாற்று அல்ல.": "The worship and remedies mentioned here are traditional practices from the astrology texts; they are not a substitute for medical treatment.",
+  "மற்றொருவரின் பிறந்த விவரங்களைக் கொடுக்கும்போது, அதற்கு அவருடைய சம்மதம் உங்களிடம் இருக்க வேண்டும். யாரையும் துன்புறுத்தவோ அவமானப்படுத்தவோ இந்தச் சேவையைப் பயன்படுத்தக் கூடாது.": "When you enter another person's birth details, you must have their consent. Do not use this service to harass or shame anyone.",
+  "இணையதளத்தைப் பயன்படுத்தும் முறை": "Using the website",
+  "இணையதளத்தைச் சேதப்படுத்தவோ, அதன் இயக்கத்தைத் தடுக்கவோ, தானியங்கி முறையில் பெருமளவில் தகவல்களை எடுக்கவோ முயலக் கூடாது. சட்டத்துக்குப் புறம்பான எந்தச் செயலுக்கும் இதைப் பயன்படுத்தக் கூடாது.": "Do not try to damage the website, stop it from working, or copy data from it in bulk by automated means. Do not use it for anything unlawful.",
+  "உள்ளடக்க உரிமை": "Content",
+  "இணையதளத்தில் உள்ள எழுத்துகள், படங்கள், வடிவமைப்பு ஆகியவை AstroJothidam-க்கு உரியவை. உங்கள் ஜாதக PDF கோப்பையும் பலன் படங்களையும் உங்கள் சொந்தப் பயன்பாட்டுக்குச் சேமிக்கலாம், பகிரலாம்.": "The text, pictures and design of the website belong to AstroJothidam. You may save and share your own jathagam PDF and palan pictures for your own use.",
+  "சேவை இருக்கும் நிலையிலேயே": "The service as it is",
+  "இந்தச் சேவையை இலவசமாக, இருக்கும் நிலையிலேயே தருகிறோம். இணையதளம் எப்போதும் தடையின்றி இயங்கும் என்றோ, ஒவ்வொரு கணக்கிலும் பிழையே இருக்காது என்றோ உறுதி அளிக்க முடியாது. பிழை தெரிந்தால் 'கருத்து சொல்லுங்கள்' மூலம் சொல்லுங்கள்; சரிசெய்வோம்.": "We give this service free and as it is. We cannot promise that the website will always run without a break, or that no calculation will ever have a mistake. If you find a mistake, tell us through 'Suggestions' and we will fix it.",
+  "பொறுப்பு வரம்பு": "Limit of responsibility",
+  "சட்டம் அனுமதிக்கும் அளவுக்கு, இந்த இணையதளத்தையோ அதன் பலன்களையோ பயன்படுத்தியதால் ஏற்படும் எந்த இழப்புக்கும் சேதத்துக்கும் AstroJothidam பொறுப்பேற்காது.": "As far as the law allows, AstroJothidam is not responsible for any loss or damage that comes from using the website or its readings.",
+  "இந்த விதிமுறைகளில் மாற்றங்கள்": "Changes to these terms",
+  "இந்த விதிமுறைகளை அவ்வப்போது மாற்றலாம். மாற்றம் இருந்தால், இந்தப் பக்கத்தின் மேலே உள்ள தேதியை மாற்றுவோம். அதன் பிறகும் இணையதளத்தைப் பயன்படுத்தினால், மாற்றிய விதிமுறைகளை ஏற்றுக்கொண்டதாகப் பொருள்.": "We may change these terms from time to time. If we do, we will change the date at the top of this page. Using the website after that means you accept the changed terms.",
+  "சட்டம்": "Law",
+  "இந்த விதிமுறைகள் இந்தியச் சட்டங்களின்படி அமைந்தவை. இவை தொடர்பான வழக்குகள் இந்திய நீதிமன்றங்களின் அதிகார வரம்புக்கு உட்பட்டவை.": "These terms are governed by the laws of India. Any dispute about them comes under the courts of India.",
+  "உங்கள் தகவல்களை எப்படிக் கையாள்கிறோம் என்பதைத் தனியுரிமைக் கொள்கையில் பாருங்கள்.": "See the Privacy Policy for how we handle your information.",
+  "இந்த விதிமுறைகள் பற்றிய கேள்விகளுக்கு, ஒவ்வொரு பக்கத்தின் கீழ் வலது மூலையிலும் உள்ள 'கருத்து சொல்லுங்கள்' மூலம் எழுதுங்கள்.": "For questions about these terms, write to us through 'Suggestions' at the bottom right of every page.",
   "ராசிப் பொருத்தம்": "Rasi matching",
   "உங்கள் ராசிக்கு யார் பொருத்தம்?": "Which rasi suits yours?",
   "உங்கள் ராசியைத் தொடுங்கள் — சக்கரம் சுழன்று உங்களுக்குப் பொருந்தும் ராசிகளைக் காட்டும்": "Tap a rasi; the wheel turns and shows the match",
@@ -13,7 +45,7 @@ const STATIC_EN = {
   "என் ஜாதகத்திலிருந்து என்னென்ன தெரிந்துகொள்ளலாம்?": "What can I discover from my birth chart?",
   "நிறைய இருக்கிறது! உங்கள் லக்னம் என்ன, ராசி என்ன, எந்த நட்சத்திரத்தில் பிறந்தீர்கள் என்பதில் தொடங்கி, ராசிக் கட்டம், நவாம்சம், ஒவ்வொரு கிரகமும் எந்த வீட்டில் அமர்ந்திருக்கிறது என்பது வரை எல்லாவற்றையும் பார்க்கலாம். உங்கள் ஜாதகத்தில் என்னென்ன யோகங்கள் இருக்கின்றன, செவ்வாய் தோஷம் உண்டா, தொழில், பணம், திருமணம், இல்லம், கல்வி பற்றி உங்கள் ஜாதகம் என்ன சொல்கிறது, இப்போது நடக்கும் தசை புக்தி எது என்பதையும் ஒரே இடத்தில் சொல்கிறோம். வேண்டுமென்றால் முழு ஜாதகத்தையும் PDF-ஆக எடுத்து வைத்துக்கொள்ளுங்கள்.": "Quite a lot! Starting with your lagna, Moon sign and birth star, you can see your rasi and navamsa charts and the house each planet sits in. We also tell you which yogas you have, whether there is Sevvai dosham, what your chart says about career, money, marriage, home and education, and which dasha period you are running now, all in one place. If you like, keep the whole horoscope as a PDF.",
   "திருமணம், குழந்தை, வேலை எப்போது என்று சொல்வீர்களா?": "Will you tell me when marriage, a child or a job will come?",
-  "சொல்கிறோம், அதுவும் சுற்றி வளைக்காமல் நேரடியாக. உங்கள் ஜாதகப் பக்கத்தில் உள்ள கேள்வி-பதில் பகுதியில் \"எனக்கு எப்போது திருமணம் நடக்கும்?\" என்று கேட்டுப் பாருங்கள். திருமணம், குழந்தை, வேலை, சொந்த வீடு, வாகனம், வெளிநாடு, சொந்தத் தொழில் — எதுவானாலும் எந்த மாதம், எந்த வருடம் என்று காலத்தைச் சொல்வோம்; ஏன் அந்தக் காலம் என்ற காரணத்தையும் காட்டுவோம். ஏழரைச் சனி எப்போது, உங்களுக்கு எந்தத் தொழில் ஏற்றது என்றும் தயங்காமல் கேளுங்கள்.": "We do, and straight, without going round in circles. In the question box on your horoscope page, try asking \"When will I get married?\". Marriage, a child, a job, your own house, a vehicle, going abroad or your own business: we give you the window by month and year, and show why it is that window. Feel free to ask when Sade Sati comes, or which career suits you.",
+  "சொல்கிறோம், எளிமையாகவும் தெளிவாகவும். உங்கள் ஜாதகப் பக்கத்தில் உள்ள கேள்வி-பதில் பகுதியில் \"எனக்கு எப்போது திருமணம் நடக்கும்?\" என்று கேட்டுப் பாருங்கள். திருமணம், குழந்தை, வேலை, சொந்த வீடு, வாகனம், வெளிநாடு, சொந்தத் தொழில் — எதுவானாலும் உங்கள் ஜாதகப்படி பெரும்பாலும் எந்த மாதம், எந்த வருடம் என்று காலத்தைச் சொல்வோம்; ஏன் அந்தக் காலம் என்ற காரணத்தையும் காட்டுவோம். ஏழரைச் சனி எப்போது, உங்களுக்கு எந்தத் தொழில் ஏற்றது என்றும் தயங்காமல் கேளுங்கள்.": "We do, simply and clearly. In the question box on your horoscope page, try asking \"When will I get married?\". Marriage, a child, a job, your own house, a vehicle, going abroad or your own business: we give you the most probable window by month and year, and show why it is that window. Feel free to ask when Sade Sati comes, or which career suits you.",
   "ஜோதிடம் தெரியாமலேயே என் ஜாதகத்தைப் புரிந்துகொள்ள முடியுமா?": "Can I understand my horoscope without knowing astrology?",
   "தாராளமாக! ஜோதிடம் தெரிந்திருக்க வேண்டிய அவசியமே இல்லை. குடும்ப ஜோதிடர் எதிரில் உட்கார்ந்து பேசுவது போல, ஒவ்வொன்றையும் எளிய தமிழில் சொல்கிறோம் — 'நல்ல காலம்', 'சாதாரண காலம்', 'கடினமான காலம்' என்று நேரடியாக. ஏதாவது ஜோதிடச் சொல் வந்தால், அதன் பொருளையும் அங்கேயே விளக்குகிறோம். ஆங்கிலத்தில் படிக்க விரும்பினால் அதுவும் உண்டு.": "Absolutely. You don't need to know any astrology. Like a family astrologer sitting across from you, we say everything in plain words, Good, Average or Difficult, straight out. When an astrology term comes up, we explain it right there. Prefer English? That's there too.",
   "இப்போது நடக்கும் தசையையும் வரப்போகும் காலங்களையும் அறிய முடியுமா?": "Can I see my current dasha and the periods ahead?",
@@ -73,7 +105,7 @@ const STATIC_EN = {
   "உங்கள் விவரங்களை விளம்பரத்துக்கோ சந்தைப்படுத்தலுக்கோ பயன்படுத்துவதில்லை.": "We do not use your details for advertising or marketing.",
   "பகிர்வு": "Sharing",
   "உங்கள் தனிப்பட்ட தரவை யாருக்கும் விற்பதோ வாடகைக்கு விடுவதோ இல்லை. கீழே உள்ள சூழல்களில் மட்டுமே பகிரப்படலாம்:": "We never sell or rent your personal data to anyone. It may be shared only in these cases:",
-  "இணையதளத்தை இயக்கும் ஹோஸ்டிங் நிறுவனம் (Render) எங்கள் சார்பில் தரவைச் சேமிக்கிறது; அதன் சர்வர்கள் சிங்கப்பூரில் உள்ளன.": "Our hosting provider (Render) stores the data on our behalf; its servers are in Singapore.",
+  "இணையதளத்தை இயக்கும் ஹோஸ்டிங் நிறுவனமும் (Render; சர்வர்கள் சிங்கப்பூரில்) தரவுத்தளச் சேவை நிறுவனமும் (Turso) எங்கள் சார்பில் மட்டுமே தரவைச் சேமித்துக் கையாள்கின்றன.": "Our hosting provider (Render; servers in Singapore) and our database provider (Turso) store and handle the data on our behalf only.",
   "சட்டப்படி அரசு அமைப்போ நீதிமன்றமோ கேட்டால்.": "When a government authority or a court requires it by law.",
   "'WhatsApp-இல் பகிருங்கள்' என்பதைத் தொட்டால், நீங்கள் அனுப்பும் படம் WhatsApp நிறுவனத்தின் தனியுரிமைக் கொள்கைப்படி கையாளப்படும்.": "If you tap 'Share on WhatsApp', the image you send is handled under WhatsApp's own privacy policy.",
   "பாதுகாப்பு": "Security",
@@ -151,5 +183,5 @@ function applyStatic(lang) {
       e.setAttribute(attr, en ? STATIC_ATTR_EN[saved[attr]] : saved[attr]);
     }
   });
-  document.title = en ? "AstroJothidam · Traditional Vedic astrology" : "AstroJothidam · பாரம்பரிய வேத ஜோதிடம்";
+  if (typeof setPageTitle === "function") setPageTitle();   // each page keeps its own title; only the home title changes language
 }

@@ -34,26 +34,48 @@ Sidereal zodiac, Lahiri ayanamsa, whole-sign houses, mean lunar node
 (`--node true` to switch), 365.25-day dasha year. Other software may use
 different settings, so match these before comparing.
 
-## Deploying on Render (free plan)
+## Deploying (free: Render + Turso + UptimeRobot)
 
+The site runs on Render's free plan. Visits, chat questions, feedback and saved
+details (only with the visitor's consent) are kept in a free Turso database, so
+nothing is lost when Render restarts or redeploys. A free UptimeRobot check opens
+the site every 5 minutes so it never falls asleep.
+
+**1. Turso (the database)**
+1. On https://turso.tech sign up (GitHub login is fine, no card needed).
+2. Create a database, e.g. `astrojothidam`; pick the location closest to India.
+3. On the database page copy its **URL** (starts with `libsql://`).
+4. Create a **token** for the database (read and write, no expiry) and copy it.
+   Keep it secret: anyone with it can read the saved details.
+
+**2. Render (the site)**
 1. Push this project to GitHub (`git push origin main`).
 2. On https://render.com sign up with your GitHub account.
 3. Choose **New +, Blueprint**, pick this repository, and press **Apply**.
-   Render reads `render.yaml`, so you do not type any settings.
-4. Wait for the first build (a few minutes). When it says **Live**, open the
-   `https://astroveda-xxxx.onrender.com` address shown on the page.
-5. Test marriage matching, a chart and the Good Times page once on that address.
+   Render reads `render.yaml` and asks for four values:
+   `ADMIN_KEY` (a long secret for /admin), `CONTACT_EMAIL` (the site's contact
+   address), `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` (from step 1).
+   If the site already exists on Render, add the two Turso values in the
+   service's **Environment** tab instead and save; Render restarts the site.
+4. When it says **Live**, open the `https://….onrender.com` address and test a
+   chart, matching and the chat. Open /admin: the red "temporary" warning must
+   not appear.
+
+**3. Your domain (astrojothidam.in)**
+1. In the Render service open **Settings, Custom Domains** and add
+   `astrojothidam.in` and `www.astrojothidam.in`.
+2. At the company the domain was bought from, open its DNS settings and add the
+   records Render shows: usually an **A** record for `@` to `216.24.57.1` and a
+   **CNAME** for `www` to the `….onrender.com` address. Delete any AAAA or
+   parking records. Then press **Verify** on Render; HTTPS is set up by itself.
+
+**4. UptimeRobot (keeps the site awake)**
+1. On https://uptimerobot.com sign up (free).
+2. **Add New Monitor**: type HTTP(s), URL `https://astrojothidam.in/healthz`,
+   interval 5 minutes. It also emails you if the site goes down.
 
 If the build fails, open the service's **Logs** tab. The usual cause is the
 Python version: the `PYTHON_VERSION` setting in `render.yaml` must stay on 3.11.
-
-Free plan limits: the site sleeps after about 15 minutes without visitors and
-the next visitor waits 30-60 seconds. To keep it awake, change `plan: free` to
-`plan: starter` in `render.yaml` (paid). A custom domain can be added later in
-the service's **Settings, Custom Domains**.
-
-Nothing is stored on the server: birth details are used for one calculation
-and are not saved. There is no database and there are no secret keys to set.
 
 Before sharing the site publicly, settle the Swiss Ephemeris licence below.
 

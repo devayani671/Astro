@@ -19,7 +19,7 @@
     if (!session) { session = id(); sessionStorage.setItem("aj.session", session); }
   } catch { session = id(); }
 
-  const page = () => (location.hash.slice(1) || "home").split("?")[0].slice(0, 60);
+  const page = () => (here().slice(1) || "home").split("?")[0].slice(0, 60);
   const lang = () => document.documentElement.lang || "ta";
   let queue = [];
 

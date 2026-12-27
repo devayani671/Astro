@@ -169,7 +169,7 @@
           el("span", { className: "rj-icons" }, ...list.slice(0, 4).map(c => el("span", { className: "rj-ic", title: name(c) }, icon(c, 22))),
             el("small", {}, T(`${list.length} ராசிகள் · நட்சத்திர விவரத்துடன்`, `${list.length} rasis · with star details`)))),
         el("span", { className: "rj-arrow", "aria-hidden": "true" }, "↓")),
-      el("a", { className: "rcta", href: "#match" },
+      el("a", { className: "rcta", href: pathOf("match") },
         el("b", {}, T("இருவரின் பிறந்த விவரமும் தெரியுமா?", "Know both birth details?")),
         el("span", {}, T("10 பொருத்தங்களையும் ஜாதகப்படி துல்லியமாகப் பாருங்கள்", "Check all 10 poruthams exactly, from both charts")),
         el("span", { className: "rcta-btn" }, T("திருமணப் பொருத்தம் பாருங்கள் →", "Open marriage matching →"))));
@@ -257,7 +257,7 @@
           el("b", {}, T("ராசிப் பொருத்தம் ஒரு தொடக்கம் மட்டுமே.", "Rasi is only a start.")),
           T(" 10 பொருத்தங்களில் ராசி, ராசி அதிபதி என்ற இரண்டை மட்டுமே இது பார்க்கிறது. முழுமையான முடிவுக்கு, இருவரின் ஜாதகத்தையும் திருமணப் பொருத்தப் பக்கத்தில் பாருங்கள்.",
             " This checks just two of the 10 poruthams: Rasi and Rasi lord. For the full answer, match both charts on the matching page."),
-          el("a", { className: "rcta-btn inline", href: "#match" }, T("திருமணப் பொருத்தம் பாருங்கள் →", "Open marriage matching →")))));
+          el("a", { className: "rcta-btn inline", href: pathOf("match") }, T("திருமணப் பொருத்தம் பாருங்கள் →", "Open marriage matching →")))));
   }
 
   /* ---- small card on hover / tap: why this rasi matches or not, and its stars ---- */
@@ -338,7 +338,7 @@
               : el("small", { className: "rp-fail ok" }, T("பெரும்பாலான பொருத்தங்கள் சேர்கின்றன", "Nearly all match"))))),
       serious ? el("p", { className: "rp-warn" }, el("span", { className: "rp-flag" }, "!"),
         T(" குறியிட்டவற்றில் ரஜ்ஜு அல்லது வேதை சேராமல் போகலாம்.", " Marked stars may fail Rajju or Vedha.")) : null,
-      el("a", { className: "rcta-btn", href: "#match" }, T("ஜாதகப்படி பொருத்திப் பாருங்கள் →", "Match both charts →")));
+      el("a", { className: "rcta-btn", href: pathOf("match") }, T("ஜாதகப்படி பொருத்திப் பாருங்கள் →", "Match both charts →")));
     pop.addEventListener("click", e => e.stopPropagation());
     wrap.append(pop);
     placePop();
@@ -410,8 +410,8 @@
   }
 
   function show() {
-    if (location.hash.slice(1).split("/")[0] !== "rasi") return;
-    if (!state.data && !state.failed) { if (!root.childElementCount) draw(); load().then(() => { if (location.hash.slice(1).split("/")[0] === "rasi") draw(); }); return; }
+    if (here().slice(1).split("/")[0] !== "rasi") return;
+    if (!state.data && !state.failed) { if (!root.childElementCount) draw(); load().then(() => { if (here().slice(1).split("/")[0] === "rasi") draw(); }); return; }
     const own = chartSign();                       // follow a new chart until the user picks a sign
     if (own !== null && !state.touched) { state.me = own; turnTo(best()[0] ?? 0); }
     draw();

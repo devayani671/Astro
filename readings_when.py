@@ -1,4 +1,4 @@
-"""Straight answers to "when" questions: when will I marry, have a child, get a job...
+"""Answers to "when" questions: when will I marry, have a child, get a job...
 
 Code decides, words explain. The rules are the common classical ones:
   1. An event comes in the sub-period (bhukti) of a planet tied to its house:
@@ -251,8 +251,54 @@ def answer(chart: dict, certainty: str, now: datetime, event: str, lang: str,
     found = facts["windows"]
     first, stronger = _pick(found)
     out = (_words_ta if lang == "ta" else _words_en)(facts, first, stronger, event)
+    near = None if facts["too_young"] or facts["too_old"] else _forecast_line(chart, now, event, first, lang)
+    if near:
+        lines = out["answer"].split("\n")
+        at = next((i for i, x in enumerate(lines) if x.startswith(("இவை ஜோதிட", "These are the favourable"))), len(lines))
+        lines.insert(at, near)
+        out["answer"] = "\n".join(lines)
     out["topic"] = f"when:{event}"
     return out
+
+
+# the forecast page's area for each event, so the chat names the same good months
+FORECAST_AREA = {"marriage": "relationships", "career": "career", "business": "career",
+                 "money": "money", "home": "home", "vehicle": "home", "education": "learning"}
+FORECAST_MONTHS = 24
+
+
+def _forecast_line(chart, now, event, first, lang):
+    """The good months for the same topic on the forecast page, over the next two
+    years. When the first dasha window is far off, these are the nearer chances."""
+    area = FORECAST_AREA.get(event)
+    if area is None:
+        return None
+    from rulebook import timing
+    try:
+        cal = timing.calendar(chart, now.date(), FORECAST_MONTHS)
+    except Exception:
+        return None
+    good = [tuple(int(x) for x in m["month"].split("-")) for m in cal.get("months", [])
+            if m["areas"].get(area, {}).get("rating") == "good"]
+    if not good:
+        return None
+    runs, run = [], [good[0], good[0]]
+    for ym in good[1:]:
+        nxt = (run[1][0] + run[1][1] // 12, run[1][1] % 12 + 1)
+        if ym == nxt:
+            run[1] = ym
+        else:
+            runs.append(run)
+            run = [ym, ym]
+    runs.append(run)
+    fmt = _ym_ta if lang == "ta" else _ym_en
+    spans = ", ".join(_range(a, b, fmt) for a, b in runs[:3])
+    far = first is None or (first["start"] - now).days > 540
+    if lang == "ta":
+        return (f"அதற்கு முன்பே, எதிர்காலப் பலன் பக்கத்தின் மாதக் கணக்குப்படி இந்த விஷயத்துக்கு நல்ல மாதங்கள்: {spans}."
+                if far else f"எதிர்காலப் பலன் பக்கத்தின் மாதக் கணக்குப்படி அடுத்த இரண்டு வருடங்களில் இதற்கு நல்ல மாதங்கள்: {spans}.")
+    return (f"Nearer than that, the month-by-month forecast shows good months for this: {spans}."
+            if far else f"Month by month, the forecast page shows these as good months for this in the next two years: {spans}.")
 
 
 # ------------------------------------------------- birth time not known ----
@@ -307,14 +353,14 @@ def day_answer(charts, now, event, lang):
     if d["common"]:
         first = d["common"][0]
         if ta:
-            lead = (f"இப்போதே உங்களுக்கு{_dbl(TA[event]['fav'])} {TA[event]['fav']} காலம் நடக்கிறது — {_range(*first, fmt)}."
-                    if d["now_running"] else f"உங்கள் ஜாதகப்படி {TA[event]['fav']} காலம்: {_range(*first, fmt)}.")
-            lines.append("நேரடியாகச் சொல்கிறேன்: " + lead)
+            lead = (f"பெரும்பாலும் இப்போதே உங்களுக்கு{_dbl(TA[event]['fav'])} {TA[event]['fav']} காலம் நடக்கிறது — {_range(*first, fmt)}."
+                    if d["now_running"] else f"{TA[event]['fav']} காலம் பெரும்பாலும்: {_range(*first, fmt)}.")
+            lines.append("உங்கள் ஜாதகப்படி, " + lead)
             lines.append("உங்கள் பிறந்த நேரம் தெரியாததால், அன்று எந்த நேரத்தில் பிறந்திருந்தாலும் பொருந்தும் காலத்தை மட்டுமே சொல்கிறோம்.")
         else:
-            lead = (f"a good window for {EN[event]['for']} is running right now: {_range(*first, fmt)}."
-                    if d["now_running"] else f"your window for {EN[event]['for']} is {_range(*first, fmt)}.")
-            lines.append("Straight answer: " + lead)
+            lead = (f"a good window for {EN[event]['for']} is most probably running right now: {_range(*first, fmt)}."
+                    if d["now_running"] else f"your window for {EN[event]['for']} is most probably {_range(*first, fmt)}.")
+            lines.append("By your chart, " + lead)
             lines.append("Your birth time is not known, so this is the window that holds whatever hour you were born that day.")
         if len(d["common"]) > 1:
             lines.append("அடுத்த காலங்கள்:" if ta else "Later windows:")
@@ -322,16 +368,16 @@ def day_answer(charts, now, event, lang):
     elif d["spread"]:
         span = _range(*d["spread"], fmt)
         if ta:
-            lines.append(f"நேரடியாகச் சொல்கிறேன்: உங்கள் {TA[event]['fav']} அடுத்த காலம் {span} — இந்த இடைவெளிக்குள் வரும்.")
+            lines.append(f"உங்கள் ஜாதகப்படி, உங்கள் {TA[event]['fav']} அடுத்த காலம் {span} — பெரும்பாலும் இந்த இடைவெளிக்குள் வரும்.")
             lines.append("பிறந்த நேரம் தெரியாததால் இதைச் சிறிய காலமாகச் சுருக்க முடியவில்லை: சந்திரன் ஒரு நாளில் ஏறக்குறைய ஒரு நட்சத்திரம் நகர்வதால், "
                          "தசை புக்தித் தேதிகள் பிறந்த நேரத்தைப் பொறுத்து மாறுகின்றன.")
         else:
-            lines.append(f"Straight answer: your next window for {EN[event]['for']} falls within {span}.")
+            lines.append(f"By your chart, your next window for {EN[event]['for']} most probably falls within {span}.")
             lines.append("Without your birth time I cannot narrow it: the Moon moves about one star a day, "
                          "so the dasha dates shift with the hour you were born.")
     else:
-        lines.append(f"நேரடியாகச் சொல்கிறேன்: அடுத்த {YEARS_AHEAD} வருடங்களில் {TA[event]['dat']} என்று தனியாகக் குறிக்கும் காலம் உங்கள் ஜாதகத்தில் தெரியவில்லை. இது 'நடக்காது' என்று அர்த்தமல்ல."
-                     if ta else f"Straight answer: in the next {YEARS_AHEAD} years your chart shows no window marked out for {EN[event]['for']}. That does not mean it will not happen.")
+        lines.append(f"அடுத்த {YEARS_AHEAD} வருடங்களில் {TA[event]['dat']} என்று தனியாகக் குறிக்கும் காலம் உங்கள் ஜாதகத்தில் தெரியவில்லை. இது 'நடக்காது' என்று அர்த்தமல்ல."
+                     if ta else f"In the next {YEARS_AHEAD} years your chart shows no window marked out for {EN[event]['for']}. That does not mean it will not happen.")
     if not d["none"] and event in MEANS:
         lines.insert(1, MEANS[event]["ta" if ta else "en"])
     if d["too_young"]:
@@ -351,7 +397,7 @@ def _too_old(event, facts, ta):
     if event == "marriage":
         if ta:
             return (f"உண்மையைச் சொல்கிறேன்: திருமணக் காலத்தை {facts['max_age']} வயது வரை மட்டுமே கணிக்கிறோம்.\n"
-                    "இந்த வயதில், ஜோதிட நூல்கள் 7-ஆம் வீட்டை வாழ்க்கைத் துணையுடனான உறவுக்கும் கூட்டாண்மைக்கும் பார்க்கின்றன. "
+                    "இந்த வயதில் 7-ஆம் வீட்டை வாழ்க்கைத் துணையுடனான உறவுக்கும் கூட்டாண்மைக்கும் பார்க்கிறோம். "
                     "இப்போதைய காலம் எப்படி என்று அறிய 'இப்போது எனக்கு நல்ல காலமா?' என்று கேளுங்கள்.")
         return (f"Honestly: marriage windows are worked out only up to age {facts['max_age']}.\n"
                 "At this age, the texts read the 7th house for your bond with your partner and for partnerships. "
@@ -359,7 +405,7 @@ def _too_old(event, facts, ta):
     if ta:
         return (f"உண்மையைச் சொல்கிறேன்: குழந்தைப் பேற்றுக்கான காலத்தை {facts['max_age']} வயது வரை மட்டுமே கணிக்கிறோம்; "
                 "உங்கள் வயதில் அந்தக் காலம் கடந்துவிட்டது.\n"
-                "ஜோதிட நூல்கள் இதே 5-ஆம் வீட்டைப் பிள்ளைகளால் வரும் மகிழ்ச்சிக்கும் பேரக்குழந்தைகளுக்கும் பார்க்கின்றன. "
+                "இதே 5-ஆம் வீட்டை வைத்தே பிள்ளைகளால் வரும் மகிழ்ச்சியையும் பேரக்குழந்தைகளையும் பார்க்கிறோம். "
                 "அதைப் பற்றி அறிய 'இப்போது எனக்கு நல்ல காலமா?' என்று கேளுங்கள்.")
     return (f"Honestly: windows for a child are worked out only up to age {facts['max_age']}, and at your age that time has passed.\n"
             "The texts read the same 5th house for joy through your children and grandchildren. "
@@ -397,8 +443,8 @@ def follow_up(chart, certainty, now, topic, question, lang, day_charts=None) -> 
     fmt = _ym_ta if lang == "ta" else _ym_en
     ta = lang == "ta"
     if not found:
-        text = (f"நேரடியாகச் சொல்கிறேன்: அடுத்த {YEARS_AHEAD} வருடங்களில் {TA[event]['dat']} என்று தனியாகக் குறிக்கும் காலம் இல்லை; அதனால் இதற்கு மேல் துல்லியமாகச் சொல்ல முடியாது."
-                if ta else f"Frankly: no window for {EN[event]['for']} shows in the next {YEARS_AHEAD} years, so I cannot narrow it further.")
+        text = (f"உங்கள் ஜாதகத்தில் அடுத்த {YEARS_AHEAD} வருடங்களில் {TA[event]['dat']} என்று தனியாகக் குறிக்கும் காலம் இல்லை; அதனால் இதற்கு மேல் துல்லியமாகச் சொல்ல முடியாது."
+                if ta else f"No window for {EN[event]['for']} shows in the next {YEARS_AHEAD} years, so I cannot narrow it further.")
         return {"answer": text, "why": None, "topic": topic}
     w = found[0]
     best = _range(*w["best"], fmt) if w["best"] else None
@@ -407,13 +453,13 @@ def follow_up(chart, certainty, now, topic, question, lang, day_charts=None) -> 
         s, e = w["start"] - timedelta(days=270), w["end"] - timedelta(days=270)
         c_span = _range((s.year, s.month), (e.year, e.month), fmt)
         if ta:
-            lines = [f"நல்ல கேள்வி. ஜோதிட நூல்கள் குறிப்பது குழந்தை பிறக்கும் காலத்தை: {span}."]
+            lines = [f"நல்ல கேள்வி. உங்கள் ஜாதகம் காட்டும் குழந்தை பிறக்கும் காலம்: {span}."]
             lines.append(f"அப்படியென்றால் கருத்தரிப்பு ஏறக்குறைய {c_span} காலத்தில் இருக்கலாம் (பிறப்புக்கு சுமார் 9 மாதங்கள் முன்பு).")
             if best:
                 lines.append(f"மிகச் சிறந்த பிறப்புக் காலம் {best}; அதற்கேற்ற கருத்தரிப்பு அதற்கு 9 மாதங்கள் முன்பு.")
             lines.append("உடல்நலம் சார்ந்த முடிவுகளுக்கு மருத்துவரின் ஆலோசனையைப் பின்பற்றுங்கள்.")
         else:
-            lines = [f"Good question. The texts time the child's arrival: {span}."]
+            lines = [f"Good question. Your chart times the child's arrival: {span}."]
             lines.append(f"So conception would be roughly {c_span} (about 9 months before the birth).")
             if best:
                 lines.append(f"The best birth months are {best}; conception about 9 months before that.")
@@ -427,12 +473,12 @@ def follow_up(chart, certainty, now, topic, question, lang, day_charts=None) -> 
                              f"What your chart shows is the window for a child: {span}. Every child is a blessing."])
     elif kind == "exact":
         if ta:
-            lines = [f"நேரடியாகச் சொல்கிறேன்: ஜாதகத்தால் ஒரு குறிப்பிட்ட தேதியைச் சொல்ல முடியாது; காலத்தைத்தான் சொல்ல முடியும்."]
-            lines.append(f"உங்கள் காலம் {span}." + (f" அதில் மிக வலுவான மாதங்கள்: {best} (குருவின் ஆதரவு சேரும் நேரம்)." if best else " இதற்குள் குருவின் தனி ஆதரவு உள்ள மாதம் இல்லை; காலம் முழுவதும் ஒரே அளவில் சாதகம்."))
+            lines = [f"ஜாதகத்தால் ஒரு குறிப்பிட்ட தேதியைச் சொல்ல முடியாது; காலத்தைத்தான் சொல்ல முடியும்."]
+            lines.append(f"உங்கள் காலம் பெரும்பாலும் {span}." + (f" அதில் மிக வலுவான மாதங்கள்: {best} (குருவின் ஆதரவு சேரும் நேரம்)." if best else " இதற்குள் குருவின் தனி ஆதரவு உள்ள மாதம் இல்லை; காலம் முழுவதும் ஒரே அளவில் சாதகம்."))
             lines.append("அந்த மாதங்களுக்குள் நல்ல நாள் பார்க்க, பஞ்சாங்கம் பக்கத்தைப் பயன்படுத்துங்கள்.")
         else:
-            lines = ["Straight answer: a chart cannot give an exact date, only a window."]
-            lines.append(f"Your window is {span}." + (f" The strongest months in it: {best}, when Jupiter adds support." if best else " No month in it has Jupiter's extra support, so it is evenly favourable."))
+            lines = ["A chart cannot give an exact date, only a window."]
+            lines.append(f"Your window is most probably {span}." + (f" The strongest months in it: {best}, when Jupiter adds support." if best else " No month in it has Jupiter's extra support, so it is evenly favourable."))
             lines.append("To pick a good day inside those months, use the Panchangam page.")
     elif kind == "next":
         rest = found[1:4]
@@ -446,13 +492,13 @@ def follow_up(chart, certainty, now, topic, question, lang, day_charts=None) -> 
         out = answer(chart, certainty, now, event, lang)
         why_line = next((l for l in out["answer"].split("\n") if l.startswith(("ஏன்?", "Why?"))), "")
         lines = [why_line or ("காரணம்: தசா புக்தியும் குருப் பெயர்ச்சியும்." if ta else "Reason: the dasha periods and Jupiter's transit.")]
-        lines.append("விதி: ஒரு விஷயம், அதன் வீட்டு அதிபதி, அந்த வீட்டில் இருக்கும் கிரகம் அல்லது அதன் காரகர் — இவர்களின் புக்தியில் நடக்கும் என்று ஜோதிட நூல்கள் சொல்கின்றன. குரு பார்க்கும் மாதங்கள் மிகச் சிறந்தவை."
+        lines.append("விதி: ஒரு விஷயம், அதன் வீட்டு அதிபதி, அந்த வீட்டில் இருக்கும் கிரகம் அல்லது அதன் காரகர் — இவர்களின் புக்தியில்தான் பெரும்பாலும் நடக்கும். குரு பார்க்கும் மாதங்கள் மிகச் சிறந்தவை."
                      if ta else "The rule: an event comes in the sub-period of its house lord, a planet in that house, or its karaka. Months when Jupiter supports are the best.")
     elif kind == "sure":
-        lines = ([f"உங்கள் ஜாதகம் தெளிவாகக் காட்டும் {'வலுவான' if w['strong'] else 'நல்ல'} காலம் இது: {span}.",
-                  "ஜோதிட நூல்கள் இந்த அமைப்பை இதற்குரிய காலமாகக் குறிக்கின்றன; இந்தக் காலத்தில் முழு முயற்சியுடன் செயல்படுங்கள்."]
-                 if ta else [f"Your chart clearly points to a {'strong' if w['strong'] else 'good'} window: {span}.",
-                             "The astrology texts mark this as the time for it; put your full effort in during these months."])
+        lines = ([f"உங்கள் ஜாதகம் மிக வலுவாகக் காட்டும் {'வலுவான' if w['strong'] else 'நல்ல'} காலம் இது: {span}.",
+                  "உங்கள் ஜாதகத்தில் இதற்குரிய காலம் இதுதான்; பெரும்பாலும் இந்தக் காலத்தில் நடக்கும். இந்தக் காலத்தில் முழு முயற்சியுடன் செயல்படுங்கள்."]
+                 if ta else [f"Your chart most strongly points to a {'strong' if w['strong'] else 'good'} window: {span}.",
+                             "In your chart this is the time for it, so it will most probably happen in these months. Put your full effort in during them."])
     else:
         lines = ([f"உங்கள் ஜாதகம் காட்டும் காலம்: {span}." + (f" அதில் சிறந்த மாதங்கள்: {best}." if best else "")]
                  if ta else [f"The window your chart shows is {span}." + (f" Best months: {best}." if best else "")])
@@ -472,10 +518,10 @@ def _day_follow_up(charts, now, event, question, lang, topic):
         def back(ym):
             t = datetime(ym[0], ym[1], 15) - timedelta(days=270)
             return (t.year, t.month)
-        text = ([f"நல்ல கேள்வி. ஜோதிட நூல்கள் குறிப்பது குழந்தை பிறக்கும் காலத்தை: {_range(a, b, fmt)}.",
+        text = ([f"நல்ல கேள்வி. உங்கள் ஜாதகம் காட்டும் குழந்தை பிறக்கும் காலம்: {_range(a, b, fmt)}.",
                  f"அப்படியென்றால் கருத்தரிப்பு ஏறக்குறைய {_range(back(a), back(b), fmt)} காலத்தில் இருக்கலாம் (பிறப்புக்கு சுமார் 9 மாதங்கள் முன்பு).",
                  "உடல்நலம் சார்ந்த முடிவுகளுக்கு மருத்துவரின் ஆலோசனையைப் பின்பற்றுங்கள்."] if ta else
-                [f"Good question. The texts time the child's arrival: {_range(a, b, fmt)}.",
+                [f"Good question. Your chart times the child's arrival: {_range(a, b, fmt)}.",
                  f"So conception would be roughly {_range(back(a), back(b), fmt)} (about 9 months before the birth).",
                  "For health decisions, follow your doctor's advice."])
     else:
@@ -493,15 +539,15 @@ def _words_ta(facts, first, stronger, event):
     if facts["too_old"]:
         return {"answer": _too_old(event, facts, True), "why": None}
     if first is None:
-        lines.append(f"நேரடியாகச் சொல்கிறேன்: அடுத்த {YEARS_AHEAD} வருடங்களில் {t['dat']} என்று தனியாகக் குறிக்கும் "
+        lines.append(f"அடுத்த {YEARS_AHEAD} வருடங்களில் {t['dat']} என்று தனியாகக் குறிக்கும் "
                      "காலம் எதுவும் உங்கள் ஜாதகத்தில் தெரியவில்லை. இது 'நடக்காது' என்று அர்த்தமல்ல; நல்ல நாள் பார்த்து முயற்சி செய்யலாம்.")
     else:
         dasha = readings_ta._dasha_name(first["main"], first["antar"])
         if first["now"]:
-            lines.append(f"நேரடியாகச் சொல்கிறேன்: இப்போதே உங்களுக்கு{_dbl(t['fav'])} {t['fav']} காலம் நடக்கிறது — "
+            lines.append(f"உங்கள் ஜாதகப்படி, பெரும்பாலும் இப்போதே உங்களுக்கு{_dbl(t['fav'])} {t['fav']} காலம் நடக்கிறது — "
                          f"{_span(first, fmt)} ({dasha}).")
         else:
-            lines.append(f"நேரடியாகச் சொல்கிறேன்: உங்கள் ஜாதகப்படி {t['fav']} அடுத்த காலம் "
+            lines.append(f"உங்கள் ஜாதகப்படி, {t['fav']} அடுத்த காலம் பெரும்பாலும் "
                          f"{_span(first, fmt)} ({dasha}).")
         if first["best"]:
             lines.append(f"அதிலும் {_range(*first['best'], fmt)} மிகச் சிறந்தது; அப்போது குருவின் ஆதரவும் சேர்கிறது.")
@@ -527,7 +573,7 @@ def _words_ta(facts, first, stronger, event):
         lines.append(f"{facts['max_age']} வயது வரையிலான காலங்களை மட்டுமே பார்த்தோம்.")
     if facts["by_moon"]:
         lines.append("உங்கள் பிறந்த நேரம் உறுதியாக இல்லாததால், சந்திரன் இருக்கும் ராசியை லக்னமாக வைத்துக் கணித்திருக்கிறோம்.")
-    lines.append("இவை ஜோதிட நூல்கள் சொல்லும் சாதகமான காலங்கள். இந்தக் காலங்களில் முழு முயற்சியுடன் செயல்படுங்கள்.")
+    lines.append("இவைதான் உங்களுக்குச் சாதகமான காலங்கள். இந்தக் காலங்களில் முழு முயற்சியுடன் செயல்படுங்கள்.")
     if first is not None and event in MEANS:
         lines.insert(1, MEANS[event]["ta"])
     if t["done"] and first is not None:
@@ -545,15 +591,15 @@ def _words_en(facts, first, stronger, event):
     if facts["too_old"]:
         return {"answer": _too_old(event, facts, False), "why": None}
     if first is None:
-        lines.append(f"Straight answer: in the next {YEARS_AHEAD} years your chart shows no window marked out for "
+        lines.append(f"In the next {YEARS_AHEAD} years your chart shows no window marked out for "
                      f"{t['for']}. That does not mean it will not happen; pick a good day and go ahead.")
     else:
         dasha = f"{first['main']} – {first['antar']}"
         if first["now"]:
-            lines.append(f"Straight answer: a good window for {t['for']} is running right now: "
+            lines.append(f"By your chart, a good window for {t['for']} is most probably running right now: "
                          f"{_span(first, fmt)} ({dasha} period).")
         else:
-            lines.append(f"Straight answer: your next good window for {t['for']} is "
+            lines.append(f"By your chart, your next good window for {t['for']} is most probably "
                          f"{_span(first, fmt)} ({dasha} period).")
         if first["best"]:
             lines.append(f"The best of it is {_range(*first['best'], fmt)}, when Jupiter adds its support.")
@@ -578,7 +624,7 @@ def _words_en(facts, first, stronger, event):
         lines.append(f"Only windows up to age {facts['max_age']} are looked at.")
     if facts["by_moon"]:
         lines.append("Your birth time is not certain, so houses are counted from your Moon sign.")
-    lines.append("These are the favourable times the astrology texts point to. "
+    lines.append("These are your favourable times. "
                  "Put your full effort in during these months.")
     if first is not None and event in MEANS:
         lines.insert(1, MEANS[event]["en"])

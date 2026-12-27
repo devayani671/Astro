@@ -51,23 +51,51 @@ NOTES = {
     },
 }
 HEADLINE = {
-    "en": {"good": "Yes, this match is advised", "acceptable": "Acceptable, but not the best",
-           "needs_review": "No, this match is not advised", "incomplete": "We cannot say yes or no yet"},
-    "ta": {"good": "ஆம், உங்கள் ஜோடி நன்றாகப் பொருந்துகிறது!", "acceptable": "பொருந்துகிறது, ஆனால் சில குறைகள் உண்டு",
-           "needs_review": "இல்லை, இந்தப் பொருத்தம் சரியாக அமையவில்லை", "incomplete": "இப்போதைக்கு ஆம், இல்லை என்று சொல்ல முடியவில்லை"},
+    "en": {"good": "Most probably a good match", "acceptable": "Acceptable, but not the best",
+           "needs_review": "This match is not favourable", "incomplete": "We cannot say yes or no yet"},
+    "ta": {"good": "பெரும்பாலும் உங்கள் ஜோடி நன்றாகப் பொருந்துகிறது!", "acceptable": "பொருந்துகிறது, ஆனால் சில குறைகள் உண்டு",
+           "needs_review": "இந்தப் பொருத்தம் சரியாக அமையவில்லை", "incomplete": "இப்போதைக்கு ஆம், இல்லை என்று சொல்ல முடியவில்லை"},
 }
 GRADE = {
-    "en": {"best": ("Best match", "This marriage can proceed."),
-           "fair": ("Fair match", "This marriage can proceed."),
-           "acceptable": ("Acceptable match", "This marriage can proceed; keep the checks that do not match in mind."),
-           "not_acceptable": ("Not acceptable", "This marriage should not proceed on these poruthams."),
+    "en": {"best": ("Best match", "The match is very good; the families can go ahead with the talks."),
+           "fair": ("Fair match", "The match is good; the families can go ahead with the talks."),
+           "acceptable": ("Acceptable match", "The families can go ahead with the talks; keep the checks that do not match in mind."),
+           "not_acceptable": ("Not acceptable", "By the astrology texts, this match is not favourable."),
            "unknown": ("Cannot say yet", "We cannot say whether this marriage can proceed.")},
-    "ta": {"best": ("மிகச் சிறந்த பொருத்தம்", "தாராளமாக இந்தத் திருமணத்தைப் பேசி முடிக்கலாம்."),
-           "fair": ("நல்ல பொருத்தம்", "இந்தத் திருமணத்தைப் பேசி முடிக்கலாம்."),
+    "ta": {"best": ("மிகச் சிறந்த பொருத்தம்", "பொருத்தம் மிக நன்றாக இருக்கிறது; இந்தத் திருமணத்தைப் பேசலாம்."),
+           "fair": ("நல்ல பொருத்தம்", "பொருத்தம் நன்றாக இருக்கிறது; இந்தத் திருமணத்தைப் பேசலாம்."),
            "acceptable": ("ஏற்கக்கூடிய பொருத்தம்", "பொருந்தாதவற்றைக் கவனத்தில் வைத்து, இந்தத் திருமணத்தைப் பேசலாம்."),
-           "not_acceptable": ("பொருத்தம் இல்லை", "இந்தப் பொருத்தங்களின்படி, இந்தத் திருமணத்தைத் தொடர வேண்டாம் என்றே சொல்ல வேண்டியிருக்கிறது."),
+           "not_acceptable": ("பொருத்தம் இல்லை", "இந்தப் பொருத்தம் அமையவில்லை என்று ஜோதிட நூல்கள் சொல்கின்றன."),
            "unknown": ("இப்போது சொல்ல முடியாது", "இந்தத் திருமணத்தைத் தொடரலாமா என்று இப்போதைக்குச் சொல்ல முடியவில்லை.")},
 }
+
+
+# why a "not acceptable" grade, put beside the score so a high count does not confuse
+REASON = {
+    "en": {"critical": "{names} {verb} match. {n} of 10 checks match, but {these} {count} most of all, so this match is not favourable.",
+           "sevvai": "Only one of you has Sevvai dosham, so this match is not favourable.",
+           "rahu_ketu": "Only one of you has Rahu-Ketu dosham, so this match is not favourable.",
+           "low": "Only {n} of 10 checks match, so this match is not favourable."},
+    "ta": {"critical": "{n}/10 பொருத்தங்கள் இருந்தாலும், மிக முக்கியமான {names} பொருந்தாததால் இந்தப் பொருத்தம் அமையவில்லை.",
+           "sevvai": "உங்களில் ஒருவருக்கு மட்டும் செவ்வாய் தோஷம் இருப்பதால், இந்தப் பொருத்தம் அமையவில்லை.",
+           "rahu_ketu": "உங்களில் ஒருவருக்கு மட்டும் ராகு-கேது தோஷம் இருப்பதால், இந்தப் பொருத்தம் சரியாக அமையவில்லை.",
+           "low": "10-இல் {n} பொருத்தங்கள் மட்டுமே இருப்பதால், இந்தப் பொருத்தம் அமையவில்லை."},
+}
+
+
+def _reason(result: dict, items: list, lang: str) -> str:
+    bad = [i["short"] for i in items if i["critical"] and i["ok"] is False]
+    t, n = REASON[lang], result["matched"]
+    if bad:
+        two = len(bad) > 1
+        return t["critical"].format(n=n, names=(" and " if lang == "en" else ", ").join(bad),
+                                    verb="do not" if two else "does not", these="these" if two else "this",
+                                    count="count" if two else "counts")
+    if result["sevvai"]["outcome"] in ("bride_only", "groom_only"):
+        return t["sevvai"]
+    if result.get("rahu_ketu", {}).get("outcome") in ("bride_only", "groom_only"):
+        return t["rahu_ketu"]
+    return t["low"].format(n=n)
 
 
 def _grade(verdict: str, matched: int) -> str:
@@ -80,26 +108,72 @@ def _grade(verdict: str, matched: int) -> str:
     return "best" if matched >= 8 else "fair"
 
 
+RAHU_KETU = {
+    "en": {
+        "none": "Neither of you has Rahu-Ketu dosham.",
+        "balanced": "Both of you have Rahu-Ketu dosham, so the two cancel out.",
+        "bride_only": "Only the bride has Rahu-Ketu dosham; this needs attention in the match.",
+        "groom_only": "Only the groom has Rahu-Ketu dosham; this needs attention in the match.",
+        "balanced_other": "One of you has Rahu-Ketu dosham and the other has Sevvai dosham, so the two even out.",
+        "mild": "The Rahu-Ketu dosham here is only mild, not a big concern.",
+        "unclear": "One birth time is not exact enough, so Rahu-Ketu dosham cannot be checked yet.",
+    },
+    "ta": {
+        "none": "உங்கள் இருவருக்கும் ராகு-கேது தோஷம் இல்லை.",
+        "balanced": "உங்கள் இருவருக்கும் ராகு-கேது தோஷம் இருப்பதால், இரண்டும் ஒன்றையொன்று சரிசெய்துவிடும்.",
+        "bride_only": "மணமகளுக்கு மட்டும் ராகு-கேது தோஷம் இருக்கிறது; பொருத்தத்தில் இதைக் கவனிக்க வேண்டும்.",
+        "groom_only": "மணமகனுக்கு மட்டும் ராகு-கேது தோஷம் இருக்கிறது; பொருத்தத்தில் இதைக் கவனிக்க வேண்டும்.",
+        "balanced_other": "ஒருவருக்கு ராகு-கேது தோஷமும் மற்றவருக்குச் செவ்வாய் தோஷமும் இருப்பதால், இரண்டும் சமமாகிவிடும்.",
+        "mild": "ராகு-கேது தோஷம் லேசாகவே இருக்கிறது; பெரிய குறை இல்லை.",
+        "unclear": "ஒருவரின் பிறந்த நேரம் துல்லியமாக இல்லாததால், ராகு-கேது தோஷத்தை இப்போதைக்குச் சொல்ல முடியவில்லை.",
+    },
+}
+RAHU_KETU_PERSON = {
+    "en": {"present": "Has Rahu-Ketu dosham", "reduced": "Mild Rahu-Ketu dosham",
+           "cancelled": "No Rahu-Ketu dosham (exception)", "none": "No Rahu-Ketu dosham",
+           "unclear": "Needs exact birth time"},
+    "ta": {"present": "ராகு-கேது தோஷம் இருக்கிறது", "reduced": "லேசான ராகு-கேது தோஷம்",
+           "cancelled": "ராகு-கேது தோஷம் இல்லை (விதிவிலக்கு)", "none": "ராகு-கேது தோஷம் இல்லை",
+           "unclear": "சரியான பிறந்த நேரம் தேவை"},
+}
+NO_DOSHAM = {"en": "Neither of you has Sevvai dosham or Rahu-Ketu dosham.",
+             "ta": "உங்கள் இருவருக்கும் செவ்வாய் தோஷமோ ராகு-கேது தோஷமோ இல்லை."}
+KALA_SARPA_PERSON = {
+    "en": {"present": "Has Kala Sarpa dosham", "none": "No Kala Sarpa dosham", "unclear": "Needs exact birth time"},
+    "ta": {"present": "கால சர்ப்ப தோஷம் இருக்கிறது", "none": "கால சர்ப்ப தோஷம் இல்லை",
+           "unclear": "சரியான பிறந்த நேரம் தேவை"},
+}
+KALA_SARPA_NOTE = {
+    "en": "Kala Sarpa dosham is not one of the 10 poruthams and does not change the result.",
+    "ta": "கால சர்ப்ப தோஷம் 10 பொருத்தங்களில் சேராது; பொருத்த முடிவை இது மாற்றாது.",
+}
+
 SEVVAI_PERSON = {
-    "en": {"present": "Has Sevvai dosham", "reduced": "Has Sevvai dosham, in a weaker form",
-           "none": "No Sevvai dosham", "unclear": "Cannot be checked fully"},
-    "ta": {"present": "செவ்வாய் தோஷம் இருக்கிறது", "reduced": "செவ்வாய் தோஷம் இருக்கிறது, ஆனால் வீரியம் குறைவு",
-           "none": "செவ்வாய் தோஷம் இல்லை", "unclear": "முழுமையாகப் பார்க்க முடியவில்லை"},
+    "en": {"present": "Has Sevvai dosham", "reduced": "Mild Sevvai dosham",
+           "cancelled": "No Sevvai dosham (exception)", "none": "No Sevvai dosham",
+           "unclear": "Needs exact birth time"},
+    "ta": {"present": "செவ்வாய் தோஷம் இருக்கிறது", "reduced": "லேசான செவ்வாய் தோஷம்",
+           "cancelled": "செவ்வாய் தோஷம் இல்லை (விதிவிலக்கு)", "none": "செவ்வாய் தோஷம் இல்லை",
+           "unclear": "சரியான பிறந்த நேரம் தேவை"},
 }
 SEVVAI_NOTE = {
-    "en": "Dosham can be full or reduced. If a birth time is not exact, this result can change.",
-    "ta": "தோஷம் முழு வீரியத்துடனோ, குறைந்த வீரியத்துடனோ இருக்கலாம். பிறந்த நேரம் உறுதியாகத் தெரியாவிட்டால் இந்த முடிவும் மாறலாம்.",
+    "en": "Each chart is checked with the usual exception rules; a dosham that an exception cancels is shown as no dosham.",
+    "ta": "ஒவ்வொரு ஜாதகத்திலும் விதிவிலக்குகளையும் சேர்த்தே பார்த்திருக்கிறோம்; விதிவிலக்கால் நீங்கும் தோஷம் 'இல்லை' என்றே காட்டப்படுகிறது.",
 }
 SUMMARY = {
     "en": {"critical_ok": "Rajju and Vedha, the two most important checks, are fine.",
            "critical_bad": "{names} do not match, and these are the two most important checks.",
            "critical_unknown": "Rajju and Vedha, the two most important checks, cannot be checked yet.",
            "others_bad": "{names} do not match.", "others_ok": "All the other checks match.",
+           "others_unknown": "{names} cannot be checked until the exact birth time is given.",
+           "rest_ok": "The rest match.",
            "join": " and "},
     "ta": {"critical_ok": "மிக முக்கியமான ரஜ்ஜுவும் வேதையும் உங்கள் இருவருக்கும் நன்றாகப் பொருந்துகின்றன.",
            "critical_bad": "மிக முக்கியமான பொருத்தமான {names} பொருந்தவில்லை.",
            "critical_unknown": "மிக முக்கியமான ரஜ்ஜு, வேதையை இப்போதைக்குப் பார்க்க முடியவில்லை.",
            "others_bad": "{names} பொருந்தவில்லை.", "others_ok": "மற்ற எல்லாப் பொருத்தங்களும் பொருந்துகின்றன.",
+           "others_unknown": "{names} — இவற்றைச் சரியான பிறந்த நேரம் கொடுத்தால்தான் பார்க்க முடியும்.",
+           "rest_ok": "மீதமுள்ளவை பொருந்துகின்றன.",
            "join": ", "},
 }
 
@@ -134,7 +208,7 @@ TEXT = {
                           "The groom's star is number {count} counted from the bride's, 13 or less away."),
         "yoni": ("Natural and physical harmony.",
                  "The bride's star animal is the {bride} and the groom's is the {groom}; they are not enemies.",
-                 "The bride's star animal is the {bride} and the groom's is the {groom}; these are traditional enemies."),
+                 "The bride's star animal is the {bride} and the groom's is the {groom}; these two animals are enemies."),
         "rasi": ("Harmony of the families and the line of descent.",
                  "Counting from the bride's Moon sign to the groom's gives {count}, in the good range (7 to 12, except 8).",
                  "Counting from the bride's Moon sign to the groom's gives {count}, which is outside the good range (7 to 12, except 8)."),
@@ -146,10 +220,10 @@ TEXT = {
                   "{bride} and {groom}: neither sign holds sway over the other."),
         "rajju": ("The most serious check: it looks at a long married life.",
                   "The bride's star is in the {bride} rajju and the groom's in the {groom} rajju: different, which is good.",
-                  "Both stars fall in the {bride} rajju, which tradition treats as a serious concern."),
+                  "Both stars fall in the {bride} rajju, a serious concern in matching."),
         "vedha": ("Stars that are said to afflict each other.",
                   "The two stars are not an afflicting pair.",
-                  "The two stars are an afflicting pair, which tradition treats as a serious concern."),
+                  "The two stars are an afflicting pair, which needs real care."),
         "unknown": "Cannot be checked yet: one birth time is too uncertain to fix the Moon's {what}. Enter an exact time to complete this.",
     },
     "ta": {
@@ -167,7 +241,7 @@ TEXT = {
                           "மணமகள் நட்சத்திரத்திலிருந்து எண்ணினால் மணமகன் நட்சத்திரம் {count}-ஆவது; 13 அல்லது அதற்குக் குறைவு."),
         "yoni": ("இருவருக்கும் இடையிலான இயல்பான, தாம்பத்திய இணக்கம்.",
                  "மணமகள் நட்சத்திரத்தின் யோனி {bride}, மணமகனுடையது {groom} — இவை ஒன்றுக்கொன்று பகை அல்ல.",
-                 "மணமகள் நட்சத்திரத்தின் யோனி {bride}, மணமகனுடையது {groom} — மரபுப்படி இவை ஒன்றுக்கொன்று பகை."),
+                 "மணமகள் நட்சத்திரத்தின் யோனி {bride}, மணமகனுடையது {groom} — இவை ஒன்றுக்கொன்று பகை."),
         "rasi": ("இரு குடும்பங்களும் ஒத்துப்போகுமா, வம்சம் தழைக்குமா என்பது.",
                  "மணமகள் ராசியிலிருந்து மணமகன் ராசி வரை எண்ணினால் {count}; இது நல்ல வரம்பில் (7 முதல் 12, 8 தவிர) உள்ளது.",
                  "மணமகள் ராசியிலிருந்து மணமகன் ராசி வரை எண்ணினால் {count}; இது நல்ல வரம்புக்கு (7 முதல் 12, 8 தவிர) வெளியே உள்ளது."),
@@ -175,14 +249,14 @@ TEXT = {
                           "ராசி அதிபதிகள் {bride}, {groom} — ஒரே கிரகம், அல்லது ஒருவருக்கொருவர் பகை இல்லை.",
                           "ராசி அதிபதிகள் {bride}, {groom} — இவர்கள் ஒருவருக்கொருவர் பகை."),
         "vasya": ("இருவருக்கும் இடையே ஈர்ப்பும் அன்பும் இருக்குமா என்பது.",
-                  "{bride}, {groom} — ஒரு ராசி மற்றதை வசப்படுத்தும்; ஈர்ப்பு நன்றாக இருக்கும்.",
+                  "{bride}, {groom} — ஒரு ராசி மற்றதை வசப்படுத்தும்; பெரும்பாலும் ஈர்ப்பு நன்றாக இருக்கும்.",
                   "{bride}, {groom} — இந்த இரு ராசிகளுக்கும் இடையே வசியம் இல்லை."),
         "rajju": ("பொருத்தங்களிலேயே மிக முக்கியமானது: திருமண வாழ்க்கை நீண்டு நிலைக்குமா என்பதைப் பார்ப்பது.",
                   "மணமகள் நட்சத்திரம் {bride} ரஜ்ஜு, மணமகன் நட்சத்திரம் {groom} ரஜ்ஜு — இரண்டும் வேறு வேறு. இது நல்லது.",
-                  "இருவரின் நட்சத்திரங்களும் ஒரே {bride} ரஜ்ஜுவில் இருக்கின்றன. மரபுப்படி இதை மிகவும் கவனமாகப் பார்க்க வேண்டும்."),
+                  "இருவரின் நட்சத்திரங்களும் ஒரே {bride} ரஜ்ஜுவில் இருக்கின்றன. இது மிகவும் கவனிக்க வேண்டிய குறை."),
         "vedha": ("இருவரின் நட்சத்திரங்களும் ஒன்றையொன்று பாதிக்கும் ஜோடியா என்பது.",
                   "உங்கள் இருவரின் நட்சத்திரங்களும் ஒன்றையொன்று பாதிக்கும் ஜோடி அல்ல.",
-                  "உங்கள் இருவரின் நட்சத்திரங்களும் ஒன்றையொன்று பாதிக்கும் (வேதை) ஜோடி. மரபுப்படி இதை மிகவும் கவனமாகப் பார்க்க வேண்டும்."),
+                  "உங்கள் இருவரின் நட்சத்திரங்களும் ஒன்றையொன்று பாதிக்கும் (வேதை) ஜோடி. இதைக் கவனமாகப் பார்க்க வேண்டும்."),
         "unknown": "இப்போதைக்குப் பார்க்க முடியவில்லை: ஒருவரின் பிறந்த நேரம் தெளிவாக இல்லாததால், அவரது {what} உறுதியாகத் தெரியவில்லை. சரியான நேரத்தைக் கொடுத்தால் பார்த்துவிடலாம்.",
     },
 }
@@ -193,35 +267,37 @@ NEEDS = {"dina": "star", "gana": "star", "mahendra": "star", "stree_deergha": "s
 
 VERDICT = {
     "en": {
-        "good": ("Advised: good match", "{n} of 10 Poruthams match, and the two most important ones, Rajju and Vedha, are fine."),
+        "good": ("Good match: the families can talk", "{n} of 10 Poruthams match, and the two most important ones, Rajju and Vedha, are fine."),
         "acceptable": ("Acceptable: can go ahead, but check the misses", "{n} of 10 Poruthams match, and Rajju and Vedha are fine. Many families accept this."),
-        "needs_review": ("Not advised on these poruthams", "{n} of 10 Poruthams match. Either too few match, or one of the two most important ones (Rajju or Vedha) does not. On these poruthams, we do not advise this marriage."),
+        "needs_review": ("Not advised on these poruthams", "{n} of 10 Poruthams match. Either too few match, or one of the two most important ones (Rajju or Vedha) does not. By the astrology texts, this match is not favourable."),
         "incomplete": ("Cannot say yet", "{n} of 10 Poruthams match so far. The rest cannot be checked because one birth time is not exact enough to know the Moon's star or sign. Enter the exact birth time to finish."),
     },
     "ta": {
-        "good": ("நல்ல பொருத்தம் — தாராளமாகப் பேசலாம்", "10 பொருத்தங்களில் {n} உங்கள் இருவருக்கும் பொருந்துகின்றன. மிக முக்கியமான ரஜ்ஜுவும் வேதையும் சரியாக இருக்கின்றன."),
+        "good": ("நல்ல பொருத்தம் — பேசலாம்", "10 பொருத்தங்களில் {n} உங்கள் இருவருக்கும் பொருந்துகின்றன. மிக முக்கியமான ரஜ்ஜுவும் வேதையும் சரியாக இருக்கின்றன."),
         "acceptable": ("ஏற்கலாம் — சில குறைகளைப் பாருங்கள்", "10 பொருத்தங்களில் {n} உங்கள் இருவருக்கும் பொருந்துகின்றன; ரஜ்ஜுவும் வேதையும் சரியாக இருக்கின்றன. பல குடும்பங்கள் இப்படிப்பட்ட பொருத்தத்தை ஏற்றுக்கொள்வார்கள்."),
-        "needs_review": ("இந்தப் பொருத்தங்களின்படி சரியாக அமையவில்லை", "10 பொருத்தங்களில் {n} மட்டுமே பொருந்துகின்றன. போதுமான பொருத்தங்கள் இல்லை, அல்லது மிக முக்கியமான ரஜ்ஜு, வேதையில் ஒன்று பொருந்தவில்லை. நேர்மையாகச் சொன்னால், இந்தப் பொருத்தங்களின்படி இந்தத் திருமணத்தைப் பரிந்துரைக்க முடியாது."),
+        "needs_review": ("இந்தப் பொருத்தங்களின்படி சரியாக அமையவில்லை", "10 பொருத்தங்களில் {n} மட்டுமே பொருந்துகின்றன. போதுமான பொருத்தங்கள் இல்லை, அல்லது மிக முக்கியமான ரஜ்ஜு, வேதையில் ஒன்று பொருந்தவில்லை. அதனால் இந்தப் பொருத்தம் அமையவில்லை என்று ஜோதிட நூல்கள் சொல்கின்றன."),
         "incomplete": ("இப்போது சொல்ல முடியாது", "இதுவரை பார்த்ததில் 10 பொருத்தங்களில் {n} பொருந்துகின்றன. மீதியைப் பார்க்க முடியவில்லை — ஒருவரின் பிறந்த நேரம் அவரது நட்சத்திரத்தையோ ராசியையோ உறுதியாகச் சொல்லுமளவுக்குத் துல்லியமாக இல்லை. சரியான நேரத்தைக் கொடுத்தால் முழுமையாகப் பார்த்துவிடலாம்."),
     },
 }
 
 SEVVAI = {
     "en": {
-        "none": "Neither chart has Sevvai dosham.",
-        "balanced": "Both charts have Sevvai dosham (full or reduced). Tradition says the two balance each other.",
-        "bride_only": "Only the bride's chart has Sevvai dosham. Tradition treats this as a real concern in marriage matching.",
-        "groom_only": "Only the groom's chart has Sevvai dosham. Tradition treats this as a real concern in marriage matching.",
-        "mild": "Sevvai dosham appears only in a weaker form, so it is a small concern.",
-        "unclear": "Cannot say yet: one birth time is not exact enough to check Sevvai dosham fully.",
+        "none": "Neither of you has Sevvai dosham.",
+        "balanced": "Both of you have Sevvai dosham, so one balances the other. No worry on this point.",
+        "bride_only": "Only the bride has Sevvai dosham. In marriage matching this is a real concern.",
+        "groom_only": "Only the groom has Sevvai dosham. In marriage matching this is a real concern.",
+        "balanced_other": "One of you has Sevvai dosham and the other has Rahu-Ketu dosham, so the two even out.",
+        "mild": "There is only a mild Sevvai dosham, a small point.",
+        "unclear": "One birth time is not exact enough, so Sevvai dosham cannot be checked fully yet.",
     },
     "ta": {
-        "none": "இரு ஜாதகங்களிலும் செவ்வாய் தோஷம் இல்லை.",
-        "balanced": "இருவர் ஜாதகத்திலும் செவ்வாய் தோஷம் இருக்கிறது. நல்ல செய்தி — மரபுப்படி தோஷத்துக்குத் தோஷம் சமமாகி, ஒன்றையொன்று சரிசெய்துவிடும்.",
-        "bride_only": "மணமகள் ஜாதகத்தில் மட்டும் செவ்வாய் தோஷம் இருக்கிறது. திருமணப் பொருத்தத்தில் மரபு இதை முக்கியமான குறையாகப் பார்க்கிறது.",
-        "groom_only": "மணமகன் ஜாதகத்தில் மட்டும் செவ்வாய் தோஷம் இருக்கிறது. திருமணப் பொருத்தத்தில் மரபு இதை முக்கியமான குறையாகப் பார்க்கிறது.",
-        "mild": "செவ்வாய் தோஷம் இருந்தாலும் அதன் வீரியம் குறைவு; அதனால் பெரிதாகக் கவலைப்பட வேண்டாம்.",
-        "unclear": "இப்போதைக்குச் சொல்ல முடியவில்லை: ஒருவரின் பிறந்த நேரம் துல்லியமாக இல்லாததால், செவ்வாய் தோஷத்தை முழுமையாகப் பார்க்க முடியவில்லை.",
+        "none": "உங்கள் இருவருக்கும் செவ்வாய் தோஷம் இல்லை.",
+        "balanced": "உங்கள் இருவருக்கும் செவ்வாய் தோஷம் இருக்கிறது; தோஷத்துக்குத் தோஷம் சமமாகிவிடும். இந்த விஷயத்தில் கவலை வேண்டாம்.",
+        "bride_only": "மணமகளுக்கு மட்டும் செவ்வாய் தோஷம் இருக்கிறது. திருமணப் பொருத்தத்தில் இது ஒரு முக்கியமான குறை.",
+        "groom_only": "மணமகனுக்கு மட்டும் செவ்வாய் தோஷம் இருக்கிறது. திருமணப் பொருத்தத்தில் இது ஒரு முக்கியமான குறை.",
+        "balanced_other": "ஒருவருக்குச் செவ்வாய் தோஷமும் மற்றவருக்கு ராகு-கேது தோஷமும் இருப்பதால், இரண்டும் சமமாகிவிடும்.",
+        "mild": "லேசான செவ்வாய் தோஷம் மட்டுமே இருக்கிறது; பெரிதாகக் கவலைப்பட வேண்டாம்.",
+        "unclear": "ஒருவரின் பிறந்த நேரம் துல்லியமாக இல்லாததால், செவ்வாய் தோஷத்தை இப்போதைக்கு முழுமையாகப் பார்க்க முடியவில்லை.",
     },
 }
 STATUS = {
@@ -266,7 +342,7 @@ def _person(role: str, p: dict, name: str, lang: str) -> dict:
             "star_certain": p["star"] is not None, "sign_certain": p["sign"] is not None}
 
 
-def _summary(items: list, sevvai_text: str, lang: str) -> str:
+def _summary(items: list, sevvai_text: str, lang: str, rahu_ketu_text: str = "") -> str:
     """Two or three plain sentences: the two key checks, what missed, Sevvai, and who decides."""
     t = SUMMARY[lang]
     by = {i["key"]: i for i in items}
@@ -277,10 +353,22 @@ def _summary(items: list, sevvai_text: str, lang: str) -> str:
         parts = [t["critical_ok"]]
     else:
         parts = [t["critical_bad"].format(names=t["join"].join(c["short"] for c in critical if not c["ok"]))]
-    others = [i["short"] for i in items if i["ok"] is False and not i["critical"]]
-    listed = (", ".join(others[:-1]) + t["join"] + others[-1]) if len(others) > 1 and lang == "en" else ", ".join(others)
-    parts.append(t["others_bad"].format(names=listed) if others else t["others_ok"])
+    def listed(names):
+        return (", ".join(names[:-1]) + t["join"] + names[-1]) if len(names) > 1 and lang == "en" else ", ".join(names)
+    rest = [i for i in items if not i["critical"]]
+    others = [i["short"] for i in rest if i["ok"] is False]
+    unknown = [i["short"] for i in rest if i["ok"] is None]
+    if others:
+        parts.append(t["others_bad"].format(names=listed(others)))
+    if unknown:
+        parts.append(t["others_unknown"].format(names=listed(unknown)))
+    if not others and not unknown:
+        parts.append(t["others_ok"])
+    elif any(i["ok"] for i in rest):
+        parts.append(t["rest_ok"])
     parts.append(sevvai_text)
+    if rahu_ketu_text and rahu_ketu_text != sevvai_text:
+        parts.append(rahu_ketu_text)
     return " ".join(parts)
 
 
@@ -301,6 +389,8 @@ def render(result: dict, names: dict, lang: str) -> dict:
                       "note": note, "critical": key in CRITICAL})
     label, text = VERDICT[lang][result["verdict"]]
     sev = result["sevvai"]
+    rk = result.get("rahu_ketu") or {"outcome": "none", "bride": "none", "groom": "none"}
+    ks = result.get("kala_sarpa") or {"bride": "none", "groom": "none"}
     return {
         "people": [_person("bride", result["bride"], names.get("bride", ""), lang),
                    _person("groom", result["groom"], names.get("groom", ""), lang)],
@@ -308,12 +398,23 @@ def render(result: dict, names: dict, lang: str) -> dict:
                     "text": text.format(n=result["matched"])},
         "matched": result["matched"], "unknown": result["unknown"],
         "grade": {"key": (g := _grade(result["verdict"], result["matched"])),
-                  "label": GRADE[lang][g][0], "proceed": GRADE[lang][g][1]},
+                  "label": GRADE[lang][g][0],
+                  "proceed": _reason(result, items, lang) if g == "not_acceptable" else GRADE[lang][g][1]},
         "items": items,
         "headline": HEADLINE[lang][result["verdict"]],
-        "summary": _summary(items, SEVVAI[lang][sev["outcome"]], lang),
+        "summary": (_summary(items, NO_DOSHAM[lang], lang) if sev["outcome"] == rk["outcome"] == "none"
+                    else _summary(items, SEVVAI[lang][sev["outcome"]], lang,
+                                  "" if rk["outcome"] == "balanced_other" else RAHU_KETU[lang][rk["outcome"]])),
         "sevvai": {"outcome": sev["outcome"], "text": SEVVAI[lang][sev["outcome"]],
                    "bride": SEVVAI_PERSON[lang][sev["bride"]], "groom": SEVVAI_PERSON[lang][sev["groom"]],
-                   "note": SEVVAI_NOTE[lang]},
+                   "note": SEVVAI_NOTE[lang], "shown": sev["outcome"] != "none"},
+        "rahu_ketu": {"outcome": rk["outcome"], "text": RAHU_KETU[lang][rk["outcome"]],
+                      "bride": RAHU_KETU_PERSON[lang][rk["bride"]], "groom": RAHU_KETU_PERSON[lang][rk["groom"]],
+                      "note": SEVVAI_NOTE[lang], "shown": rk["outcome"] != "none"},
+        "kala_sarpa": {"bride": KALA_SARPA_PERSON[lang][ks["bride"]], "groom": KALA_SARPA_PERSON[lang][ks["groom"]],
+                       "any": "present" in (ks["bride"], ks["groom"]), "note": KALA_SARPA_NOTE[lang],
+                       "shown": ks["bride"] != "none" or ks["groom"] != "none"},
+        "no_dosham": NO_DOSHAM[lang] if (sev["outcome"] == rk["outcome"] == "none"
+                                         and ks["bride"] == ks["groom"] == "none") else "",
         "status": STATUS[lang],
     }

@@ -24,6 +24,28 @@
   panel.setAttribute("aria-modal", "false");
   document.body.append(dock, panel);
 
+  /* phones: the round button must not sit on another button, link or field. When one is under
+     it after a scroll, it slides to the edge (a small tab stays to tap), and back when clear. */
+  const TAPPABLE = "a, button, input, select, textarea, label, summary, [role=button]";
+  function stepAside() {
+    if (dock.hidden || innerWidth > 600) { dock.classList.remove("sg-tuck"); return; }
+    dock.style.visibility = "hidden";                 // look at what is underneath
+    const was = dock.classList.contains("sg-tuck");
+    dock.style.transition = "none"; dock.classList.remove("sg-tuck");   // measure where it sits when not tucked
+    const r = open.getBoundingClientRect();
+    dock.classList.toggle("sg-tuck", was); void dock.offsetWidth; dock.style.transition = "";
+    const under = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + r.height / 2], [r.right - 4, r.top + r.height / 2], [r.left + 6, r.top + 6], [r.right - 6, r.bottom - 6]]
+      .some(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest(TAPPABLE); });
+    dock.style.visibility = "";
+    dock.classList.toggle("sg-tuck", under);
+  }
+  let settle = 0;
+  addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(stepAside, 120); }, { passive: true });
+  addEventListener("resize", stepAside);
+  addEventListener("hashchange", () => setTimeout(stepAside, 400));
+  setTimeout(stepAside, 800);
+  open.addEventListener("focus", () => dock.classList.remove("sg-tuck"));
+
   function label() {
     open.querySelector("span").textContent = tx("கருத்து சொல்லுங்கள்", "Suggestions");
     open.setAttribute("aria-label", tx("உங்கள் கருத்தைச் சொல்லுங்கள்", "Share a suggestion"));
@@ -52,7 +74,7 @@
       try {
         const r = window.ajFeedback ? await window.ajFeedback({ kind: "suggestion", text })
           : await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ kind: "suggestion", text, page: location.hash.slice(1) || "home" }) });
+              body: JSON.stringify({ kind: "suggestion", text, page: here().slice(1) || "home" }) });
         ok = r.ok;
       } catch { ok = false; }
       if (ok) {

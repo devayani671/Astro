@@ -1,20 +1,24 @@
 # Render "Blueprint": tells Render how to build and start the site.
-# Free plan: the site sleeps after about 15 minutes with no visitors and
-# wakes on the next visit (30-60 seconds). Change plan to "starter" to keep it awake.
+# Free plan: the site sleeps after about 15 minutes with no visitors. A free
+# UptimeRobot check opens /healthz every 5 minutes so it stays awake (README.md).
 services:
   - type: web
     name: astroveda
     runtime: python
     plan: free
     region: singapore          # closest to India; other choices: oregon, frankfurt, ohio, virginia
-    buildCommand: pip install -r requirements.txt
+    # the second step builds the small town index (places_index.tsv), so the site needs far less memory
+    buildCommand: pip install -r requirements.txt && python -m places
     # --proxy-headers: Render sits in front of the site, so read the visitor's real address from it
     startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
-    healthCheckPath: /
+    healthCheckPath: /healthz
     autoDeploy: true            # redeploys whenever you push to the main branch
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
+      # The site's own address, used in the links search engines and share previews read.
+      - key: SITE_URL
+        value: https://astrojothidam.in/
       # Password for /admin. Render asks you for it when you set up the site; the
       # value is kept on Render only, never in this file or on GitHub.
       - key: ADMIN_KEY
@@ -22,13 +26,10 @@ services:
       # Shown on the privacy page as the contact for privacy requests (optional).
       - key: CONTACT_EMAIL
         sync: false
-      # Where visits, feedback and saved details are kept. On the free plan this file is
-      # wiped at every deploy (and /admin shows a red warning). To keep it: change plan to
-      # "starter" (paid) and uncomment the disk below; the database then lives on the disk
-      # and survives deploys. Until then, use "everything (zip)" on /admin before each push.
-      - key: INSIGHTS_DB
-        value: /var/data/insights.db
-    # disk:
-    #   name: insights
-    #   mountPath: /var/data
-    #   sizeGB: 1
+      # Where visits, feedback and saved details are kept: a free Turso database (hosted
+      # SQLite), so they survive restarts, sleeps and deploys. Render asks for both values
+      # when you set up the site; see "Deploying" in README.md for how to get them.
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false

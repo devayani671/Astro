@@ -206,15 +206,15 @@
           "money"
         ],
         "en": "You may feel tired and short-tempered, money goes out, and journeys feel heavy.",
-        "ta": "உடம்பில் சோர்வும் மனதில் எரிச்சலும் இருக்கும். செலவுகள் கூடும்; பயணங்களும் உங்களைக் களைப்படையச் செய்யும்.",
+        "ta": "பெரும்பாலும் உடம்பில் சோர்வும் மனதில் எரிச்சலும் இருக்கும். பெரும்பாலும் செலவுகள் கூடும்; பயணங்களும் உங்களைக் களைப்படையச் செய்யும்.",
         "by_area": {
           "health": {
             "en": "You may feel tired and short-tempered; rest well.",
-            "ta": "உடம்பு சோர்வாகவும் மனம் எரிச்சலாகவும் இருக்கும். போதுமான ஓய்வு எடுத்துக்கொள்ளுங்கள்."
+            "ta": "பெரும்பாலும் உடம்பு சோர்வாகவும் மனம் எரிச்சலாகவும் இருக்கும். போதுமான ஓய்வு எடுத்துக்கொள்ளுங்கள்."
           },
           "money": {
-            "en": "Money goes out faster than usual, and journeys cost more.",
-            "ta": "வழக்கத்தைவிடச் செலவு கூடும்; பயணங்களுக்கும் அதிகம் செலவாகும்."
+            "en": "Most probably, money goes out faster than usual, and journeys cost more.",
+            "ta": "பெரும்பாலும் வழக்கத்தைவிடச் செலவு கூடும்; பயணங்களுக்கும் அதிகம் செலவாகும்."
           }
         }
       },
@@ -232,19 +232,19 @@
           "health"
         ],
         "en": "A new position, more money and good health are likely, and you will get the better of rivals.",
-        "ta": "புதிய பதவி, பணவரவு, நல்ல உடல்நலம் — எல்லாமே உங்களுக்குக் கிடைக்கும். போட்டியாளர்களையும் நீங்கள் வென்றுவிடுவீர்கள்.",
+        "ta": "பெரும்பாலும் புதிய பதவி, பணவரவு, நல்ல உடல்நலம் — எல்லாமே உங்களுக்குக் கிடைக்கும். பெரும்பாலும் போட்டியாளர்களையும் நீங்கள் வென்றுவிடுவீர்கள்.",
         "by_area": {
           "work": {
             "en": "A new position is likely and you get the better of rivals.",
-            "ta": "உங்களுக்குப் புதிய பதவி கிடைக்க வாய்ப்பு உண்டு; போட்டியாளர்களையும் வெல்வீர்கள்."
+            "ta": "உங்களுக்குப் புதிய பதவி கிடைக்க வாய்ப்பு உண்டு; பெரும்பாலும் போட்டியாளர்களையும் வெல்வீர்கள்."
           },
           "money": {
-            "en": "Money comes in.",
-            "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+            "en": "Most probably, money comes in.",
+            "ta": "பெரும்பாலும் உங்களுக்குப் பணவரவு இருக்கும்."
           },
           "health": {
-            "en": "Health is good.",
-            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+            "en": "Most probably, health is good.",
+            "ta": "பெரும்பாலும் உங்கள் உடல்நலம் நன்றாக இருக்கும்."
           }
         }
       },
@@ -278,16 +278,16 @@
           "health",
           "work"
         ],
-        "en": "Illness and rivals move away, and your worries ease.",
-        "ta": "நோயும் எதிரிகளும் உங்களை விட்டு விலகுவார்கள்; கவலைகள் குறையும்.",
+        "en": "Most probably, rivals move away, your health improves and your worries ease.",
+        "ta": "பெரும்பாலும் எதிரிகள் உங்களை விட்டு விலகுவார்கள்; உடல்நலம் மேம்படும்; கவலைகள் குறையும்.",
         "by_area": {
           "health": {
-            "en": "Illness eases and worries lift.",
-            "ta": "நோய் விலகும்; மனக் கவலைகளும் குறையும்."
+            "en": "Most probably, health improves and worries lift.",
+            "ta": "பெரும்பாலும் உடல்நலம் மேம்படும்; மனக் கவலைகளும் குறையும்."
           },
           "work": {
-            "en": "Rivals at work back off.",
-            "ta": "வேலையில் உங்களுடன் போட்டியிடுபவர்கள் பின்வாங்குவார்கள்."
+            "en": "Most probably, rivals at work back off.",
+            "ta": "பெரும்பாலும் வேலையில் உங்களுடன் போட்டியிடுபவர்கள் பின்வாங்குவார்கள்."
           }
         }
       },
@@ -297,11 +297,11 @@
           "family"
         ],
         "en": "Travel can be tiring, the stomach may give trouble, and you may face some disrespect.",
-        "ta": "பயணங்கள் உங்களைக் களைப்படையச் செய்யும். வயிற்றுக் கோளாறு வரலாம்; சிலர் உங்களை மதிக்காமலும் போகலாம்.",
+        "ta": "பெரும்பாலும் பயணங்கள் உங்களைக் களைப்படையச் செய்யும். வயிற்றுக் கோளாறு வரலாம்; சிலர் உங்களை மதிக்காமலும் போகலாம்.",
         "by_area": {
           "health": {
             "en": "Travel can tire you, and the stomach may give trouble.",
-            "ta": "பயணங்கள் உங்களைக் களைப்படையச் செய்யும்; வயிற்றுக் கோளாறும் வரலாம்."
+            "ta": "பெரும்பாலும் பயணங்கள் உங்களைக் களைப்படையச் செய்யும்; வயிற்றுக் கோளாறும் வரலாம்."
           },
           "family": {
             "en": "Some disrespect, or friction with your spouse, is possible.",
@@ -346,7 +346,7 @@
           },
           "work": {
             "en": "Setbacks may slow you down and lower your spirits.",
-            "ta": "தடைகளால் உங்கள் வேலைகள் தாமதமாகலாம்; மனமும் சோர்வாக இருக்கும்."
+            "ta": "தடைகளால் உங்கள் வேலைகள் தாமதமாகலாம்; பெரும்பாலும் மனமும் சோர்வாக இருக்கும்."
           }
         }
       },
@@ -354,8 +354,8 @@
         "areas": [
           "work"
         ],
-        "en": "A big task you have taken up gets completed successfully.",
-        "ta": "நீங்கள் கையில் எடுத்த பெரிய காரியம் வெற்றிகரமாக முடியும்."
+        "en": "Most probably, a big task you have taken up gets completed successfully.",
+        "ta": "பெரும்பாலும் நீங்கள் கையில் எடுத்த பெரிய காரியம் வெற்றிகரமாக முடியும்."
       },
       "11": {
         "areas": [
@@ -364,19 +364,19 @@
           "health"
         ],
         "en": "A new position, honour, more money and good health are likely.",
-        "ta": "புதிய பதவி, கௌரவம், பணவரவு, நல்ல உடல்நலம் — இவை உங்களைத் தேடி வரும்.",
+        "ta": "பெரும்பாலும் புதிய பதவி, கௌரவம், பணவரவு, நல்ல உடல்நலம் — இவை உங்களைத் தேடி வரும்.",
         "by_area": {
           "work": {
             "en": "A new position or honour is likely.",
-            "ta": "உங்களுக்குப் புதிய பதவி அல்லது கௌரவம் கிடைக்கும்."
+            "ta": "பெரும்பாலும் உங்களுக்குப் புதிய பதவி அல்லது கௌரவம் கிடைக்கும்."
           },
           "money": {
-            "en": "Money comes in well.",
-            "ta": "உங்கள் பணவரவு நன்றாக இருக்கும்."
+            "en": "Most probably, money comes in well.",
+            "ta": "பெரும்பாலும் உங்கள் பணவரவு நன்றாக இருக்கும்."
           },
           "health": {
-            "en": "Health is good.",
-            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+            "en": "Most probably, health is good.",
+            "ta": "பெரும்பாலும் உங்கள் உடல்நலம் நன்றாக இருக்கும்."
           }
         }
       },
@@ -387,11 +387,11 @@
           "family"
         ],
         "en": "Expenses rise; there may be sorrow, falling out with friends, and fever.",
-        "ta": "செலவுகள் கூடும். மன வருத்தம், நண்பர்களுடன் மனஸ்தாபம், காய்ச்சல் போன்றவை வரலாம்.",
+        "ta": "பெரும்பாலும் செலவுகள் கூடும். மன வருத்தம், நண்பர்களுடன் மனஸ்தாபம், காய்ச்சல் போன்றவை வரலாம்.",
         "by_area": {
           "money": {
-            "en": "Expenses rise.",
-            "ta": "உங்கள் செலவுகள் கூடும்."
+            "en": "Most probably, expenses rise.",
+            "ta": "பெரும்பாலும் உங்கள் செலவுகள் கூடும்."
           },
           "health": {
             "en": "Fever is possible; take care.",
@@ -411,16 +411,16 @@
           "money",
           "family"
         ],
-        "en": "Luck is with you and comforts come easily.",
-        "ta": "அதிர்ஷ்டம் உங்கள் பக்கம் இருக்கும்; வசதிகள் எளிதாகக் கிடைக்கும்.",
+        "en": "Most probably, luck is with you and comforts come easily.",
+        "ta": "பெரும்பாலும் அதிர்ஷ்டம் உங்கள் பக்கம் இருக்கும்; வசதிகள் எளிதாகக் கிடைக்கும்.",
         "by_area": {
           "money": {
-            "en": "Luck is with you in money matters.",
-            "ta": "பண விஷயத்தில் அதிர்ஷ்டம் உங்களுக்குத் துணை நிற்கும்."
+            "en": "Most probably, luck is with you in money matters.",
+            "ta": "பெரும்பாலும் பண விஷயத்தில் அதிர்ஷ்டம் உங்களுக்குத் துணை நிற்கும்."
           },
           "family": {
-            "en": "Home comforts come easily.",
-            "ta": "வீட்டில் உங்களுக்கு வேண்டிய வசதிகள் எளிதாகக் கிடைக்கும்."
+            "en": "Most probably, home comforts come easily.",
+            "ta": "பெரும்பாலும் வீட்டில் உங்களுக்கு வேண்டிய வசதிகள் எளிதாகக் கிடைக்கும்."
           }
         }
       },
@@ -428,22 +428,22 @@
         "areas": [
           "money"
         ],
-        "en": "Money slips away and small obstacles come up.",
-        "ta": "பணம் கரையலாம்; சின்னச் சின்னத் தடைகளும் வரும்."
+        "en": "Most probably, money slips away and small obstacles come up.",
+        "ta": "பணம் கரையலாம்; பெரும்பாலும் சின்னச் சின்னத் தடைகளும் வரும்."
       },
       "3": {
         "areas": [
           "work"
         ],
-        "en": "What you attempt succeeds.",
-        "ta": "நீங்கள் எடுக்கும் முயற்சிகள் வெற்றி பெறும்."
+        "en": "Most probably, what you attempt succeeds.",
+        "ta": "பெரும்பாலும் நீங்கள் எடுக்கும் முயற்சிகள் வெற்றி பெறும்."
       },
       "4": {
         "areas": [
           "family"
         ],
         "en": "You may feel uneasy and find it hard to trust others.",
-        "ta": "மனதில் ஒருவித பயம் இருக்கும்; மற்றவர்களை நம்புவது கடினமாகத் தோன்றும்."
+        "ta": "பெரும்பாலும் மனதில் ஒருவித பயம் இருக்கும்; மற்றவர்களை நம்புவது கடினமாகத் தோன்றும்."
       },
       "5": {
         "areas": [
@@ -456,15 +456,15 @@
         "areas": [
           "health"
         ],
-        "en": "You get relief from illness.",
-        "ta": "உடல்நலக் குறைவிலிருந்து உங்களுக்கு நிவாரணம் கிடைக்கும்."
+        "en": "Most probably, your health improves.",
+        "ta": "பெரும்பாலும் உடல்நலம் மேம்படும்."
       },
       "7": {
         "areas": [
           "family"
         ],
         "en": "You can expect happiness and pleasant company.",
-        "ta": "மனம் மகிழ்ச்சியாக இருக்கும்; இனிமையான மனிதர்களுடன் நேரம் செலவிடுவீர்கள்."
+        "ta": "பெரும்பாலும் மனம் மகிழ்ச்சியாக இருக்கும்; இனிமையான மனிதர்களுடன் நேரம் செலவிடுவீர்கள்."
       },
       "8": {
         "areas": [
@@ -504,8 +504,8 @@
         "areas": [
           "work"
         ],
-        "en": "Your wishes get fulfilled.",
-        "ta": "நீங்கள் விரும்பியவை நிறைவேறும்."
+        "en": "Most probably, your wishes get fulfilled.",
+        "ta": "பெரும்பாலும் நீங்கள் விரும்பியவை நிறைவேறும்."
       },
       "11": {
         "areas": [
@@ -513,15 +513,15 @@
           "family"
         ],
         "en": "You can expect joy and gains.",
-        "ta": "மகிழ்ச்சியும் லாபமும் உங்களைத் தேடி வரும்.",
+        "ta": "பெரும்பாலும் மகிழ்ச்சியும் லாபமும் உங்களைத் தேடி வரும்.",
         "by_area": {
           "money": {
-            "en": "Gains come your way.",
-            "ta": "உங்களுக்கு லாபம் கிடைக்கும்."
+            "en": "Most probably, gains come your way.",
+            "ta": "பெரும்பாலும் உங்களுக்கு லாபம் கிடைக்கும்."
           },
           "family": {
-            "en": "A happy, cheerful time with family.",
-            "ta": "குடும்பத்தில் மகிழ்ச்சி நிறைந்திருக்கும்."
+            "en": "Most probably, a happy, cheerful time with family.",
+            "ta": "பெரும்பாலும் குடும்பத்தில் மகிழ்ச்சி நிறைந்திருக்கும்."
           }
         }
       },
@@ -529,8 +529,8 @@
         "areas": [
           "money"
         ],
-        "en": "Expenses go up.",
-        "ta": "உங்கள் செலவுகள் கூடும்."
+        "en": "Most probably, expenses go up.",
+        "ta": "பெரும்பாலும் உங்கள் செலவுகள் கூடும்."
       }
     },
     "Mars": {
@@ -576,16 +576,16 @@
           "work",
           "money"
         ],
-        "en": "You succeed in what you do and gain valuables.",
-        "ta": "நீங்கள் எடுத்த காரியங்கள் வெற்றி பெறும்; பொன்னும் பொருளும் சேரும்.",
+        "en": "Most probably, you succeed in what you do and gain valuables.",
+        "ta": "பெரும்பாலும் நீங்கள் எடுத்த காரியங்கள் வெற்றி பெறும்; பொன்னும் பொருளும் சேரும்.",
         "by_area": {
           "work": {
-            "en": "You succeed in what you take on.",
-            "ta": "நீங்கள் எடுத்த காரியங்கள் வெற்றி பெறும்."
+            "en": "Most probably, you succeed in what you take on.",
+            "ta": "பெரும்பாலும் நீங்கள் எடுத்த காரியங்கள் வெற்றி பெறும்."
           },
           "money": {
-            "en": "Gold and valuables come your way.",
-            "ta": "உங்களிடம் பொன்னும் பொருளும் சேரும்."
+            "en": "Most probably, gold and valuables come your way.",
+            "ta": "பெரும்பாலும் உங்களிடம் பொன்னும் பொருளும் சேரும்."
           }
         }
       },
@@ -636,20 +636,20 @@
           "money",
           "health"
         ],
-        "en": "Disputes end, rivals back off, and you gain money and success.",
-        "ta": "நீண்ட நாள் சண்டைகள் முடிவுக்கு வரும்; எதிரிகள் விலகுவார்கள். வெற்றியும் பணவரவும் உங்களுக்குக் கிடைக்கும்.",
+        "en": "Most probably, disputes end, rivals back off, and you gain money and success.",
+        "ta": "பெரும்பாலும் நீண்ட நாள் சண்டைகள் முடிவுக்கு வரும்; எதிரிகள் விலகுவார்கள். பெரும்பாலும் வெற்றியும் பணவரவும் உங்களுக்குக் கிடைக்கும்.",
         "by_area": {
           "work": {
-            "en": "Disputes end, rivals withdraw and success comes.",
-            "ta": "சண்டைகள் முடிவுக்கு வரும்; எதிரிகள் விலகுவார்கள்; நீங்கள் வெற்றி பெறுவீர்கள்."
+            "en": "Most probably, disputes end, rivals withdraw and success comes.",
+            "ta": "பெரும்பாலும் சண்டைகள் முடிவுக்கு வரும்; எதிரிகள் விலகுவார்கள்; நீங்கள் வெற்றி பெறுவீர்கள்."
           },
           "money": {
-            "en": "Money comes in.",
-            "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+            "en": "Most probably, money comes in.",
+            "ta": "பெரும்பாலும் உங்களுக்குப் பணவரவு இருக்கும்."
           },
           "health": {
-            "en": "Health holds up well.",
-            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+            "en": "Most probably, health holds up well.",
+            "ta": "பெரும்பாலும் உங்கள் உடல்நலம் நன்றாக இருக்கும்."
           }
         }
       },
@@ -703,7 +703,7 @@
           },
           "health": {
             "en": "Energy may run low.",
-            "ta": "உடம்பு சோர்வாக இருக்கும்."
+            "ta": "பெரும்பாலும் உடம்பு சோர்வாக இருக்கும்."
           }
         }
       },
@@ -720,15 +720,15 @@
           "health"
         ],
         "en": "You can expect gains, good health and additions to property.",
-        "ta": "லாபம் கிடைக்கும்; உடல்நலம் நன்றாக இருக்கும்; சொத்தும் சேரும்.",
+        "ta": "பெரும்பாலும் லாபம் கிடைக்கும்; உடல்நலம் நன்றாக இருக்கும்; சொத்தும் சேரும்.",
         "by_area": {
           "money": {
-            "en": "Gains and additions to property.",
+            "en": "Most probably, gains and additions to property.",
             "ta": "லாபமும், சொத்துச் சேர்க்கையும் உண்டு."
           },
           "health": {
-            "en": "Health is good.",
-            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+            "en": "Most probably, health is good.",
+            "ta": "பெரும்பாலும் உங்கள் உடல்நலம் நன்றாக இருக்கும்."
           }
         }
       },
@@ -764,8 +764,8 @@
         "areas": [
           "money"
         ],
-        "en": "Money comes in.",
-        "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+        "en": "Most probably, money comes in.",
+        "ta": "பெரும்பாலும் உங்களுக்குப் பணவரவு இருக்கும்."
       },
       "3": {
         "areas": [
@@ -778,8 +778,8 @@
         "areas": [
           "money"
         ],
-        "en": "Money comes your way.",
-        "ta": "உங்களிடம் பணம் வந்து சேரும்."
+        "en": "Most probably, money comes your way.",
+        "ta": "பெரும்பாலும் உங்களிடம் பணம் வந்து சேரும்."
       },
       "5": {
         "areas": [
@@ -792,8 +792,8 @@
         "areas": [
           "work"
         ],
-        "en": "You succeed in what you take up.",
-        "ta": "நீங்கள் எடுத்த காரியங்கள் வெற்றி பெறும்."
+        "en": "Most probably, you succeed in what you take up.",
+        "ta": "பெரும்பாலும் நீங்கள் எடுத்த காரியங்கள் வெற்றி பெறும்."
       },
       "7": {
         "areas": [
@@ -807,16 +807,16 @@
           "family",
           "money"
         ],
-        "en": "The family does well and wealth grows.",
-        "ta": "குடும்பம் நலமாக இருக்கும்; செல்வமும் சேரும்.",
+        "en": "Most probably, the family does well and wealth grows.",
+        "ta": "பெரும்பாலும் குடும்பம் நலமாக இருக்கும்; செல்வமும் சேரும்.",
         "by_area": {
           "family": {
-            "en": "The family does well.",
-            "ta": "உங்கள் குடும்பம் நலமாக இருக்கும்."
+            "en": "Most probably, the family does well.",
+            "ta": "பெரும்பாலும் உங்கள் குடும்பம் நலமாக இருக்கும்."
           },
           "money": {
-            "en": "Wealth grows.",
-            "ta": "உங்களிடம் செல்வம் சேரும்."
+            "en": "Most probably, wealth grows.",
+            "ta": "பெரும்பாலும் உங்களிடம் செல்வம் சேரும்."
           }
         }
       },
@@ -832,16 +832,16 @@
           "work",
           "family"
         ],
-        "en": "You will be happy on all sides.",
-        "ta": "எல்லா வகையிலும் மகிழ்ச்சியாக இருப்பீர்கள்.",
+        "en": "Most probably, you will be happy on all sides.",
+        "ta": "பெரும்பாலும் எல்லா வகையிலும் மகிழ்ச்சியாக இருப்பீர்கள்.",
         "by_area": {
           "work": {
             "en": "Work goes happily.",
-            "ta": "வேலை மனதுக்குப் பிடித்தபடி நடக்கும்."
+            "ta": "பெரும்பாலும் வேலை மனதுக்குப் பிடித்தபடி நடக்கும்."
           },
           "family": {
-            "en": "Happy times at home.",
-            "ta": "வீட்டில் மகிழ்ச்சி நிறைந்திருக்கும்."
+            "en": "Most probably, happy times at home.",
+            "ta": "பெரும்பாலும் வீட்டில் மகிழ்ச்சி நிறைந்திருக்கும்."
           }
         }
       },
@@ -849,15 +849,15 @@
         "areas": [
           "money"
         ],
-        "en": "Prosperity grows.",
-        "ta": "உங்கள் வாழ்க்கையில் செழிப்பு கூடும்."
+        "en": "Most probably, prosperity grows.",
+        "ta": "பெரும்பாலும் உங்கள் வாழ்க்கையில் செழிப்பு கூடும்."
       },
       "12": {
         "areas": [
           "work"
         ],
         "en": "You may worry about losing face.",
-        "ta": "யாராவது அவமதித்துவிடுவார்களோ என்ற பயம் மனதில் இருக்கும்."
+        "ta": "பெரும்பாலும் யாராவது அவமதித்துவிடுவார்களோ என்ற பயம் மனதில் இருக்கும்."
       }
     },
     "Jupiter": {
@@ -868,11 +868,11 @@
           "family"
         ],
         "en": "A move away from home, heavy spending and ill-will from others are possible.",
-        "ta": "இடமாற்றம் வரலாம்; செலவுகள் அதிகரிக்கும்; சிலருடன் மனக்கசப்பும் ஏற்படலாம்.",
+        "ta": "இடமாற்றம் வரலாம்; பெரும்பாலும் செலவுகள் அதிகரிக்கும்; சிலருடன் மனக்கசப்பும் ஏற்படலாம்.",
         "by_area": {
           "money": {
             "en": "Heavy spending is likely.",
-            "ta": "உங்கள் செலவுகள் அதிகரிக்கும்."
+            "ta": "பெரும்பாலும் உங்கள் செலவுகள் அதிகரிக்கும்."
           },
           "family": {
             "en": "A move away from home, or ill-will from others, is possible.",
@@ -885,16 +885,16 @@
           "money",
           "family"
         ],
-        "en": "Money comes in, home life is happy and your word is respected.",
-        "ta": "பணவரவு இருக்கும்; குடும்பம் மகிழ்ச்சியாக இருக்கும். நீங்கள் சொல்லும் சொல்லுக்கு மதிப்பு கூடும்.",
+        "en": "Most probably, money comes in, home life is happy and your word is respected.",
+        "ta": "பெரும்பாலும் பணவரவு இருக்கும்; குடும்பம் மகிழ்ச்சியாக இருக்கும். பெரும்பாலும் நீங்கள் சொல்லும் சொல்லுக்கு மதிப்பு கூடும்.",
         "by_area": {
           "money": {
-            "en": "Money comes in.",
-            "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+            "en": "Most probably, money comes in.",
+            "ta": "பெரும்பாலும் உங்களுக்குப் பணவரவு இருக்கும்."
           },
           "family": {
-            "en": "Home life is happy and your word is respected.",
-            "ta": "குடும்பம் மகிழ்ச்சியாக இருக்கும்; நீங்கள் சொல்லும் சொல்லுக்கு மதிப்பு கூடும்."
+            "en": "Most probably, home life is happy and your word is respected.",
+            "ta": "பெரும்பாலும் குடும்பம் மகிழ்ச்சியாக இருக்கும்; நீங்கள் சொல்லும் சொல்லுக்கு மதிப்பு கூடும்."
           }
         }
       },
@@ -918,15 +918,15 @@
           "work"
         ],
         "en": "You can expect good news about children, good friends and support from people in authority.",
-        "ta": "பிள்ளைகளால் நல்ல செய்தி வரும். நல்லவர்களின் நட்பும், மேலிடத்தின் ஆதரவும் கிடைக்கும்.",
+        "ta": "பெரும்பாலும் பிள்ளைகளால் நல்ல செய்தி வரும். பெரும்பாலும் நல்லவர்களின் நட்பும், மேலிடத்தின் ஆதரவும் கிடைக்கும்.",
         "by_area": {
           "family": {
-            "en": "Good news about children.",
-            "ta": "பிள்ளைகளால் உங்களுக்கு நல்ல செய்தி வரும்."
+            "en": "Most probably, good news about children.",
+            "ta": "பெரும்பாலும் பிள்ளைகளால் உங்களுக்கு நல்ல செய்தி வரும்."
           },
           "work": {
-            "en": "Support from people in authority, and good contacts.",
-            "ta": "மேலிடத்தின் ஆதரவும் நல்லவர்களின் நட்பும் உங்களுக்குக் கிடைக்கும்."
+            "en": "Most probably, support from people in authority, and good contacts.",
+            "ta": "பெரும்பாலும் மேலிடத்தின் ஆதரவும் நல்லவர்களின் நட்பும் உங்களுக்குக் கிடைக்கும்."
           }
         }
       },
@@ -953,7 +953,7 @@
           "family"
         ],
         "en": "You can expect useful travel and happiness with your spouse.",
-        "ta": "நல்ல காரியங்களுக்காகப் பயணம் செய்வீர்கள்; வாழ்க்கைத் துணையுடன் மகிழ்ச்சியாக இருப்பீர்கள்."
+        "ta": "பெரும்பாலும் நல்ல காரியங்களுக்காகப் பயணம் செய்வீர்கள்; வாழ்க்கைத் துணையுடன் மகிழ்ச்சியாக இருப்பீர்கள்."
       },
       "8": {
         "areas": [
@@ -969,7 +969,7 @@
           },
           "health": {
             "en": "Tiring journeys may wear you down.",
-            "ta": "களைப்பான பயணங்கள் உங்கள் உடம்பைச் சோர்வடையச் செய்யும்."
+            "ta": "பெரும்பாலும் களைப்பான பயணங்கள் உங்கள் உடம்பைச் சோர்வடையச் செய்யும்."
           }
         }
       },
@@ -979,20 +979,20 @@
           "work",
           "family"
         ],
-        "en": "Prosperity comes on all sides and luck is with you.",
-        "ta": "எல்லா வளமும் உங்களுக்குக் கிடைக்கும்; அதிர்ஷ்டம் உங்கள் பக்கம் இருக்கும்.",
+        "en": "Most probably, prosperity comes on all sides and luck is with you.",
+        "ta": "பெரும்பாலும் எல்லா வளமும் உங்களுக்குக் கிடைக்கும்; அதிர்ஷ்டம் உங்கள் பக்கம் இருக்கும்.",
         "by_area": {
           "money": {
-            "en": "Money and luck are on your side.",
-            "ta": "பணமும் அதிர்ஷ்டமும் உங்களுக்குத் துணை நிற்கும்."
+            "en": "Most probably, money and luck are on your side.",
+            "ta": "பெரும்பாலும் பணமும் அதிர்ஷ்டமும் உங்களுக்குத் துணை நிற்கும்."
           },
           "work": {
             "en": "Work prospers.",
-            "ta": "உங்கள் தொழில் செழிக்கும்."
+            "ta": "பெரும்பாலும் உங்கள் தொழில் செழிக்கும்."
           },
           "family": {
-            "en": "Good times with family and elders.",
-            "ta": "குடும்பத்தினருடனும் பெரியவர்களுடனும் நல்லுறவு இருக்கும்."
+            "en": "Most probably, good times with family and elders.",
+            "ta": "பெரும்பாலும் குடும்பத்தினருடனும் பெரியவர்களுடனும் நல்லுறவு இருக்கும்."
           }
         }
       },
@@ -1001,15 +1001,15 @@
           "work",
           "family"
         ],
-        "en": "Property, position and children's matters go through a testing time.",
-        "ta": "சொத்து, பதவி, பிள்ளைகள் — இந்த விஷயங்களில் உங்களுக்குச் சோதனையான காலம் இது.",
+        "en": "Most probably, property, position and children's matters go through a testing time.",
+        "ta": "பெரும்பாலும் சொத்து, பதவி, பிள்ளைகள் — இந்த விஷயங்களில் உங்களுக்குச் சோதனையான காலம் இது.",
         "by_area": {
           "work": {
-            "en": "Your position goes through a testing time.",
-            "ta": "உங்கள் பதவிக்குச் சோதனையான காலம் இது."
+            "en": "Most probably, your position goes through a testing time.",
+            "ta": "பெரும்பாலும் உங்கள் பதவிக்குச் சோதனையான காலம் இது."
           },
           "family": {
-            "en": "Property and children's matters need care.",
+            "en": "Most probably, property and children's matters need care.",
             "ta": "சொத்து, பிள்ளைகள் விஷயங்களில் கவனமாக இருங்கள்."
           }
         }
@@ -1021,19 +1021,19 @@
           "family"
         ],
         "en": "You can expect a new position, honour and joy through children.",
-        "ta": "புதிய பதவியும் கௌரவமும் கிடைக்கும்; பிள்ளைகளால் மகிழ்ச்சி அடைவீர்கள்.",
+        "ta": "பெரும்பாலும் புதிய பதவியும் கௌரவமும் கிடைக்கும்; பிள்ளைகளால் மகிழ்ச்சி அடைவீர்கள்.",
         "by_area": {
           "work": {
             "en": "A new position or honour is likely.",
-            "ta": "உங்களுக்குப் புதிய பதவி அல்லது கௌரவம் கிடைக்கும்."
+            "ta": "பெரும்பாலும் உங்களுக்குப் புதிய பதவி அல்லது கௌரவம் கிடைக்கும்."
           },
           "money": {
-            "en": "Gains come in.",
-            "ta": "உங்களுக்கு லாபம் கிடைக்கும்."
+            "en": "Most probably, gains come in.",
+            "ta": "பெரும்பாலும் உங்களுக்கு லாபம் கிடைக்கும்."
           },
           "family": {
-            "en": "Joy through children.",
-            "ta": "பிள்ளைகளால் மகிழ்ச்சி அடைவீர்கள்."
+            "en": "Most probably, joy through children.",
+            "ta": "பெரும்பாலும் பிள்ளைகளால் மகிழ்ச்சி அடைவீர்கள்."
           }
         }
       },
@@ -1051,36 +1051,36 @@
         "areas": [
           "family"
         ],
-        "en": "Comforts of every kind come your way.",
-        "ta": "எல்லா வகையான சுகங்களும் உங்களுக்குக் கிடைக்கும்."
+        "en": "Most probably, comforts of every kind come your way.",
+        "ta": "பெரும்பாலும் எல்லா வகையான சுகங்களும் உங்களுக்குக் கிடைக்கும்."
       },
       "2": {
         "areas": [
           "money"
         ],
-        "en": "Money comes in.",
-        "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+        "en": "Most probably, money comes in.",
+        "ta": "பெரும்பாலும் உங்களுக்குப் பணவரவு இருக்கும்."
       },
       "3": {
         "areas": [
           "money"
         ],
-        "en": "Prosperity grows.",
-        "ta": "உங்கள் வளம் பெருகும்."
+        "en": "Most probably, prosperity grows.",
+        "ta": "பெரும்பாலும் உங்கள் வளம் பெருகும்."
       },
       "4": {
         "areas": [
           "family"
         ],
-        "en": "Happiness grows and you make more friends.",
-        "ta": "மகிழ்ச்சி பெருகும்; நண்பர்கள் உங்களைச் சுற்றி இருப்பார்கள்."
+        "en": "Most probably, happiness grows and you make more friends.",
+        "ta": "பெரும்பாலும் மகிழ்ச்சி பெருகும்; நண்பர்கள் உங்களைச் சுற்றி இருப்பார்கள்."
       },
       "5": {
         "areas": [
           "family"
         ],
-        "en": "Good news comes through children.",
-        "ta": "பிள்ளைகளால் உங்களுக்கு நல்ல செய்தி வரும்."
+        "en": "Most probably, good news comes through children.",
+        "ta": "பெரும்பாலும் பிள்ளைகளால் உங்களுக்கு நல்ல செய்தி வரும்."
       },
       "6": {
         "areas": [
@@ -1100,15 +1100,15 @@
         "areas": [
           "money"
         ],
-        "en": "Wealth grows.",
-        "ta": "உங்களிடம் செல்வம் சேரும்."
+        "en": "Most probably, wealth grows.",
+        "ta": "பெரும்பாலும் உங்களிடம் செல்வம் சேரும்."
       },
       "9": {
         "areas": [
           "family"
         ],
-        "en": "Happiness is with you.",
-        "ta": "மனம் மகிழ்ச்சியாக இருக்கும்."
+        "en": "Most probably, happiness is with you.",
+        "ta": "பெரும்பாலும் மனம் மகிழ்ச்சியாக இருக்கும்."
       },
       "10": {
         "areas": [
@@ -1132,15 +1132,15 @@
         "areas": [
           "money"
         ],
-        "en": "You feel safe and at peace.",
-        "ta": "பாதுகாப்பாகவும் நிம்மதியாகவும் உணர்வீர்கள்."
+        "en": "Most probably, you feel safe and at peace.",
+        "ta": "பெரும்பாலும் பாதுகாப்பாகவும் நிம்மதியாகவும் உணர்வீர்கள்."
       },
       "12": {
         "areas": [
           "money"
         ],
-        "en": "Money comes in.",
-        "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+        "en": "Most probably, money comes in.",
+        "ta": "பெரும்பாலும் உங்களுக்குப் பணவரவு இருக்கும்."
       }
     },
     "Saturn": {
@@ -1155,15 +1155,15 @@
           "ta": "ஜென்மச் சனி, ஏழரைச் சனியின் நடுப்பகுதி"
         },
         "en": "Health and energy may run low, and responsibilities feel heavy.",
-        "ta": "உடல்நலமும் உற்சாகமும் குறையலாம்; பொறுப்புகள் உங்கள் தோளில் கனமாக இருக்கும்.",
+        "ta": "உடல்நலமும் உற்சாகமும் குறையலாம்; பெரும்பாலும் பொறுப்புகள் உங்கள் தோளில் கனமாக இருக்கும்.",
         "by_area": {
           "health": {
             "en": "Health and energy may run low; rest and eat well.",
             "ta": "உடல்நலமும் உற்சாகமும் குறையலாம். நல்ல ஓய்வும் சரியான உணவும் அவசியம்."
           },
           "family": {
-            "en": "Responsibilities at home feel heavy.",
-            "ta": "வீட்டுப் பொறுப்புகள் உங்கள் தோளில் கனமாக இருக்கும்."
+            "en": "Most probably, responsibilities at home feel heavy.",
+            "ta": "பெரும்பாலும் வீட்டுப் பொறுப்புகள் உங்கள் தோளில் கனமாக இருக்கும்."
           }
         }
       },
@@ -1176,15 +1176,15 @@
           "en": "the last part of Sade Sati",
           "ta": "ஏழரைச் சனியின் கடைசிப் பகுதி"
         },
-        "en": "Money and matters about children need care.",
+        "en": "Most probably, money and matters about children need care.",
         "ta": "பணம், பிள்ளைகள் விஷயங்களில் சிரமங்கள் வரலாம். கவனமாக இருங்கள்.",
         "by_area": {
           "money": {
-            "en": "Money is tight; spend carefully.",
-            "ta": "பணம் இறுக்கமாக இருக்கும். யோசித்துச் செலவு செய்யுங்கள்."
+            "en": "Most probably, money is tight; spend carefully.",
+            "ta": "பெரும்பாலும் பணம் இறுக்கமாக இருக்கும். யோசித்துச் செலவு செய்யுங்கள்."
           },
           "family": {
-            "en": "Matters about children need care.",
+            "en": "Most probably, matters about children need care.",
             "ta": "பிள்ளைகள் விஷயத்தில் கவனமாக இருங்கள்."
           }
         }
@@ -1195,15 +1195,15 @@
           "money"
         ],
         "en": "A new job or position, helpful people and more money are likely.",
-        "ta": "புதிய வேலை அல்லது பதவி கிடைக்கும்; உதவி செய்ய ஆட்கள் முன்வருவார்கள்; பணவரவும் இருக்கும்.",
+        "ta": "பெரும்பாலும் புதிய வேலை அல்லது பதவி கிடைக்கும்; உதவி செய்ய ஆட்கள் முன்வருவார்கள்; பணவரவும் இருக்கும்.",
         "by_area": {
           "work": {
             "en": "A new job or a higher position is likely, and helpful people come forward.",
-            "ta": "புதிய வேலை அல்லது உயர் பதவி கிடைக்க வாய்ப்பு உண்டு; உதவி செய்ய ஆட்கள் முன்வருவார்கள்."
+            "ta": "புதிய வேலை அல்லது உயர் பதவி கிடைக்க வாய்ப்பு உண்டு; பெரும்பாலும் உதவி செய்ய ஆட்கள் முன்வருவார்கள்."
           },
           "money": {
-            "en": "Money comes in steadily.",
-            "ta": "உங்கள் பணவரவு சீராக இருக்கும்."
+            "en": "Most probably, money comes in steadily.",
+            "ta": "பெரும்பாலும் உங்கள் பணவரவு சீராக இருக்கும்."
           }
         }
       },
@@ -1252,16 +1252,16 @@
           "work",
           "health"
         ],
-        "en": "Things go well on all sides.",
-        "ta": "எல்லா வகையிலும் நீங்கள் மகிழ்ச்சியாக இருப்பீர்கள்.",
+        "en": "Most probably, things go well on all sides.",
+        "ta": "பெரும்பாலும் எல்லா வகையிலும் நீங்கள் மகிழ்ச்சியாக இருப்பீர்கள்.",
         "by_area": {
           "work": {
             "en": "Work goes well and rivals give way.",
-            "ta": "வேலை நன்றாக நடக்கும்; எதிரிகள் விலகுவார்கள்."
+            "ta": "பெரும்பாலும் வேலை நன்றாக நடக்கும்; எதிரிகள் விலகுவார்கள்."
           },
           "health": {
-            "en": "Health is good.",
-            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+            "en": "Most probably, health is good.",
+            "ta": "பெரும்பாலும் உங்கள் உடல்நலம் நன்றாக இருக்கும்."
           }
         }
       },
@@ -1274,7 +1274,7 @@
         "ta": "வாழ்க்கைத் துணையின் உடல்நலத்தில் கவனம் தேவை. அலைச்சலும் மனதில் பயமும் வரலாம்.",
         "by_area": {
           "family": {
-            "en": "Your spouse's health needs care.",
+            "en": "Most probably, your spouse's health needs care.",
             "ta": "வாழ்க்கைத் துணையின் உடல்நலத்தில் கவனமாக இருங்கள்."
           },
           "health": {
@@ -1301,7 +1301,7 @@
             "ta": "பண இழப்பு வரலாம். யாருக்கும் கடன் கொடுக்காதீர்கள்; ஆபத்தான முதலீடுகளிலும் இறங்காதீர்கள்."
           },
           "health": {
-            "en": "Health needs care; do not skip check-ups.",
+            "en": "Most probably, health needs care; do not skip check-ups.",
             "ta": "உடல்நலத்தில் கவனமாக இருங்கள். மருத்துவப் பரிசோதனைகளைத் தள்ளிப் போடாதீர்கள்."
           },
           "family": {
@@ -1316,7 +1316,7 @@
           "family"
         ],
         "en": "Money may be lost, good works may meet obstacles and you may worry about elders.",
-        "ta": "பண இழப்பும், நல்ல காரியங்களில் தடைகளும் வரலாம். வீட்டுப் பெரியவர்களைப் பற்றிய கவலையும் இருக்கும்.",
+        "ta": "பண இழப்பும், நல்ல காரியங்களில் தடைகளும் வரலாம். பெரும்பாலும் வீட்டுப் பெரியவர்களைப் பற்றிய கவலையும் இருக்கும்.",
         "by_area": {
           "money": {
             "en": "Money may be lost.",
@@ -1351,16 +1351,16 @@
           "money",
           "work"
         ],
-        "en": "Happiness and wealth grow, and you earn special respect.",
-        "ta": "மகிழ்ச்சியும் செல்வமும் கூடும்; எல்லோரும் உங்களைத் தனி மரியாதையுடன் பார்ப்பார்கள்.",
+        "en": "Most probably, happiness and wealth grow, and you earn special respect.",
+        "ta": "பெரும்பாலும் மகிழ்ச்சியும் செல்வமும் கூடும்; எல்லோரும் உங்களைத் தனி மரியாதையுடன் பார்ப்பார்கள்.",
         "by_area": {
           "money": {
-            "en": "Wealth grows.",
-            "ta": "உங்கள் செல்வம் கூடும்."
+            "en": "Most probably, wealth grows.",
+            "ta": "பெரும்பாலும் உங்கள் செல்வம் கூடும்."
           },
           "work": {
-            "en": "You earn special respect at work.",
-            "ta": "வேலையில் உங்களுக்குத் தனி மரியாதை கிடைக்கும்."
+            "en": "Most probably, you earn special respect at work.",
+            "ta": "பெரும்பாலும் வேலையில் உங்களுக்குத் தனி மரியாதை கிடைக்கும்."
           }
         }
       },
@@ -1376,19 +1376,19 @@
           "ta": "ஏழரைச் சனியின் தொடக்கம்"
         },
         "en": "Effort may be wasted, rivals may cause losses and family health may worry you.",
-        "ta": "வீண் அலைச்சலும், எதிரிகளால் இழப்பும் வரலாம். குடும்பத்தினரின் உடல்நலம் பற்றிய கவலையும் இருக்கும்.",
+        "ta": "வீண் அலைச்சலும், எதிரிகளால் இழப்பும் வரலாம். பெரும்பாலும் குடும்பத்தினரின் உடல்நலம் பற்றிய கவலையும் இருக்கும்.",
         "by_area": {
           "work": {
             "en": "Effort may be wasted and rivals may cause losses.",
             "ta": "வீண் அலைச்சலும், எதிரிகளால் இழப்பும் வரலாம்."
           },
           "money": {
-            "en": "Expenses and losses rise.",
-            "ta": "செலவுகளும் இழப்புகளும் கூடும்."
+            "en": "Most probably, expenses and losses rise.",
+            "ta": "பெரும்பாலும் செலவுகளும் இழப்புகளும் கூடும்."
           },
           "family": {
             "en": "Family health may worry you.",
-            "ta": "குடும்பத்தினரின் உடல்நலம் பற்றிய கவலை இருக்கும்."
+            "ta": "பெரும்பாலும் குடும்பத்தினரின் உடல்நலம் பற்றிய கவலை இருக்கும்."
           },
           "health": {
             "en": "Worry may cost you rest; pace yourself.",
@@ -1418,16 +1418,16 @@
           "work",
           "family"
         ],
-        "en": "Happiness comes your way.",
-        "ta": "மனம் மகிழ்ச்சியாக இருக்கும்.",
+        "en": "Most probably, happiness comes your way.",
+        "ta": "பெரும்பாலும் மனம் மகிழ்ச்சியாக இருக்கும்.",
         "by_area": {
           "work": {
             "en": "Work goes smoothly.",
-            "ta": "வேலை சீராக நடக்கும்."
+            "ta": "பெரும்பாலும் வேலை சீராக நடக்கும்."
           },
           "family": {
-            "en": "Happiness at home.",
-            "ta": "வீட்டில் மகிழ்ச்சி நிறைந்திருக்கும்."
+            "en": "Most probably, happiness at home.",
+            "ta": "பெரும்பாலும் வீட்டில் மகிழ்ச்சி நிறைந்திருக்கும்."
           }
         }
       },
@@ -1450,16 +1450,16 @@
           "work",
           "health"
         ],
-        "en": "Happiness comes and rivals give way.",
-        "ta": "மனம் மகிழ்ச்சியாக இருக்கும்; எதிரிகள் விலகுவார்கள்.",
+        "en": "Most probably, happiness comes and rivals give way.",
+        "ta": "பெரும்பாலும் மனம் மகிழ்ச்சியாக இருக்கும்; எதிரிகள் விலகுவார்கள்.",
         "by_area": {
           "work": {
-            "en": "Rivals give way.",
-            "ta": "எதிரிகள் விலகுவார்கள்."
+            "en": "Most probably, rivals give way.",
+            "ta": "பெரும்பாலும் எதிரிகள் விலகுவார்கள்."
           },
           "health": {
-            "en": "You feel well.",
-            "ta": "உங்கள் உடல்நலம் நன்றாக இருக்கும்."
+            "en": "Most probably, you feel well.",
+            "ta": "பெரும்பாலும் உங்கள் உடல்நலம் நன்றாக இருக்கும்."
           }
         }
       },
@@ -1500,16 +1500,16 @@
           "work",
           "money"
         ],
-        "en": "Gains come your way.",
-        "ta": "உங்களுக்கு லாபம் கிடைக்கும்.",
+        "en": "Most probably, gains come your way.",
+        "ta": "பெரும்பாலும் உங்களுக்கு லாபம் கிடைக்கும்.",
         "by_area": {
           "work": {
-            "en": "Gains through work.",
-            "ta": "வேலையில் உங்களுக்கு லாபம் கிடைக்கும்."
+            "en": "Most probably, gains through work.",
+            "ta": "பெரும்பாலும் வேலையில் உங்களுக்கு லாபம் கிடைக்கும்."
           },
           "money": {
-            "en": "Money comes in.",
-            "ta": "உங்களுக்குப் பணவரவு இருக்கும்."
+            "en": "Most probably, money comes in.",
+            "ta": "பெரும்பாலும் உங்களுக்குப் பணவரவு இருக்கும்."
           }
         }
       },
@@ -1518,14 +1518,14 @@
           "money"
         ],
         "en": "You can expect happiness and gains.",
-        "ta": "மகிழ்ச்சியும் லாபமும் உங்களைத் தேடி வரும்."
+        "ta": "பெரும்பாலும் மகிழ்ச்சியும் லாபமும் உங்களைத் தேடி வரும்."
       },
       "12": {
         "areas": [
           "money"
         ],
-        "en": "Expenses go up.",
-        "ta": "உங்கள் செலவுகள் கூடும்."
+        "en": "Most probably, expenses go up.",
+        "ta": "பெரும்பாலும் உங்கள் செலவுகள் கூடும்."
       }
     },
     "Ketu": {
@@ -1536,15 +1536,15 @@
           "work"
         ],
         "en": "Health and work tend to go smoothly.",
-        "ta": "உடல்நலமும் வேலையும் சீராக நடக்கும்.",
+        "ta": "பெரும்பாலும் உடல்நலமும் வேலையும் சீராக நடக்கும்.",
         "by_area": {
           "health": {
             "en": "Health tends to be steady.",
-            "ta": "உடல்நலம் சீராக இருக்கும்."
+            "ta": "பெரும்பாலும் உடல்நலம் சீராக இருக்கும்."
           },
           "work": {
             "en": "Work goes smoothly.",
-            "ta": "வேலை சீராக நடக்கும்."
+            "ta": "பெரும்பாலும் வேலை சீராக நடக்கும்."
           }
         }
       },

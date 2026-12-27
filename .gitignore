@@ -8,3 +8,7 @@ __pycache__/
 
 # visitor insights (SQLite)
 data/
+
+# town index, built by "python -m places" (Render does this when it builds the site)
+places_index.tsv
+places_index.part

@@ -5,7 +5,7 @@
     "chapter_2": "https://www.wisdomlib.org/hinduism/book/phaladeepika-by-mantreswara-text-and-translation/d/doc1621574.html",
     "chapter_26": "https://www.wisdomlib.org/hinduism/book/phaladeepika-by-mantreswara-text-and-translation/d/doc1621598.html"
   },
-  "note": "Colour: ch.2 slokas 8-14 (Rahu 33, Ketu 34). Direction: ch.2 slokas 15-16. Presiding deity: ch.2 sloka 27. Grain: ch.2 sloka 28. Remedy rule: ch.26 sloka 49 - when a planet is badly placed in transit, propitiate it with prayers agreeable to it, shanti rites, vows, gifts and worship. The book gives no lucky number, so none is shown. The wisdomlib text is not proofread; Ketu's deity is printed as Brahman, the same as Jupiter's.",
+  "note": "Colour: ch.2 slokas 8-14 (Rahu 33, Ketu 34). Direction: ch.2 slokas 15-16. Presiding deity: ch.2 sloka 27. Grain: ch.2 sloka 28. Remedy rule: ch.26 sloka 49 - when a planet is badly placed in transit, propitiate it with prayers agreeable to it, shanti rites, vows, gifts and worship. The book gives no lucky number, so none is shown. The wisdomlib text is not proofread; Ketu's deity is printed as Brahman, the same as Jupiter's. The site follows Tamil temple custom for these two: Dakshinamurthy for Jupiter (Guru) and Vinayagar for Ketu.",
   "planets": {
     "Sun": {
       "colour": {
@@ -94,8 +94,8 @@
         "en": "North-east"
       },
       "deity": {
-        "ta": "பிரம்மா",
-        "en": "Brahma"
+        "ta": "தட்சிணாமூர்த்தி",
+        "en": "Dakshinamurthy"
       },
       "grain": {
         "ta": "கொண்டைக்கடலை",
@@ -170,8 +170,8 @@
         "en": "South-west"
       },
       "deity": {
-        "ta": "பிரம்மா",
-        "en": "Brahma"
+        "ta": "விநாயகர்",
+        "en": "Vinayagar (Ganesha)"
       },
       "grain": {
         "ta": "கொள்ளு",

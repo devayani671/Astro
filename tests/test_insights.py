@@ -138,7 +138,7 @@ def test_old_records_are_deleted_as_the_privacy_page_says():
 
 def test_privacy_page_is_linked_from_footer_and_box():
     page = client.get("/").text
-    assert 'id="privacy"' in page and page.count('href="#privacy"') >= 3
+    assert 'id="privacy"' in page and page.count('href="/privacy"') >= 3
 
 
 def test_birth_details_typed_into_a_question_are_blanked():

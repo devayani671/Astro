@@ -16,14 +16,36 @@ let calPick = { i: 0, area: "career" };
 
 function calendarKey() { return JSON.stringify(current.request) + "|" + calMonths; }
 
+/* One request per chart and length, shared: the page and the quiet early fetch below wait on the same one. */
+const calPending = {};
+function loadCalendar(key, request, months) {
+  if (calCache[key]) return Promise.resolve(calCache[key]);
+  if (!calPending[key]) {
+    calPending[key] = getJson("/api/calendar", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...request, months }),
+    }).then(data => (calCache[key] = data.calendar)).finally(() => { delete calPending[key]; });
+  }
+  return calPending[key];
+}
+
+/* Once a chart is made, fetch its forecast quietly, so the Future Forecast page opens at once
+   instead of flashing a loading line first. */
+function prefetchCalendar() {
+  if (!current) return;
+  const key = calendarKey(), request = current.request, months = calMonths;
+  const start = () => loadCalendar(key, request, months).catch(() => {});
+  if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 2000 }); else setTimeout(start, 300);
+}
+
 async function showCalendar() {
   const box = $("cal-body");
-  if (location.hash.slice(1).split("/")[0] !== "calendar") return;
+  if (here().slice(1).split("/")[0] !== "calendar") return;
   if (!current) {
     box.replaceChildren(el("div", { className: "card empty" },
       el("h2", {}, T("முதலில் உங்கள் ஜாதகத்தைக் கணிப்போம்", "Create your kundli first")),
       el("p", { className: "sub" }, T("உங்கள் எதிர்காலப் பலனை உங்கள் ஜாதகத்தை வைத்துத்தான் கணிக்கிறோம்.", "Your forecast is worked out from your own chart.")),
-      el("a", { className: "primary", href: "#start" }, T("பிறந்த விவரங்களைக் கொடுங்கள்", "Enter birth details"))));
+      el("a", { className: "primary", href: pathOf("start") }, T("பிறந்த விவரங்களைக் கொடுங்கள்", "Enter birth details"))));
     return;
   }
   const key = calendarKey();
@@ -31,11 +53,7 @@ async function showCalendar() {
     if (box.querySelector(".timeline")) box.classList.add("busy");   // keep the page, just dim it
     else box.replaceChildren(el("p", { className: "note" }, T("உங்கள் எதிர்காலப் பலனைக் கணக்கிடுகிறோம்…", "Calculating…")));
     try {
-      const data = await getJson("/api/calendar", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...current.request, months: calMonths }),
-      });
-      calCache[key] = data.calendar;
+      await loadCalendar(key, current.request, calMonths);
     } catch (error) {
       box.classList.remove("busy");
       box.replaceChildren(el("p", { className: "note error" }, error.message));
@@ -55,7 +73,7 @@ function renderCalendar() {
       el("h2", {}, T("உங்கள் எதிர்காலப் பலனைப் பார்க்க பிறந்த நேரம் தேவை", "Your forecast needs your birth time")),
       el("p", {}, T("தசா காலங்களைச் சொல்ல உங்கள் ஜென்ம நட்சத்திரம் உறுதியாகத் தெரிய வேண்டும். முந்தைய பக்கத்துக்குச் சென்று பிறந்த நேரத்தைக் கொடுங்கள்.",
         "Dasha periods need the Moon's star to be certain. Go back and enter the time of birth.")),
-      el("a", { className: "primary", href: "#start" }, T("பிறந்த நேரத்தைக் கொடுங்கள்", "Enter the time"))));
+      el("a", { className: "primary", href: pathOf("start") }, T("பிறந்த நேரத்தைக் கொடுங்கள்", "Enter the time"))));
     return;
   }
   const rate = r => CAL_RATING[r];
@@ -113,7 +131,7 @@ function calSelect(i, area, pop) {
 
 /* ---- popup beside a tapped bar: what this bar says, in plain words ---- */
 const CAL_MEANS = {
-  good: ["இந்த மாதம் உங்கள் ஜாதகம் சாதகமாகச் சாய்கிறது. முயற்சிகளுக்கு நல்ல ஆதரவு கிடைக்கும் என்று ஜோதிட நூல்கள் சொல்கின்றன.",
+  good: ["இந்த மாதம் உங்கள் ஜாதகம் சாதகமாகச் சாய்கிறது. உங்கள் முயற்சிகளுக்குப் பெரும்பாலும் நல்ல ஆதரவு கிடைக்கும்.",
     "Your chart leans favourable this month. Astrology texts read it as a time when efforts get good support."],
   steady: ["பெரிய ஏற்றமும் இல்லை, பெரிய இறக்கமும் இல்லை. வழக்கம்போல் நிதானமாகச் செல்லும் மாதம்.",
     "No big rise, no big fall: an ordinary month that moves at its usual pace."],

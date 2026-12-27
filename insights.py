@@ -1,6 +1,8 @@
 """Site insights: what visitors do, what they ask the chat, and what they tell us.
 
-Stored in a small SQLite file (INSIGHTS_DB, default data/insights.db).
+Stored in a Turso database (hosted SQLite) when TURSO_DATABASE_URL and
+TURSO_AUTH_TOKEN are set, as on the live site; otherwise in a small SQLite
+file (INSIGHTS_DB, default data/insights.db).
 Names and birth details are stored only when the visitor ticks the consent box
 on the birth form or the matching form (table "people"), and are deleted when they
 press "Forget my details". Events, chat and feedback never hold them. A visitor is
@@ -17,9 +19,11 @@ import threading
 import time
 from pathlib import Path
 
+import turso
+
 DB_PATH = Path(os.environ.get("INSIGHTS_DB", Path(__file__).with_name("data") / "insights.db"))
 _lock = threading.Lock()
-_conn: sqlite3.Connection | None = None
+_conn = None   # a sqlite3 connection, or a turso.Connection on the live site
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS events (
@@ -46,9 +50,18 @@ TABLES = {"events", "chat", "feedback", "people"}
 LOCAL_PATH = Path(__file__).with_name("data") / "insights.db"
 
 
-def _db() -> sqlite3.Connection:
+def _remote() -> tuple[str, str] | None:
+    url, token = os.environ.get("TURSO_DATABASE_URL", ""), os.environ.get("TURSO_AUTH_TOKEN", "")
+    return (url, token) if url and token else None
+
+
+def _db():
     global _conn, DB_PATH
-    if _conn is None:
+    if _conn is None and _remote():
+        conn = turso.Connection(*_remote())
+        conn.executescript(SCHEMA)
+        _conn = conn
+    elif _conn is None:
         try:
             DB_PATH.parent.mkdir(parents=True, exist_ok=True)
         except OSError:
@@ -204,8 +217,9 @@ def summary(days: int = 30) -> dict:
 
 
 def temporary() -> bool:
-    """True on Render when the database is not on an attached disk: it is wiped at the next deploy."""
-    if not os.environ.get("RENDER"):
+    """True on Render when the database is a local file not on an attached disk: it is
+    wiped at the next deploy. Never true with Turso, which keeps the data elsewhere."""
+    if not os.environ.get("RENDER") or _remote():
         return False
     _db()
     folder = DB_PATH.parent

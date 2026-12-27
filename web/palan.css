@@ -54,6 +54,7 @@
 .pl-area p{margin:0;font-size:14px;line-height:1.5}
 .pl-area.a0{--t:#FBE3E1;--c:#B8423A}.pl-area.a1{--t:#FCEBCB;--c:#B7791F}.pl-area.a2{--t:#E4E9F6;--c:#3E5BA9}.pl-area.a3{--t:#E0F0E4;--c:#2E7D4F}
 .pl-status{margin:10px 0;font-size:16px}
+.pl-retry{min-height:44px;padding:2px 22px 0;border-radius:22px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:15px;cursor:pointer}
 
 /* side column */
 .pl-side{position:sticky;top:84px;display:grid;gap:14px}

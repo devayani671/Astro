@@ -267,6 +267,10 @@ def _stay(p: str, seg: dict, house: int, period: str, lang: str, first: bool = T
         first = False                       # it moves in later in the period
     # there from the start of the period, or moved in earlier and still there
     whole = (WHOLE if seg.get("began", True) else REST)[period][0 if lang == "ta" else 1]
+    # a slower planet staying past the period: name the month it leaves, not "all day"
+    if not end and p != "Moon" and seg.get("until"):
+        u = _time(seg["until"])
+        whole = f"{MONTH_TA[u.month - 1]} {u.year} வரை" if lang == "ta" else f"until {u.strftime('%B')} {u.year}"
     if lang == "ta":
         if first:
             t = f"{end + ' வரை ' if end else whole + ' '}{P} {_place(house)} இருக்கிறார்."
@@ -299,19 +303,24 @@ def _verdict(p: str, j: dict, lang: str, area: str | None = None) -> str:
         names = ", ".join(_pname(q, lang) for q in b["by"])
         if ta:
             return (f"பொதுவாக இது நல்ல இடம்தான். {e} ஆனால் {names} {_place(b['house'])} இருந்து இதைத் {'தடுக்கின்றனர்' if len(b['by']) > 1 else 'தடுக்கிறார்'} (வேதை). "
-                    "அதனால் இந்த நன்மை உங்களுக்கு முழுமையாகக் கிடைக்காது.")
+                    "அதனால் இந்த நன்மை பெரும்பாலும் உங்களுக்கு முழுமையாகக் கிடைக்காது.")
         hold = "holds" if len(b["by"]) == 1 else "hold"
         return f"Normally this is a good place for you. {e} But {names} in your {_ord(b['house'], 'en')} {hold} it back (vedha), so you may get only part of it."
     if b and b["kind"] == "dignity":
         where = ("உச்ச" if b.get("exalted") else "சொந்த") if ta else ("its sign of exaltation" if b.get("exalted") else "its own sign")
-        return (f"பொதுவாக இது சிரமமான இடம்தான். {e} ஆனால் {P} தன் {where} வீட்டில் பலமாக இருப்பதால், உங்களுக்குப் பெரிய பாதிப்பு இருக்காது." if ta
-                else f"Normally this is a hard place. {e} But {P} is strong in {where}, so it won't hurt you much.")
+        return (f"பொதுவாக இது சிரமமான இடம்தான். {e} ஆனால் {P} தன் {where} வீட்டில் பலமாக இருப்பதால், பெரும்பாலும் உங்களுக்குப் பெரிய பாதிப்பு இருக்காது." if ta
+                else f"Normally this is a hard place. {e} But {P} is strong in {where}, so it most probably won't hurt you much.")
     if b:
-        return (f"பொதுவாக இது நல்ல இடம்தான். {e} ஆனால் {P} நீச வீட்டில் பலமிழந்து இருப்பதால், இந்த நன்மை உங்களுக்குக் குறைவாகவே கிடைக்கும்." if ta
+        return (f"பொதுவாக இது நல்ல இடம்தான். {e} ஆனால் {P} நீச வீட்டில் பலமிழந்து இருப்பதால், இந்த நன்மை பெரும்பாலும் உங்களுக்குக் குறைவாகவே கிடைக்கும்." if ta
                 else f"Normally this is a good place for you. {e} But {P} is weak in its sign of fall, so you may get less of it.")
     if j["good"]:
         return f"நல்ல செய்தி — இது உங்களுக்குச் சாதகமான அமைப்பு. {e}" if ta else f"This works in your favour. {e}"
     return f"இந்த அமைப்பு உங்களுக்குச் சாதகமாக இல்லை; கொஞ்சம் கவனமாக இருங்கள். {e}" if ta else f"This is not in your favour right now. {e}"
+
+
+def _short(p: str, house: int, lang: str) -> str:
+    """Planet and house only, for a card after the summary has given the dates."""
+    return f"{_pname(p, lang)} ({house}-ஆம் இடம்):" if lang == "ta" else f"{_cap(_pname(p, lang))} ({_ord(house, 'en')}):"
 
 
 def _say(p: str, seg: dict, j: dict, period: str, lang: str, first: bool = True, area: str | None = None) -> str:
@@ -348,15 +357,15 @@ def _then(p: str, cur: dict, nxt: dict, period: str, lang: str, area: str | None
     if lang == "ta":
         move = f"{when} முதல் {_pname(p, lang)} {_place(h, True)}ப் பெயர்ச்சியாகிறார்{lab}."
         if cur and _ok(nxt) and not _ok(cur):
-            return f"{move} அப்போது உங்கள் நிலைமை நல்லபடியாக மாறும். {e}"
+            return f"{move} அப்போது பெரும்பாலும் உங்கள் நிலைமை நல்லபடியாக மாறும். {e}"
         if cur and _ok(cur) and not _ok(nxt):
-            return f"{move} அப்போது உங்களுக்குச் சிரமங்கள் சற்றுக் கூடும். {e}"
+            return f"{move} அப்போது பெரும்பாலும் உங்களுக்குச் சிரமங்கள் சற்றுக் கூடும். {e}"
         return f"{move} {_verdict(p, nxt['j'], lang, area)}"
     move = f"From {when}, {_pname(p, lang)} moves to your {_ord(h, 'en')}{lab}."
     if cur and _ok(nxt) and not _ok(cur):
-        return f"{move} Then things get better for you. {e}"
+        return f"{move} Then things most probably get better for you. {e}"
     if cur and _ok(cur) and not _ok(nxt):
-        return f"{move} Then things get harder for you. {e}"
+        return f"{move} Then things most probably get harder for you. {e}"
     return f"{move} {_verdict(p, nxt['j'], lang, area)}"
 
 
@@ -404,7 +413,7 @@ def reading(rasi: int, period: str, today: dt.date | None = None, year: str = "t
     for p in lead:
         for seg in segs[p]:
             full = seg
-            seg = dict(seg, end=seg["end"] if seg["end"] is not None and seg["end"] <= b else None,
+            seg = dict(seg, end=seg["end"] if seg["end"] is not None and seg["end"] <= b else None, until=full["end"],
                        began=seg["start"] <= a + 1e-6, current=seg["start"] <= max(a, now) + 1e-6)
             mid = max(seg["start"], a) + (min(seg["end"] or b, b) - max(seg["start"], a)) / 2
             j = next(x for x in judge(rasi, mid, movers) if x["planet"] == p)
@@ -415,12 +424,15 @@ def reading(rasi: int, period: str, today: dt.date | None = None, year: str = "t
                             "areas": _effect(p, j["house"])["areas"]})
 
     def text(lang: str) -> dict:
+        told = []                      # factors already described in full
+
         def summary_lines() -> list[str]:
             out = []
             if period == "day":
                 moon = [x for x in factors if x["planet"] == "Moon"]
                 f = next((x for x in moon if (x["seg"]["end"] or 1e12) > max(now, a)), moon[0])   # where it is now
                 out.append(_say("Moon", f["seg"], f["j"], period, lang))
+                told.append(f)
             if period == "week":
                 ch = [x for x in factors if x["planet"] == "Moon" and x["house"] == 8]
                 if ch:
@@ -431,10 +443,12 @@ def reading(rasi: int, period: str, today: dt.date | None = None, year: str = "t
             for p in (["Sun", "Mars"] if period in ("week", "month") else []):
                 for x in [x for x in factors if x["planet"] == p and live(x)]:
                     out.append(_say(p, x["seg"], x["j"], period, lang))
+                    told.append(x)
             for p in ("Saturn", "Jupiter") + (("Rahu",) if period == "year" else ()):
                 xs = [x for x in factors if x["planet"] == p and live(x)]
                 for i, x in enumerate(xs):
                     out.append(_say(p, x["seg"], x["j"], period, lang, first=i == 0))
+                    told.append(x)
             return out
 
         def area_line(ar: str) -> str:
@@ -450,10 +464,14 @@ def reading(rasi: int, period: str, today: dt.date | None = None, year: str = "t
             here = max(now, a)
             i = next((k for k, x in enumerate(same) if (x["seg"]["end"] or 1e12) > here), 0)
             cur = same[i]
+            # the summary above already says where the planet is and for how long
+            stated = any(f is cur for f in told)
+            stay = _short(planet, cur["house"], lang) if stated else _stay(planet, cur["seg"], cur["house"], period, lang)
             if ar in cur["areas"]:
-                line = _say(planet, cur["seg"], cur["j"], period, lang, area=ar)
+                line = f"{stay} {_verdict(planet, cur['j'], lang, ar)}"
             else:
-                line = f"{_stay(planet, cur['seg'], cur['house'], period, lang)} {_untouched(ar, lang)}"
+                line = f"{stay} {_untouched(ar, lang)}"
+            told.append(cur)
             nxt = same[i + 1] if i + 1 < len(same) else None
             if nxt:
                 line = f"{line} {_then(planet, cur, nxt, period, lang, area=ar)}".rstrip()

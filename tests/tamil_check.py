@@ -71,7 +71,11 @@ def _strings(value):
 def source_texts():
     for pattern in SOURCE_GLOBS:
         for path in sorted(ROOT.glob(pattern)):
-            if path.name not in SKIP:
+            if path.name == "chat_guard.py":   # its search patterns hold word stems and slang, not text people read
+                sys.path.insert(0, str(ROOT))
+                import chat_guard
+                yield from _strings([chat_guard.REPLIES, chat_guard.PREFIX])
+            elif path.name not in SKIP:
                 yield path.read_text(encoding="utf-8")
 
 

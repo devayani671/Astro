@@ -6,6 +6,9 @@
   const sec = document.querySelector("#home .av-today"), old = sec && sec.querySelector(".av-today-grid");
   if (!old || typeof PalanCard === "undefined") return;
   const tt = (ta, en) => (lang === "en" ? en : ta);
+  /* "today" words only on today's card; a card for another date says it plainly */
+  const istToday = () => new Date(Date.now() + 19800e3).toISOString().slice(0, 10);
+  const td = (c, ta, en, taOther, enOther) => (c && c.date !== istToday() ? tt(taOther, enOther) : tt(ta, en));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const two = s => s.split("|").map(x => x.split("/"));
   const DAYS = two("ஞாயிற்றுக்கிழமை/Sunday|திங்கட்கிழமை/Monday|செவ்வாய்க்கிழமை/Tuesday|புதன்கிழமை/Wednesday|வியாழக்கிழமை/Thursday|வெள்ளிக்கிழமை/Friday|சனிக்கிழமை/Saturday");
@@ -155,10 +158,10 @@ ${X(850, 248, 56, `${tt(c.tamil.month, c.tamil.month_en)} ${c.tamil.day}`, { f: 
 ${X(600, 738, 72, tt("இனிய காலை வணக்கம்", "Good morning"), { fit: 1000 })}
 ${cell(72, 770, tt("திதி", "Tithi"), tt(c.tithi.name_ta, c.tithi.name), c.tithi.ends ? tt(`${at(c.tithi.ends)} வரை`, `till ${at(c.tithi.ends)}`) : "", "#FFFFFF", "#F0D3A4", INK, W1)}${cell(612, 770, tt("நட்சத்திரம்", "Star"), tt(c.star.name_ta, c.star.name), c.star.ends ? tt(`${at(c.star.ends)} வரை`, `till ${at(c.star.ends)}`) : "", "#FFFFFF", "#F0D3A4", INK, W1)}
 ${cell(72, 990, tt("நல்ல நேரம்", "Good time"), g[0] || "—", g[1] || "", G1, L1, GN, GN)}${cell(612, 990, tt("ராகு காலம்", "Rahu kalam"), bare(c.rahu), tt("எமகண்டம் ", "Yamagandam ") + bare(c.ema), R1, L2, RT, RT)}
-${items(72, 1210, tt("இன்று செய்ய", "Do today"), list.yes, GN, G1, L1, "yes")}${items(612, 1210, tt("இன்று தவிர்க்க", "Avoid today"), list.no, RT, R1, L2, "no")}
-<rect x="72" y="1692" width="1056" height="92" rx="28" fill="${W1}"/>${X(600, 1755, 52, tt("இன்றைய விசேஷம்: ", "Today: ") + special(c), { f: "#FFE3A0", fit: 1010 })}
+${items(72, 1210, td(c, "இன்று செய்ய", "Do today", "செய்ய வேண்டியவை", "To do"), list.yes, GN, G1, L1, "yes")}${items(612, 1210, td(c, "இன்று தவிர்க்க", "Avoid today", "தவிர்க்க வேண்டியவை", "To avoid"), list.no, RT, R1, L2, "no")}
+<rect x="72" y="1692" width="1056" height="92" rx="28" fill="${W1}"/>${X(600, 1755, 52, td(c, "இன்றைய விசேஷம்: ", "Today: ", "விசேஷம்: ", "Special: ") + special(c), { f: "#FFE3A0", fit: 1010 })}
 ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.event.en}`) : `${v[0]}: ${v[1]}`, { w: 600, f: INK, fit: 1050 })}
-<rect x="72" y="1872" width="1056" height="82" rx="28" fill="#F3D08A"/>${X(104, 1929, 45, MANTRA[c.deity] || "ஓம்", { a: "start", fit: 480 })}${X(1096, 1929, 45, tt("இன்று வணங்குங்கள்: ", "Pray to: ") + god, { a: "end", fit: 500 })}</svg>`;
+<rect x="72" y="1872" width="1056" height="82" rx="28" fill="#F3D08A"/>${X(104, 1929, 45, MANTRA[c.deity] || "ஓம்", { a: "start", fit: 480 })}${X(1096, 1929, 45, td(c, "இன்று வணங்குங்கள்: ", "Pray to: ", "வணங்குங்கள்: ", "Pray to: ") + god, { a: "end", fit: 500 })}</svg>`;
   }
   /* PNG of that picture, with its fonts built in */
   const dataUrl = b => new Promise(ok => { const q = new FileReader(); q.onload = () => ok(q.result); q.readAsDataURL(b); });
@@ -166,7 +169,7 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
   const FONTS = [["Mukta Malar", 600, "mukta-600-latin", "U+0000-00FF,U+2013-2014,U+2018-201D"], ["Mukta Malar", 600, "mukta-600-tamil", "U+0964-0965,U+0B82-0BFA,U+200C-200D"], ["Mukta Malar", 700, "mukta-700-latin", "U+0000-00FF,U+2013-2014,U+2018-201D"], ["Mukta Malar", 700, "mukta-700-tamil", "U+0964-0965,U+0B82-0BFA,U+200C-200D"], ["Av Digits", 600, "digits-600-latin", "U+0030-003A"], ["Av Digits", 700, "digits-700-latin", "U+0030-003A"]];
   async function png(el) {
     if (!fontCss) fontCss = (await Promise.all(FONTS.map(async ([f, w, file, r]) => {
-      const res = await fetch(`fonts/${file}.woff2`);
+      const res = await fetch(`/fonts/${file}.woff2`);
       if (!res.ok) return "";
       const url = await dataUrl(await res.blob());
       return `@font-face{font-family:"${f}";font-weight:${w};src:url(${url}) format("woff2");unicode-range:${r}}`;
@@ -226,7 +229,7 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
       <div class="tc-three">${wide("way", tt("சூலம்", "Soolam"), x.soolam, tt("பரிகாரம்", "Remedy") + ": " + x.remedy)}${wide("sun", tt("நாள்", "Day type"), tt(x.naal[0], x.naal[1]), tt(x.naal[2], x.naal[3]))}${wide("moon", tt("சந்திராஷ்டமம்", "Chandrashtamam"), tt(...RASI[x.ashtama]), x.ashtamaNext ? x.ashtamaNext.slice(2) : x.ashtamaStar)}</div></div>
     <div class="tc-gowri"><div class="tc-tabs"><button type="button" data-tab="gowri" aria-pressed="${table === "gowri"}">${tt("கௌரி பஞ்சாங்கம்", "Gowri panchangam")}</button><button type="button" data-tab="horai" aria-pressed="${table === "horai"}">${tt("ஹோரை", "Horai")}</button><span>${tt("பச்சை: நல்ல நேரம்", "Green: good time")}</span></div>
       <div class="tc-slots ${table}">${sl.map((q, n) => `<b>${n ? tt("இரவு", "Night") : tt("பகல்", "Day")}</b><div>${q.map(k => `<span${k[2] ? ' class="g"' : ""}><small>${k[0]}</small>${k[1]}</span>`).join("")}</div>`).join("")}</div></div>
-    <div class="tc-pray"><div>${pic ? `<img src="${pic.url}" alt="">` : lotus}<p>${tt("இன்று வழிபட வேண்டிய தெய்வம்", "Pray today to")}<b>${godName(c)}</b>${MANTRA[c.deity] || ""}</p></div>${temples.length ? `<div><h3>${tt("இன்று சிறப்பு பூஜை உள்ள கோயில்கள்", "Special poojas at temples today")}</h3><ul>${temples.slice(0, 3).map(t => `<li>${ic("temple")}<span><b>${esc(tt(t.name.ta, t.name.en))}</b>${esc(tt(t.event.ta, t.event.en))}</span></li>`).join("")}</ul></div>` : `<div><h3>${v[0]}</h3><p class="tc-verse">${v[1]}<br>${v[2]}</p></div>`}</div>`;
+    <div class="tc-pray"><div>${pic ? `<img src="${pic.url}" alt="">` : lotus}<p>${td(c, "இன்று வழிபட வேண்டிய தெய்வம்", "Pray today to", "அன்று வழிபட வேண்டிய தெய்வம்", "Pray that day to")}<b>${godName(c)}</b>${MANTRA[c.deity] || ""}</p></div>${temples.length ? `<div><h3>${td(c, "இன்று சிறப்பு பூஜை உள்ள கோயில்கள்", "Special poojas at temples today", "அன்று சிறப்பு பூஜை உள்ள கோயில்கள்", "Special poojas at temples that day")}</h3><ul>${temples.slice(0, 3).map(t => `<li>${ic("temple")}<span><b>${esc(tt(t.name.ta, t.name.en))}</b>${esc(tt(t.event.ta, t.event.en))}</span></li>`).join("")}</ul></div>` : `<div><h3>${v[0]}</h3><p class="tc-verse">${v[1]}<br>${v[2]}</p></div>`}</div>`;
   }
   const doors = (c, pic) => {
     const x = extras(c), g = (c.nalla_neram || []).slice(0, 2).map(w => span(win(w)));
@@ -236,7 +239,7 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
     <span class="tc-door l"><span class="tc-in"><span class="tc-date"><b class="tc-num">${+c.date.slice(8)}</b><span><b>${tt(...MON[+c.date.slice(5, 7) - 1])} ${c.date.slice(0, 4)}</b>${tt(...DAYS[x.d])}</span><span class="tc-day"><b>${c.tamil.day}</b>${esc(tt(c.tamil.month, c.tamil.month_en))}</span></span>
       <span class="tc-bits">${bit("rise", tt("சூரிய உதயம்", "Sunrise"), at(c.sunrise), "", "sm")}${bit("set", tt("அஸ்தமனம்", "Sunset"), at(c.sunset), "", "sm")}${bit("moon", tt("திதி", "Tithi"), esc(tt(c.tithi.name_ta, c.tithi.name)), till(c.tithi.ends))}${bit("star", tt("நட்சத்திரம்", "Star"), esc(tt(c.star.name_ta, c.star.name)), till(c.star.ends))}</span></span></span>
     <span class="tc-door r"><span class="tc-in"><span class="tc-fine">${tt("நல்ல நேரம்", "Good time")}${g.map(q => `<b>${q}</b>`).join("")}</span>
-      <span class="tc-times">${time(tt("ராகு காலம்", "Rahu kalam"), span(c.rahu))}${time(tt("எமகண்டம்", "Yamagandam"), span(c.ema))}${time(tt("குளிகை", "Kuligai"), span(c.kuligai))}</span><span class="tc-spec">${tt("இன்றைய விசேஷம்", "Today")}<b>${esc(special(c))}</b></span></span></span>
+      <span class="tc-times">${time(tt("ராகு காலம்", "Rahu kalam"), span(c.rahu))}${time(tt("எமகண்டம்", "Yamagandam"), span(c.ema))}${time(tt("குளிகை", "Kuligai"), span(c.kuligai))}</span><span class="tc-spec">${td(c, "இன்றைய விசேஷம்", "Today", "விசேஷம்", "Special")}<b>${esc(special(c))}</b></span></span></span>
     <span class="tc-mid">${shrine(pic)}<b>${MANTRA[c.deity] || "ஓம்"}</b><span class="tc-seal">${tt("கதவைத் திறந்து பாருங்கள்", "Open the doors")}</span></span>`;
   };
 
@@ -252,12 +255,12 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
   shutTop.type = "button"; shutTop.className = "tc-shut tc-shut-top"; shutTop.hidden = true;
   /* closing the doors goes back to the home page with the closed doors in view, not to the top of the page */
   let toDoors = false;
-  const goHome = () => { toDoors = true; location.hash = "#home"; };
+  const goHome = () => { toDoors = true; go("home"); };
   const track = (name, label) => window.ajTrack && window.ajTrack(name, label);   // insights (track.js)
   shutTop.onclick = () => { track("door_close", "top button"); goHome(); };
   /* the பஞ்சாங்கம் menu item opens the Panchangam page straight away (its link is #panchangam) */
   document.querySelector("#panchangam .av-head")?.append(shutTop);
-  const onPage = () => location.hash.slice(1).split("/")[0] === "panchangam";
+  const onPage = () => here().slice(1).split("/")[0] === "panchangam";
   function place() {
     if (!card) return;
     if (onPage() && page) {
@@ -269,12 +272,14 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
       if (box.parentNode !== sec) old.after(box);
       $(".tc-open").hidden = true; $(".tc-gate").hidden = false; shutTop.hidden = true;
       $(".tc-gate").classList.remove("go");
-      if (toDoors) {   // after the page has been put back at the top (showView in app.js)
+      if (toDoors) {
         toDoors = false;
-        requestAnimationFrame(() => requestAnimationFrame(() => {
+        /* go() and showView put the page at its top after this runs; a microtask still runs before the
+           browser paints, so the doors are in view from the first frame (no flash of the page top) */
+        queueMicrotask(() => {
           $(".tc-gate").scrollIntoView({ block: "center" });
           $(".tc-gate").focus({ preventScroll: true });
-        }));
+        });
       }
     }
   }
@@ -303,7 +308,7 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
     busy = true;
     track("door_open", "doors");
     $(".tc-gate").classList.add("go");
-    setTimeout(() => { busy = false; location.hash = "#panchangam"; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1500);
+    setTimeout(() => { busy = false; go("panchangam"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1500);
   };
   $(".tc-shut").onclick = () => {
     track("door_close", "bottom button");
@@ -322,7 +327,7 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
   $(".dl").onclick = async () => { track("panchangam_save", card.date); save(await file()); note(tt("படத்தைச் சேமித்துவிட்டோம்.", "Image saved.")); };
   $(".wa").onclick = async () => {
     track("panchangam_share", card.date);
-    const f = await file(), text = tt("இன்றைய பஞ்சாங்கம், AstroJothidam", "Today’s panchangam, AstroJothidam");
+    const f = await file(), text = td(card, "இன்றைய பஞ்சாங்கம், AstroJothidam", "Today’s panchangam, AstroJothidam", "பஞ்சாங்கம், AstroJothidam", "Panchangam, AstroJothidam");
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text }); } catch (e) { /* cancelled */ } return; }
     save(f);
     note(tt("படத்தைச் சேமித்துவிட்டோம். இப்போது WhatsApp-இல் இணைத்து அனுப்புங்கள்.", "Image saved. Attach it in WhatsApp to send."));
@@ -330,17 +335,31 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
   };
 
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", draw));
-  const day = (new URLSearchParams(location.search).get("card") || "").match(/^\d{4}-\d{2}-\d{2}$/);
-  getJson("/api/card" + (day ? "?day=" + day[0] : "")).then(async c => {
-    pic = await PalanCard.findPicture(c.deity);
-    temples = c.temples || await fetch("temples.json").then(r => (r.ok ? r.json() : {})).then(all => all[c.date] || []).catch(() => []);
-    card = c;
-    draw();
-    old.after(box);
-    old.hidden = true;                       /* the old panel stays if anything above fails */
-    draw();
-    place();
-    list = await coming(c.date);
-    draw();
-  }).catch(e => console.error("temple.js", e));
+  /* the day to show: /panchangam/2027-01-15 or ?card=2027-01-15, else today */
+  const askedDay = () => {
+    const sub = onPage() ? here().slice(1).split("/")[1] || "" : "";
+    const d = (sub || new URLSearchParams(location.search).get("card") || "").match(/^\d{4}-\d{2}-\d{2}$/);
+    return d ? d[0] : "";
+  };
+  let shown = null, loading = 0;
+  function load(day) {
+    shown = day;
+    const mine = ++loading;
+    getJson("/api/card" + (day ? "?day=" + day : "")).then(async c => {
+      const p = await PalanCard.findPicture(c.deity);
+      const t = c.temples || await fetch("/temples.json").then(r => (r.ok ? r.json() : {})).then(all => all[c.date] || []).catch(() => []);
+      if (mine !== loading) return;          /* a later day was asked for meanwhile */
+      pic = p; temples = t; card = c;
+      draw();
+      if (box.parentNode !== page && box.parentNode !== sec) old.after(box);
+      old.hidden = true;                     /* the old panel stays if anything above fails */
+      draw();
+      place();
+      const next = await coming(c.date);
+      if (mine === loading) { list = next; draw(); }
+    }).catch(e => console.error("temple.js", e));
+  }
+  load(askedDay());
+  /* moving to another day's address, or back to today's (the home page doors show today), loads that day */
+  addEventListener("hashchange", () => { if (askedDay() !== shown) load(askedDay()); });
 })();

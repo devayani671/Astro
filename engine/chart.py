@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from . import ephemeris, panchangam
 from .constants import PLANETS, PLANETS_TA, SIGNS, SIGNS_TA
 from .dasha import YEAR_DAYS, vimshottari
-from .yogas import sevvai_dosham, yogas
+from .yogas import kala_sarpa, rahu_ketu_dosham, sevvai_dosham, yogas
 from .zodiac import (dasamsa_index, dignity, nakshatra, navamsa_index,
                      sign_index)
 
@@ -116,7 +116,8 @@ def compute_chart(birth: BirthDetails, node: str = "mean") -> dict:
         "panchangam": panchangam.with_uncertainty(
             moment, birth.latitude, birth.longitude, birth.uncertainty_minutes),
     }
-    chart["doshas"] = {"sevvai": sevvai_dosham(chart)}
+    chart["doshas"] = {"sevvai": sevvai_dosham(chart), "rahu_ketu": rahu_ketu_dosham(chart),
+                       "kala_sarpa": kala_sarpa(chart)}
     chart["yogas"] = yogas(chart)
     chart["rulebook"] = rulebook.evaluate(chart)
     return chart

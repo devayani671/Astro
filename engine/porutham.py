@@ -44,7 +44,8 @@ RAJJU_OF = {n: r for r, stars in _RAJJU_OF.items() for n in stars}
 
 VEDHA_PAIRS = {frozenset(p) for p in [
     (0, 17), (1, 16), (2, 15), (3, 14), (5, 21), (6, 20), (7, 19), (8, 18),
-    (9, 26), (10, 25), (11, 24), (12, 23), (4, 22), (13, 22)]}
+    (9, 26), (10, 25), (11, 24), (12, 23),
+    (4, 13), (4, 22), (13, 22)]}   # Mrigasira, Chitra and Dhanishta are vedha to one another
 
 # Rasis the sign "holds sway over" (vasya).
 VASYA = {
@@ -165,11 +166,13 @@ RULES = {"dina": _dina, "gana": _gana, "mahendra": _mahendra,
          "vedha": _vedha}
 
 
-def sevvai_comparison(bride: dict, groom: dict) -> dict:
-    """Compares the two Sevvai dosham results. Dosham on both sides is said to
-    balance out; dosham on one side only is the case that needs care."""
-    b = bride["doshas"]["sevvai"]["status"]
-    g = groom["doshas"]["sevvai"]["status"]
+def sevvai_comparison(bride: dict, groom: dict, key: str = "sevvai") -> dict:
+    """Compares the two Sevvai (or, with key="rahu_ketu", Rahu-Ketu) dosham results.
+    Dosham on both sides is said to balance out; dosham on one side only is the
+    case that needs care."""
+    # a dosham that an exception rule cancels counts as no dosham
+    b = bride["doshas"][key]["status"].replace("cancelled", "none")
+    g = groom["doshas"][key]["status"].replace("cancelled", "none")
     if "unclear" in (b, g):
         outcome = "unclear"
     elif b == g == "none":
@@ -182,17 +185,32 @@ def sevvai_comparison(bride: dict, groom: dict) -> dict:
         outcome = "bride_only" if b == "present" else "groom_only"
     else:
         outcome = "mild"                       # one side reduced, other none
-    return {"bride": b, "groom": g, "outcome": outcome}
+    return {"bride": bride["doshas"][key]["status"], "groom": groom["doshas"][key]["status"], "outcome": outcome}
 
 
-def verdict(matched: int, unknown: int, failed: set, sevvai: str) -> str:
-    """incomplete / good / acceptable / needs_review. Draft thresholds."""
+ONE_SIDED = ("bride_only", "groom_only")
+HAS = ("present", "reduced")
+
+
+def cross_balance(sevvai: dict, rahu_ketu: dict) -> None:
+    """Tradition says a Sevvai dosham on one side is balanced by a Rahu-Ketu
+    dosham on the other side, and the other way round."""
+    for this, other in ((sevvai, rahu_ketu), (rahu_ketu, sevvai)):
+        if this["outcome"] in ONE_SIDED:
+            partner = "groom" if this["outcome"] == "bride_only" else "bride"
+            if other[partner] in HAS:
+                this["outcome"] = "balanced_other"
+
+
+def verdict(matched: int, unknown: int, failed: set, sevvai: str, rahu_ketu: str = "none") -> str:
+    """incomplete / good / acceptable / needs_review. Draft thresholds.
+    A dosham on one side only (Sevvai or Rahu-Ketu) lowers the level by one."""
     if unknown:
         return "incomplete"
     if failed & set(CRITICAL):
         return "needs_review"
     level = 2 if matched >= 7 else 1 if matched >= 6 else 0
-    if sevvai in ("bride_only", "groom_only"):
+    if sevvai in ONE_SIDED or rahu_ketu in ONE_SIDED:
         level -= 1
     return ("needs_review", "acceptable", "good")[max(level, 0)]
 
@@ -207,9 +225,13 @@ def match(bride_chart: dict, groom_chart: dict) -> dict:
     unknown = sum(i["ok"] is None for i in items)
     failed = {i["key"] for i in items if i["ok"] is False}
     sevvai = sevvai_comparison(bride_chart, groom_chart)
+    rahu_ketu = sevvai_comparison(bride_chart, groom_chart, "rahu_ketu")
+    cross_balance(sevvai, rahu_ketu)
     return {
         "bride": b, "groom": g, "poruthams": items,
         "matched": matched, "failed_count": len(failed), "unknown": unknown,
-        "sevvai": sevvai,
-        "verdict": verdict(matched, unknown, failed, sevvai["outcome"]),
+        "sevvai": sevvai, "rahu_ketu": rahu_ketu,
+        "kala_sarpa": {"bride": bride_chart["doshas"]["kala_sarpa"]["status"],
+                       "groom": groom_chart["doshas"]["kala_sarpa"]["status"]},
+        "verdict": verdict(matched, unknown, failed, sevvai["outcome"], rahu_ketu["outcome"]),
     }

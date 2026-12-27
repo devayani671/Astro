@@ -35,7 +35,9 @@
   const urlOf = (p, day) => `/api/palan?rasi=${st.r}&period=${KEYS[p]}` + (p === 3 ? `&year=${st.y}` : "") + (day ? `&day=${day}` : "");
   try { const y = localStorage.getItem("palanYear"); if (y === "tamil" || y === "english") st.y = y; } catch (e) { /* private mode */ }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const hashDay = () => ((location.hash.split("/")[1] || "").match(/^\d{4}-\d{2}-\d{2}$/) || [])[0];
+  const hashDay = () => ((here().split("/")[1] || "").match(/^\d{4}-\d{2}-\d{2}$/) || [])[0];
+  /* a reading for another date (/rasi-palan/2027-01-14) must not call itself "today" */
+  const otherDay = () => { const d = hashDay(); return Boolean(d) && d !== new Date(Date.now() + 19800e3).toISOString().slice(0, 10); };
   /* fetch the other tabs of the rasi on screen in the background, one at a time */
   function prefetch() {
     const p = [0, 1, 2, 3].find(i => !st.read[keyOf(i)]);
@@ -96,8 +98,11 @@
     const good = ready ? L(d.good) : "", care = ready ? L(d.care) : "";
     const T = ready ? d.today : null, lk = T && T.luck, rm = T && T.remedy;
     const nn = st.p === 0 && st.card && st.card.nalla_neram && st.card.nalla_neram[0];   // a good time is for today only
-    const HEAD = [["இன்றைய", "Today's", "இன்று", "today"], ["இந்த வார", "This week's", "இந்த வாரம்", "this week"],
-      ["இந்த மாத", "This month's", "இந்த மாதம்", "this month"], ["இந்த ஆண்டு", "This year's", "இந்த ஆண்டு", "this year"]][st.p];
+    const HEAD = (otherDay()
+      ? [["அன்றைய", "That day's", "அன்று", "that day"], ["அந்த வார", "That week's", "அந்த வாரம்", "that week"],
+        ["அந்த மாத", "That month's", "அந்த மாதம்", "that month"], ["அந்த ஆண்டு", "That year's", "அந்த ஆண்டு", "that year"]]
+      : [["இன்றைய", "Today's", "இன்று", "today"], ["இந்த வார", "This week's", "இந்த வாரம்", "this week"],
+        ["இந்த மாத", "This month's", "இந்த மாதம்", "this month"], ["இந்த ஆண்டு", "This year's", "இந்த ஆண்டு", "this year"]])[st.p];
     const luck = !ready ? "" : `<div class="pl-box"><h3>${ic("star")}${tt(`${HEAD[0]} அதிர்ஷ்டம்`, `${HEAD[1]} luck`)}</h3>
       ${lk ? row("planet", tt("துணை நிற்கும் கிரகம்", "Helping planet"), `${L(lk.planet_name)} (${lk.basis === "lord" ? tt("ராசி அதிபதி", "rasi lord") : tt(`${lk.house}-ஆம் இடம்`, `${nth(lk.house)} house`)})`)
         + row("drop", tt("அதிர்ஷ்ட நிறம்", "Lucky colour"), `<i class="pl-sw" style="background:${lk.colour.hex}"></i>${L(lk.colour)}`)
@@ -134,14 +139,14 @@
             <div class="pl-top">
               <span class="pl-badge">${rasi(st.r, 44)}</span>
               <h2>${tt(nta, nen)}</h2>
-              <span class="pl-when">${ic("cal")}<span>${ready ? L(d.label) : ""} <em>(${tt(per[0], per[1])})</em></span></span>
+              <span class="pl-when">${ic("cal")}<span>${ready ? L(d.label) : ""}${otherDay() ? "" : ` <em>(${tt(per[0], per[1])})</em>`}</span></span>
             </div>
             <div class="pl-body">
               ${ready ? `<div class="pl-quote"><span class="pl-mark" aria-hidden="true">“</span><div>
                   <h3>${tt("கிரகங்கள் உங்களுக்குச் சொல்வது (கோசாரம்)", "What the planets say for you (gochara)")}</h3>
                   <ul>${why.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
                 <div class="pl-areas">${areas}</div>
-                ${good || care ? `<div class="pl-tips">${good ? `<div class="pl-tip"><b>${ic("star")}${tt("உங்களுக்குச் சாதகமானது", "In your favour")}</b><p>${good}</p></div>` : ""}${care ? `<div class="pl-tip care"><b>${ic("info")}${tt("கவனிக்க வேண்டியது", "Take care")}</b><p>${care}</p></div>` : ""}</div>` : ""}` : `<p class="pl-status">${status}</p>`}
+                ${good || care ? `<div class="pl-tips">${good ? `<div class="pl-tip"><b>${ic("star")}${tt("உங்களுக்குச் சாதகமானது", "In your favour")}</b><p>${good}</p></div>` : ""}${care ? `<div class="pl-tip care"><b>${ic("info")}${tt("கவனிக்க வேண்டியது", "Take care")}</b><p>${care}</p></div>` : ""}</div>` : ""}` : `<p class="pl-status">${status}</p>${d === "error" ? `<button type="button" class="pl-retry">${tt("மீண்டும் முயலுங்கள்", "Try again")}</button>` : ""}`}
             </div>
           </section>
           <aside class="pl-side">
@@ -154,10 +159,12 @@
     if (again) root.querySelector(again)?.focus({ preventScroll: true });
     if (scrollY !== y) scrollTo(0, y);
     requestAnimationFrame(() => { root.style.minHeight = ""; });
+    const retry = root.querySelector(".pl-retry");
+    if (retry) retry.onclick = () => { delete st.read[keyOf(st.p)]; draw(); };
     root.querySelector("#pl-wa").onclick = () => {
       if (!ready) return;
-      const text = [`${tt(nta, nen)} ${tt("ராசி", "Rasi")} · ${tt(per[0], per[1])} (${tt(d.label.ta, d.label.en)})`, "",
-        ...why.slice(0, 3), "", `AstroJothidam · ${location.origin}/#palan`].join("\n");
+      const text = [`${tt(nta, nen)} ${tt("ராசி", "Rasi")} · ${otherDay() ? tt(d.label.ta, d.label.en) : `${tt(per[0], per[1])} (${tt(d.label.ta, d.label.en)})`}`, "",
+        ...why.slice(0, 3), "", `AstroJothidam · ${location.origin}/rasi-palan`].join("\n");
       window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
     };
     root.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { st.p = +b.dataset.per; draw(); });
@@ -174,7 +181,7 @@
   }
   window.renderPalan = draw;
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", draw));
-  addEventListener("hashchange", () => { if (location.hash.startsWith("#palan")) { st.read = {}; loadCard(); draw(); } });
+  addEventListener("hashchange", () => { if (here().startsWith("#palan")) { st.read = {}; loadCard(); draw(); } });
   draw();
   loadCard();
 })();

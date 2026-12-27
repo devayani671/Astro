@@ -73,10 +73,10 @@ def good_now(chart, certainty, now, lang):
     ym = lambda m: _ym(int(m["month"][:4]), int(m["month"][5:7]), lang)
     if lang == "ta":
         ta = _ta()
-        head = {"good": "ஆம்! இந்த மாதம் உங்களுக்கு நல்ல காலம்.",
-                "steady": "இந்த மாதம் உங்களுக்குச் சாதாரண காலம் — பெரிய ஏற்றமும் இல்லை, பெரிய இறக்கமும் இல்லை.",
-                "slow": "உண்மையைச் சொல்கிறேன்: இந்த மாதம் உங்களுக்குக் கொஞ்சம் கடினமான காலம். பயப்பட வேண்டாம்; நிதானமாகச் செல்லுங்கள்."}[rating]
-        lines = [f"நேரடியாகச் சொல்கிறேன்: {head}"]
+        head = {"good": "பெரும்பாலும் இந்த மாதம் உங்களுக்கு நல்ல காலம்.",
+                "steady": "பெரும்பாலும் இந்த மாதம் உங்களுக்குச் சாதாரண காலம் — பெரிய ஏற்றமும் இல்லை, பெரிய இறக்கமும் இல்லை.",
+                "slow": "பெரும்பாலும் இந்த மாதம் உங்களுக்குக் கொஞ்சம் கடினமான காலம். பயப்பட வேண்டாம்; நிதானமாகச் செல்லுங்கள்."}[rating]
+        lines = [f"உங்கள் ஜாதகப்படி, {head}"]
         if good:
             lines.append("நன்றாக இருப்பவை: " + ", ".join(a[1] for a in good) + ".")
         if slow:
@@ -87,10 +87,10 @@ def good_now(chart, certainty, now, lang):
             lines.append(f"அடுத்த நல்ல மாதம்: {ym(nxt)}." if nxt else "அடுத்த 12 மாதங்களில் தனியாக நல்ல மாதம் என்று எதுவும் தெரியவில்லை; நிதானமாக முயற்சி செய்யுங்கள்.")
         lines.append("ஒவ்வொரு மாதத்தையும் 'எதிர்காலப் பலன்' பக்கத்தில் விரிவாகப் பாருங்கள்.")
         return {"answer": "\n".join(lines), "why": f"விம்சோத்தரி தசை புக்தி · குரு, சனி பெயர்ச்சி · {cal['library_version']}"}
-    head = {"good": "Yes! This month is a good time for you.",
-            "steady": "This month is an average time for you: no big rise, no big fall.",
-            "slow": "Honestly, this month is a difficult time for you. No need to worry; just go slowly."}[rating]
-    lines = [f"Straight answer: {head}"]
+    head = {"good": "this month is most probably a good time for you.",
+            "steady": "this month is most probably an average time for you: no big rise, no big fall.",
+            "slow": "this month is most probably a difficult time for you. No need to worry; just go slowly."}[rating]
+    lines = [f"By your chart, {head}"]
     if good:
         lines.append("Going well: " + ", ".join(a[2] for a in good) + ".")
     if slow:
@@ -156,30 +156,30 @@ def sade_sati(chart, certainty, now, lang):
         rasi = ta.SIGN[chart["planets"]["Moon"]["sign"]]
         if current:
             lead = "ஆம், இப்போது உங்களுக்கு" if current["kind"] == "sade" else "இப்போது ஏழரைச் சனி இல்லை; ஆனால் உங்களுக்கு"
-            lines.append(f"நேரடியாகச் சொல்கிறேன்: {lead} {names[current['kind']]} நடக்கிறது — "
+            lines.append(f"உங்கள் ஜாதகப்படி, {lead} {names[current['kind']]} நடக்கிறது — "
                          f"{_span(current['start'], current['end'], lang)}.")
             if str(n_now) in SATURN:
                 lines.append(f"இப்போது சனி உங்கள் ராசிக்கு {n_now}-ஆம் இடத்தில் ({SATURN[str(n_now)]['label']['ta']}): {SATURN[str(n_now)]['ta']}")
             lines.append(f"பயப்பட வேண்டாம்: இது {_ym(*current['end'], lang)} வாக்கில் முடியும்.")
         else:
-            lines.append(f"நேரடியாகச் சொல்கிறேன்: இப்போது உங்களுக்கு ஏழரைச் சனியோ அஷ்டமச் சனியோ இல்லை. "
+            lines.append(f"உங்கள் ஜாதகப்படி, இப்போது உங்களுக்கு ஏழரைச் சனியோ அஷ்டமச் சனியோ இல்லை. "
                          f"சனி உங்கள் ராசிக்கு {n_now}-ஆம் இடத்தில் இருக்கிறார்.")
         for k in ("sade", "ashtama", "ardha"):
             r = nxt[k]
             if r and r is not current:
                 lines.append(f"அடுத்த {names[k]}: {_span(r['start'], r['end'], lang)}.")
         g = GRAHAS["Saturn"]
-        lines.append(f"சனியின் சிரமம் குறைய, ஜோதிட நூல்கள் சொல்லும் பரிகாரம்: {g['deity']['ta']} வழிபாடு, {g['grain']['ta']} தானம்.")
+        lines.append(f"சனியின் சிரமம் குறைய நீங்கள் செய்ய வேண்டிய பரிகாரம்: {g['deity']['ta']} வழிபாடு, {g['grain']['ta']} தானம்.")
         lines.append(f"உங்கள் ராசி {rasi}; சனியின் பெயர்ச்சியை அதிலிருந்து எண்ணிப் பார்த்தோம்.")
         return {"answer": "\n".join(lines), "why": "சனிப் பெயர்ச்சி, ராசியிலிருந்து · பலதீபிகை 26-ஆம் அத்தியாயம்"}
     if current:
         lead = "yes, you are in" if current["kind"] == "sade" else "no Sade Sati now, but you are in"
-        lines.append(f"Straight answer: {lead} {names[current['kind']]} now: {_span(current['start'], current['end'], lang)}.")
+        lines.append(f"By your chart, {lead} {names[current['kind']]} now: {_span(current['start'], current['end'], lang)}.")
         if str(n_now) in SATURN:
             lines.append(f"Saturn is {n_now}{_th(n_now)} from your Moon sign ({SATURN[str(n_now)]['label']['en']}): {SATURN[str(n_now)]['en']}")
         lines.append(f"No need to fear: it ends around {_ym(*current['end'], lang)}.")
     else:
-        lines.append(f"Straight answer: you are not in Sade Sati or Ashtama Sani now. Saturn is {n_now}{_th(n_now)} from your Moon sign.")
+        lines.append(f"By your chart, you are not in Sade Sati or Ashtama Sani now. Saturn is {n_now}{_th(n_now)} from your Moon sign.")
     for k in ("sade", "ashtama", "ardha"):
         r = nxt[k]
         if r and r is not current:
@@ -238,24 +238,24 @@ def career(chart, certainty, now, lang):
     inside = [p for p, d in chart["planets"].items() if SIGNS.index(d["sign"]) == tenth]
     if lang == "ta":
         ta = _ta()
-        lines = [f"நேரடியாகச் சொல்கிறேன்: உங்களுக்கு மிகவும் பொருந்தும் துறைகள் — {WORK[nav_lord][0]}."]
+        lines = [f"உங்கள் ஜாதகப்படி, உங்களுக்குப் பெரும்பாலும் நன்கு பொருந்தும் துறைகள் — {WORK[nav_lord][0]}."]
         lines.append(f"ஏன்? உங்கள் 10-ஆம் வீட்டு (தொழில் ஸ்தானம்) அதிபதி {ta.PLANET[lord]}, நவாம்சத்தில் {ta.SIGN[d9]} ராசியில் இருக்கிறார். "
                      f"அதன் அதிபதி {ta.PLANET[nav_lord]}. பலதீபிகை சொல்லும் விதிப்படி, {ta.PLANET[nav_lord]} காட்டும் தொழில்களே உங்களுக்கு முதன்மை.")
         if inside:
             lines.append(f"உங்கள் 10-ஆம் வீட்டில் {ta.planets_of(inside)} {'இருக்கின்றனர்' if len(inside) > 1 else 'இருக்கிறார்'}; "
                          "இவர்களின் துறைகளும் உங்களுக்குத் துணை நிற்கும்.")
-        lines.append("சொந்த ஊரிலேயே சம்பாதிப்பீர்கள் என்று ஜாதகம் சொல்கிறது." if at_home
+        lines.append("பெரும்பாலும் சொந்த ஊரிலேயே சம்பாதிப்பீர்கள் என்று ஜாதகம் சொல்கிறது." if at_home
                      else "சொந்த ஊரை விட்டு வெளியே, அல்லது வெளிநாட்டில் சம்பாதிக்கும் வாய்ப்பு அதிகம் என்று ஜாதகம் சொல்கிறது.")
         if by_moon:
             lines.append("உங்கள் பிறந்த நேரம் உறுதியாக இல்லாததால், ராசியை லக்னமாக வைத்துக் கணித்திருக்கிறோம்.")
-        lines.append("இவை ஜோதிட நூல்கள் சொல்லும் வழிகாட்டல்; உங்கள் விருப்பமும் திறமையும்தான் முடிவு செய்ய வேண்டும். வேலை கிடைக்கும் காலத்துக்கு 'எப்போது நல்ல வேலை கிடைக்கும்?' என்று கேளுங்கள்.")
+        lines.append("இவை உங்கள் ஜாதகம் காட்டும் வழிகள்; எதைத் தேர்ந்தெடுப்பது என்பதை உங்கள் விருப்பமும் திறமையும்தான் தீர்மானிக்க வேண்டும். வேலை கிடைக்கும் காலத்துக்கு 'எப்போது நல்ல வேலை கிடைக்கும்?' என்று கேளுங்கள்.")
         return {"answer": "\n".join(lines), "why": f"10-ஆம் வீட்டு அதிபதி {ta.PLANET[lord]} · நவாம்ச அதிபதி {ta.PLANET[nav_lord]} · பலதீபிகை 5-ஆம் அத்தியாயம்"}
-    lines = [f"Straight answer: the fields that suit you best are {WORK[nav_lord][1]}."]
+    lines = [f"By your chart, the fields that most probably suit you best are {WORK[nav_lord][1]}."]
     lines.append(f"Why? The lord of your 10th house (career), {lord}, sits in {d9} in the navamsa, whose lord is {nav_lord}. "
                  f"By the rule in Phaladeepika, the work of {nav_lord} is your main line.")
     if inside:
         lines.append(f"{', '.join(inside)} {'sit' if len(inside) > 1 else 'sits'} in your 10th house, and their fields support you too.")
-    lines.append("Your chart says you will earn in your home town." if at_home
+    lines.append("Your chart says you will most probably earn in your home town." if at_home
                  else "Your chart says you are likely to earn away from your home town, or abroad.")
     if by_moon:
         lines.append("Your birth time is not certain, so this is counted from your Moon sign.")
@@ -274,14 +274,14 @@ def deity(chart, certainty, now, lang):
     gm, gs = GRAHAS[main], GRAHAS[sub]
     if lang == "ta":
         ta = _ta()
-        lines = [f"நேரடியாகச் சொல்கிறேன்: இப்போது உங்களுக்கு {ta._dasha_name(main, sub)} நடக்கிறது. "
+        lines = [f"உங்கள் ஜாதகப்படி, இப்போது உங்களுக்கு {ta._dasha_name(main, sub)} நடக்கிறது. "
                  f"அதனால் {gm['deity']['ta']} வழிபாடு உங்களுக்கு மிகவும் உகந்தது."]
         if gs["deity"]["ta"] != gm["deity"]["ta"]:
             lines.append(f"புக்தி நாதன் {ta.PLANET[sub]}; அவருக்கு உரிய தெய்வம் {gs['deity']['ta']}. இவரையும் சேர்த்து வணங்கலாம்.")
         lines.append(f"தானம்: {gm['grain']['ta']}" + (f", {gs['grain']['ta']}" if gs["grain"]["ta"] != gm["grain"]["ta"] else "") + ".")
         lines.append("இவை பலதீபிகை சொல்லும் கிரகங்களின் அதிதேவதைகள். உங்கள் குலதெய்வ வழிபாட்டையும் விட வேண்டாம்.")
         return {"answer": "\n".join(lines), "why": f"தசா நாதன் {ta.PLANET[main]}, புக்தி நாதன் {ta.PLANET[sub]} · பலதீபிகை 2-ஆம் அத்தியாயம்"}
-    lines = [f"Straight answer: you are in the {main} – {sub} period, so worship of {gm['deity']['en']} suits you most now."]
+    lines = [f"By your chart, you are in the {main} – {sub} period, so worship of {gm['deity']['en']} suits you most now."]
     if gs["deity"]["en"] != gm["deity"]["en"]:
         lines.append(f"The sub-period lord is {sub}, whose deity is {gs['deity']['en']}; you can pray to both.")
     lines.append(f"Give: {gm['grain']['en']}" + (f", {gs['grain']['en']}" if gs["grain"]["en"] != gm["grain"]["en"] else "") + ".")
@@ -289,4 +289,27 @@ def deity(chart, certainty, now, lang):
     return {"answer": "\n".join(lines), "why": f"dasha lord {main}, sub-period lord {sub} · Phaladeepika ch. 2"}
 
 
-INTENTS = {"goodnow": good_now, "sadesati": sade_sati, "careerfield": career, "deity": deity}
+def lucky(chart, certainty, now, lang):
+    """Lucky colour and direction for today, the same rule the Rasi Palan page uses: the planet
+    helping your Moon sign most today (or, on a day none helps, the sign's own lord)."""
+    if "moon_sign" in chart["birth_time"]["uncertain_facts"]:
+        return _needs_time(lang)
+    import rasi_palan
+    sign = chart["planets"]["Moon"]["sign"]
+    luck = rasi_palan.today_extras(SIGNS.index(sign), now.astimezone(rasi_palan.IST).date())["luck"]
+    colour, direction, planet = luck["colour"], luck["direction"], luck["planet_name"]
+    if lang == "ta":
+        rasi = _ta().SIGN[sign]
+        why = (f"இன்று உங்கள் {rasi} ராசிக்குத் துணை நிற்பவர் {planet['ta']}." if luck["basis"] == "transit"
+               else f"இன்று தனியாகத் துணை நிற்கும் கிரகம் இல்லை; அதனால் உங்கள் ராசி அதிபதி {planet['ta']} வழியே பார்க்கிறோம்.")
+        return {"answer": f"{why}\nஇன்றைய அதிர்ஷ்ட நிறம்: {colour['ta']}. அதிர்ஷ்டத் திசை: {direction['ta']}.\n"
+                          "எண் கணிதம் ஜாதகத்திலிருந்து வேறுபட்டது, அதனால் அதிர்ஷ்ட எண் சொல்வதில்லை. "
+                          "ஒவ்வொரு நாளுக்குமான நிறத்தை 'ராசி பலன்' பக்கத்தில் பாருங்கள்.", "why": f"{rasi} ராசி · {planet['ta']}"}
+    why = (f"Today {planet['en']} is the planet helping your Moon sign, {sign}." if luck["basis"] == "transit"
+           else f"No planet stands out for {sign} today, so we go by your sign's own lord, {planet['en']}.")
+    return {"answer": f"{why}\nToday's lucky colour: {colour['en']}. Lucky direction: {direction['en']}.\n"
+                      "Numerology is a separate system from your chart, so I don't give a lucky number. "
+                      "See each day's colour on the Rasi Palan page.", "why": f"{sign} · {planet['en']}"}
+
+
+INTENTS = {"goodnow": good_now, "sadesati": sade_sati, "careerfield": career, "deity": deity, "lucky": lucky}

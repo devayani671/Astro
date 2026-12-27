@@ -79,6 +79,12 @@
 #kundli:not(.kc-inner) .title-actions .pdf-btn{grid-column:2;grid-row:1}
 #kundli:not(.kc-inner) .title-actions #names{grid-column:2;grid-row:2}
 }
+/* a long name wraps between the corner buttons instead of running under them */
+#kundli #chart-title{overflow-wrap:anywhere}
+@media (min-width:1101px){#kundli:not(.kc-inner) #kc-top .title-row>div:first-child{padding:0 250px}}
+@media (min-width:821px) and (max-width:1100px){
+#kundli:not(.kc-inner) .title-actions{position:static;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;margin:0 auto 14px;pointer-events:auto}
+}
 /* section pages: links on top, one wide card, period and questions below */
 #kundli.kc-inner #kc-top{padding:16px 24px 14px;background-position:center;background-size:auto 675px}
 #kundli.kc-inner #chart-title{font-size:33px}

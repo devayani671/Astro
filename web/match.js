@@ -15,33 +15,54 @@ function personForm(role) {
   const state = people[role.key] = { place: null, timer: 0 };
   const list = el("ul", { id: id("list"), className: "place-list", role: "listbox", hidden: true });
   const note = el("p", { id: id("note"), className: "note", "aria-live": "polite" });
-  const input = el("input", { id: id("place"), type: "text", autocomplete: "off",
+  const input = el("input", { id: id("place"), type: "text", autocomplete: "off", role: "combobox",
+    "aria-expanded": "false", "aria-autocomplete": "list", "aria-controls": id("list"), "aria-describedby": id("note"),
     placeholder: both("ஊர் பெயரை எழுதுங்கள்…", "Start typing a city…") });
+  let found = [], active = -1;
+  const show = open => { list.hidden = !open; input.setAttribute("aria-expanded", String(open)); if (!open) { active = -1; input.removeAttribute("aria-activedescendant"); } };
+  const choose = m => {
+    state.place = m; input.value = m.name; show(false);
+    note.textContent = `${m.name}, ${m.region} · ${m.timezone}`;
+  };
+  const highlight = i => {
+    active = i;
+    [...list.children].forEach((li, k) => { li.setAttribute("aria-selected", String(k === i)); if (k === i) li.scrollIntoView({ block: "nearest" }); });
+    input.setAttribute("aria-activedescendant", `${id("opt")}-${i}`);
+  };
 
   input.addEventListener("input", () => {
     state.place = null; note.textContent = "";
     clearTimeout(state.timer);
     state.timer = setTimeout(async () => {
       const q = input.value.trim();
-      if (q.length < 2) { list.hidden = true; return; }
+      if (q.length < 2) { show(false); return; }
       try {
-        const found = await getJson(`/api/places?q=${encodeURIComponent(q)}`);
+        const got = await getJson(`/api/places?q=${encodeURIComponent(q)}`);
         if (state.place) return;
-        list.replaceChildren(...found.map(m => {
-          const item = el("li", { role: "option" }, m.name, el("small", {}, m.region));
+        found = got;
+        list.replaceChildren(...found.map((m, i) => {
+          const item = el("li", { role: "option", id: `${id("opt")}-${i}`, "aria-selected": "false" }, m.name, el("small", {}, m.region));
           item.addEventListener("mousedown", e => e.preventDefault());
-          item.addEventListener("click", () => {
-            state.place = m; input.value = m.name; list.hidden = true;
-            note.textContent = `${m.name}, ${m.region} · ${m.timezone}`;
-          });
+          item.addEventListener("click", () => choose(m));
           return item;
         }));
-        list.hidden = !found.length;
+        show(found.length > 0);
         if (!found.length) note.textContent = both("இந்தப் பெயரில் ஊர் எதுவும் கிடைக்கவில்லை.", "No match.");
       } catch (error) { note.textContent = error.message; }
     }, 150);
   });
-  input.addEventListener("blur", () => { list.hidden = true; });
+  /* arrow keys move through the list, Enter picks (and does not send the form), Escape closes */
+  input.addEventListener("keydown", e => {
+    if (list.hidden || !found.length) return;
+    const last = found.length - 1;
+    if (e.key === "ArrowDown") highlight(active >= last ? 0 : active + 1);
+    else if (e.key === "ArrowUp") highlight(active <= 0 ? last : active - 1);
+    else if (e.key === "Enter") choose(found[Math.max(active, 0)]);
+    else if (e.key === "Escape") show(false);
+    else return;
+    e.preventDefault();
+  });
+  input.addEventListener("blur", () => show(false));
 
   const certainty = el("select", { id: id("certainty") },
     el("option", { value: "exact" }, both("நேரம் உறுதி", "Time is exact")),
@@ -100,9 +121,11 @@ async function runMatch(e) {
   e.preventDefault();
   const error = document.getElementById("match-error");
   error.textContent = "";
+  /* an error for the new details must not sit under the old result, as if that were the answer */
+  const clearOld = () => { matchResult = null; document.getElementById("match-result").replaceChildren(); };
   let bride, groom;
   try { bride = readPerson(ROLES[0]); groom = readPerson(ROLES[1]); }
-  catch (problem) { error.textContent = problem.message; return; }
+  catch (problem) { clearOld(); error.textContent = problem.message; return; }
   const button = document.getElementById("match-submit");
   button.disabled = true;
   try {
@@ -123,6 +146,7 @@ async function runMatch(e) {
     renderMatch();
     document.getElementById("match-result").scrollIntoView({ behavior: "smooth" });
   } catch (problem) {
+    clearOld();
     error.textContent = problem.message;
   } finally {
     button.disabled = false;
@@ -211,23 +235,33 @@ function renderMatch() {
         el("button", { type: "button", className: matchState.filter === k ? "on" : "",
           onclick: () => { matchState.filter = k; renderMatch(); } }, `${label} · ${c}`)))),
     ...shown.map(matchItem));
-  const sv = plain.sevvai;
-  const sevvai = el("section", { className: "card" },
-    el("h2", {}, T("இருவரின் செவ்வாய் தோஷம்", "Sevvai dosham comparison")),
-    el("div", { className: "sv" },
+  const doshaCard = (sv, title, note) => el("section", { className: "card" },
+    el("h2", {}, title),
+    el("div", { className: sv.text ? "sv" : "sv two" },
       el("div", {}, el("small", {}, n.bride || plain.people[0].role), el("b", {}, sv.bride)),
       el("div", {}, el("small", {}, n.groom || plain.people[1].role), el("b", {}, sv.groom)),
-      el("div", { className: `res ${sv.outcome}` }, el("small", {}, T("முடிவு", "Result")), el("b", {}, sv.text))),
-    el("p", { className: "note" }, sv.note));
+      sv.text ? el("div", { className: `res ${sv.outcome}` }, el("small", {}, T("முடிவு", "Result")), el("b", {}, sv.text)) : null),
+    el("p", { className: "note" }, note));
+  // a dosham card only when one of the two has it; otherwise one plain line
+  const isShown = d => d && d.shown !== false;
+  const sevvai = isShown(plain.sevvai) ? doshaCard(plain.sevvai, T("இருவரின் செவ்வாய் தோஷம்", "Sevvai dosham comparison"), plain.sevvai.note) : null;
+  const rahuKetu = isShown(plain.rahu_ketu)
+    ? doshaCard(plain.rahu_ketu, T("இருவரின் ராகு-கேது தோஷம்", "Rahu-Ketu dosham comparison"), plain.rahu_ketu.note) : null;
+  const kalaSarpa = isShown(plain.kala_sarpa)
+    ? doshaCard(plain.kala_sarpa, T("கால சர்ப்ப தோஷம்", "Kala Sarpa dosham"), plain.kala_sarpa.note) : null;
+  const noDosham = plain.no_dosham ? el("section", { className: "card" },
+    el("h2", {}, T("தோஷங்கள்", "Doshas")), el("p", {}, plain.no_dosham)) : null;
   const actions = el("div", { className: "pactions" },
     el("button", { type: "button", className: "primary", onclick: saveMatchPdf }, T("PDF-ஆகப் பதிவிறக்குங்கள்", "Download PDF")));
-  box.replaceChildren(couple, verdict, legend, chips, list, sevvai, actions, el("p", { className: "note status" }, plain.status));
+  box.replaceChildren(couple, verdict, legend, chips, list, sevvai, rahuKetu, kalaSarpa, noDosham, actions, el("p", { className: "note status" }, plain.status));
 }
 
-// The matching as a one-page PDF: the two people, the result, all 10 poruthams and Sevvai dosham.
+// The matching as a one-page PDF: the two people, the result, all 10 poruthams and the doshas.
 function matchSheet() {
   const plain = lang === "ta" ? matchResult.plain_ta : matchResult.plain;
   const n = matchResult.names, sv = plain.sevvai;
+  const doshaRows = [[T("செவ்வாய்", "Sevvai"), sv], [T("ராகு-கேது", "Rahu-Ketu"), plain.rahu_ketu],
+    [T("கால சர்ப்பம்", "Kala Sarpa"), plain.kala_sarpa]].filter(([, d]) => d && d.shown !== false);
   const person = (p, key, en) => el("div", { className: "jp-person" },
     el("small", {}, lang === "ta" ? `${p.role} · ${en}` : p.role),
     el("b", {}, n[key] || p.role),
@@ -250,12 +284,14 @@ function matchSheet() {
     el("table", { className: "jp-table" },
       el("thead", {}, el("tr", {}, ...[T("பொருத்தம்", "Porutham"), T("முடிவு", "Result"), T("எதைக் குறிக்கிறது", "What it is about")].map(h => el("th", { scope: "col" }, h)))),
       el("tbody", {}, ...rows)),
-    el("h2", {}, T("செவ்வாய் தோஷம்", "Sevvai dosham")),
-    el("table", { className: "jp-table" }, el("tbody", {},
-      el("tr", {}, el("td", {}, n.bride || plain.people[0].role), el("td", {}, sv.bride)),
-      el("tr", {}, el("td", {}, n.groom || plain.people[1].role), el("td", {}, sv.groom)),
-      el("tr", {}, el("td", {}, el("b", {}, T("முடிவு", "Result"))), el("td", {}, el("b", {}, sv.text))))),
-    el("p", { className: "jp-note" }, sv.note),
+    el("h2", {}, T("தோஷங்கள்", "Doshas")),
+    doshaRows.length ? null : el("p", { className: "jp-note" }, plain.no_dosham),
+    doshaRows.length ? el("table", { className: "jp-table" },
+      el("thead", {}, el("tr", {}, ...[T("தோஷம்", "Dosham"), n.bride || plain.people[0].role, n.groom || plain.people[1].role, T("முடிவு", "Result")]
+        .map(h => el("th", { scope: "col" }, h)))),
+      el("tbody", {}, ...doshaRows.map(([name, d]) => el("tr", {},
+        el("td", {}, el("b", {}, name)), el("td", {}, d.bride), el("td", {}, d.groom), el("td", {}, d.text || "—"))))) : null,
+    doshaRows.length ? el("p", { className: "jp-note" }, doshaRows.map(([, d]) => d.note).filter((n, i, a) => a.indexOf(n) === i).join(" ")) : null,
     el("div", { className: "jp-foot" }, T(`AstroJothidam · ${day(todayIso())} அன்று கணித்தது`, `AstroJothidam · worked out on ${day(todayIso())}`)));
 }
 

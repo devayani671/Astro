@@ -89,8 +89,8 @@ DASHA = {
             "likely themes, along with restlessness.",
     "Jupiter": "learning, growth and good advice. A supportive time for education, "
                "teaching, family and wise decisions.",
-    "Saturn": "hard work and responsibility. Progress is slow but lasting, and "
-              "patience and discipline are rewarded.",
+    "Saturn": "hard work and responsibility. Progress is slow but most probably lasting, and "
+              "patience and discipline are most probably rewarded.",
     "Mercury": "study, communication and business. A good time for learning "
                "skills, writing, trade and making contacts.",
 }
@@ -139,8 +139,14 @@ GLOSSARY = [
     ("Exalted / own sign", "Positions where a planet is considered strong or "
                            "comfortable. A weaker position is called debilitated."),
     ("Rahu and Ketu", "Two points where the Moon's path crosses the Sun's. They are "
-                      "not physical planets, but tradition treats them as such."),
+                      "not physical planets, but in a chart they are read as planets."),
 ]
+
+
+def _day(iso: str) -> str:
+    """'2027-12-19T04:10+05:30' -> '19 December 2027', as people write a date."""
+    d = datetime.fromisoformat(iso[:10])
+    return f"{d.day} {d.strftime('%B')} {d.year}"
 
 
 def _list(items: list[str]) -> str:
@@ -178,7 +184,7 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
         sections.append({
             "key": "lagna",
             "title": f"Your lagna is {sign}",
-            "text": f"People with a {sign} lagna are traditionally {LAGNA[sign]} "
+            "text": f"People with a {sign} lagna are usually {LAGNA[sign]} "
                     f"Your lagna lord is {lord}, the planet that rules {sign}.",
             "why": f"Lagna: {sign} at {chart['lagna']['degree']:.1f}°"})
     elif known:
@@ -220,7 +226,7 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
                 "text": f"The {main['lord']} dasha (about {years} years) is about "
                         f"{DASHA[main['lord']]} Inside it, the {sub['lord']} "
                         f"sub-period adds the themes of {PLANETS[sub['lord']]}. "
-                        f"It runs until {sub['end'][:10]}.",
+                        f"It runs until {_day(sub['end'])}.",
                 "why": f"{main['lord']} mahadasha, {sub['lord']} antardasha"})
 
     placements = []
@@ -237,7 +243,7 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
             "guide": _guide(chart, certainty, now),
             "captions": CAPTIONS, "glossary": [
                 {"term": t, "meaning": m} for t, m in GLOSSARY],
-            "status": "These readings are worked out from your chart by the rules of the astrology texts."}
+            "status": "Every reading here is worked out from your own birth chart."}
 
 
 # ---------------------------------------------------------------------------
@@ -246,6 +252,7 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
 # ---------------------------------------------------------------------------
 import re
 
+import chat_guard
 import readings_more
 import readings_when
 
@@ -257,6 +264,27 @@ HOUSE_NUMBER = re.compile(
     r"|\bhouse\s*(?:no\.?|number)?\s*(1[0-2]|[1-9])\b"
     r"|\b(" + "|".join(ORDINAL_WORDS) + r")\s+(?:house|lord)\b")
 
+# Tamil typed in English letters (Tanglish), turned into the English keywords below.
+TANGLISH = [
+    (r"\b(?:kalyana?m|kalyaanam|kalyanam|thirumanam|tirumanam|thirumanum)\b", " marriage "),
+    (r"\b(?:velai|vela|velaila|udhyogam|udyogam|udhyogum)\b", " job "),
+    (r"\b(?:kuzhandh?ai|kuzhanthai|kulandh?ai|kulanthai|kozhandh?ai|kozhanthai|pappa|paapa)\b", " child "),
+    (r"\b(?:sondha|sontha|sonta|puthu|pudhu) ?(?:veedu|vidu)\b|\bveedu\b", " new house "),
+    (r"\b(?:padippu|padipu|padikka|padippula)\b", " study "),
+    (r"\b(?:panam|kasu|selvam|varumanam|sambalam)\b", " money "),
+    (r"\b(?:videsam|velinadu|velinaadu|foreignla)\b", " abroad "),
+    (r"\b(?:epo|eppo|eppa|yeppo|eppothu|eppodhu|eppozhudhu|endha varusham|entha varusham)\b", " when "),
+    (r"\b(?:kidaikkum|kidaikum|kedaikkum|kedaikum|nadakkum|nadakum|aagum|agum|varum)\b", " will "),
+    (r"\b(?:enakku|enaku|yenakku|yenaku|naan|naa)\b", " me "),
+]
+
+
+def from_tanglish(q: str) -> str:
+    for pattern, replacement in TANGLISH:
+        q = re.sub(pattern, replacement, q)
+    return re.sub(r"\s+", " ", q).strip()
+
+
 # Everyday topics, and the houses that tradition reads for them.
 TOPICS = [
     (r"own business|my business|start(?:ing)? a (?:business|company|shop|firm)|self.?employ|businessfield", "business", [7, 10]),
@@ -264,7 +292,7 @@ TOPICS = [
     (r"own (?:house|home|flat)|new (?:house|home)|buy (?:a |my |our )?(?:house|home|flat|land|plot|apartment)|"
      r"build (?:a |my )?(?:house|home)|apartment|\bplot\b", "home", [4]),
     (r"career|job|work|profession|promotion|business", "career", [10, 6]),
-    (r"marri|wedding|spouse|husband|wife|partner|love", "marriage", [7]),
+    (r"marr(?:i|y)|wedding|spouse|husband|wife|partner|love", "marriage", [7]),
     (r"money|wealth|income|salary|saving|finance|rich", "money", [2, 11]),
     (r"educat|study|studies|exam|school|college|learn|degree|masters|higher stud", "education", [5, 4]),
     (r"child|children|baby|kids?|pregnan", "children", [5]),
@@ -278,6 +306,7 @@ FUTURE_WORDS = re.compile(r"\b(when|will|going to|future|predict|prediction|"
                           r"lucky)\b")
 # Questions with their own straight answers (readings_more.py)
 INTENT_WORDS = [
+    ("lucky", r"lucky? ?(?:colou?rs?|numbers?|no\b|direction|day)|athirsh?ta|அதிர்ஷ்ட (?:நிறம்|எண்|திசை)"),
     ("sadesati", r"sadesati|sade ?sati|ezharai|elarai|ashtama sani|ardhashtama"),
     ("careerfield", r"careerfield|which (?:career|job|profession|field|line)|what (?:career|job|profession|field) "
                     r"(?:suits|is (?:good|best|right))|suit(?:s|able)? (?:for )?me|best (?:career|field|profession)"),
@@ -287,7 +316,7 @@ INTENT_WORDS = [
 ]
 # A "when" question about a life event gets dates (readings_when.py).
 WHEN_WORDS = re.compile(r"\b(when|will|going to|which year|what age|how soon|chance|likely|"
-                        r"future|predict|prediction|time for|get married|have a (?:baby|child)|20\d\d)\b")
+                        r"future|predict|prediction|time for|get married|have a (?:baby|child)|20\d\d|this year|next year|soon|right time|good time)\b")
 JUDGING = re.compile(r"\b(good|bad|lucky|unlucky|auspicious|harmful|benefic|"
                      r"malefic|dangerous|safe|problem|worry|bother)\b")
 DEFINITION_WORDS = re.compile(r"\b(what is|what's|what are|meaning|mean|means|"
@@ -314,6 +343,22 @@ NEEDS_TIME = ("This part of the chart needs your birth time. Go back, choose "
               "Exact or ± 15 min and enter a time, and I can answer it.")
 NO_PREDICTIONS = ("For dates, ask me 'When will I get married?' or 'When will I get a good job?' "
                   "and I will give you the months your chart shows.")
+# Which doshas a question names; none named means all three.
+_KALA = r"ka+la\s*sarpa?|ka+l\s*sarp|கால\s*சர்ப்ப"
+_DOSHA_NAMES = [("dosham", r"sevvai|chevvai|\bkuja\b|mangal|\bmars\b|செவ்வாய்"),
+                ("rahu_ketu", r"\brahu\b|\bketu\b|sarpa|\bsarp\b|\bnaga\b|ராகு|கேது|சர்ப்ப|நாக")]
+
+
+def _which_dosham(text: str) -> tuple | None:
+    text = text.lower()
+    kala = re.search(_KALA, text) is not None
+    rest = re.sub(_KALA, " ", text)
+    which = [k for k, pat in _DOSHA_NAMES if re.search(pat, rest)] + (["kala_sarpa"] if kala else [])
+    if which == ["rahu_ketu"]:
+        which.append("kala_sarpa")      # both come from Rahu and Ketu, so they are told together
+    return tuple(which) or None
+
+
 GREETING = ("Hello. I answer from your chart and a set of fixed rules, not AI, "
             "so I can explain what is on this page. Try one of the questions "
             "below, or type your own.")
@@ -406,7 +451,7 @@ def _answer_topic(c: _Chart, topic: str, houses: list[int], future: bool) -> dic
         return {"answer": f"Tradition reads {_names([HOUSES[n] for n in houses])} "
                           f"for {topic}, but showing your own facts needs your "
                           "exact birth time.", "why": None}
-    lines = [f"For {topic}, tradition looks at the "
+    lines = [f"For {topic}, we look at the "
              f"{_names([_ordinal(n) for n in houses])} "
              f"house{'s' if len(houses) > 1 else ''}."]
     lines += [c.describe_house(n) for n in houses]
@@ -415,7 +460,7 @@ def _answer_topic(c: _Chart, topic: str, houses: list[int], future: bool) -> dic
         main, sub = _period(c.chart, c.now) or (None, None)
         if main:
             lines.append(f"For timing, you are in the {main['lord']} – "
-                         f"{sub['lord']} period until {sub['end'][:10]}.")
+                         f"{sub['lord']} period until {_day(sub['end'])}.")
     return {"answer": "\n".join(lines), "why": "Houses " + ", ".join(map(str, houses))}
 
 
@@ -432,15 +477,15 @@ def _answer_dasha(c: _Chart, question: str) -> dict:
         if i + 1 < len(subs):
             nxt = subs[i + 1]
             text = (f"After the {sub['lord']} sub-period, the {nxt['lord']} "
-                    f"sub-period starts on {nxt['start'][:10]}, inside the same "
+                    f"sub-period starts on {_day(nxt['start'])}, inside the same "
                     f"{main['lord']} dasha. It brings {PLANETS[nxt['lord']]}.")
         else:
-            text = f"Your {main['lord']} dasha ends on {main['end'][:10]}."
+            text = f"Your {main['lord']} dasha ends on {_day(main['end'])}."
         return {"answer": text, "why": f"{main['lord']} – {sub['lord']} until "
-                f"{sub['end'][:10]}"}
+                f"{_day(sub['end'])}"}
     if re.search(r"\bend|\buntil\b|\bhow long\b|\bwhen\b", question):
-        return {"answer": f"Your {sub['lord']} sub-period ends on {sub['end'][:10]}. "
-                          f"The whole {main['lord']} dasha ends on {main['end'][:10]}.",
+        return {"answer": f"Your {sub['lord']} sub-period ends on {_day(sub['end'])}. "
+                          f"The whole {main['lord']} dasha ends on {_day(main['end'])}.",
                 "why": f"{main['lord']} – {sub['lord']}"}
     return {"answer": c.sections["dasha"]["text"], "why": c.sections["dasha"]["why"]}
 
@@ -471,7 +516,7 @@ class _English:
     SUGGESTIONS = SUGGESTIONS
     greeting = staticmethod(lambda: {"answer": GREETING, "why": None})
     house = staticmethod(lambda c, n: _answer_house(c, n))
-    dosham = staticmethod(lambda c: readings_rules.chat_dosham(c.rules, "en"))
+    dosham = staticmethod(lambda c, which=None: readings_rules.chat_dosham(c.rules, "en", which))
     yogas = staticmethod(lambda c: readings_rules.chat_yogas(c.rules, "en"))
     panchangam = staticmethod(lambda c: readings_rules.chat_panchangam(c.rules, "en"))
     planet = staticmethod(lambda c, name, q: _answer_planet(c, name, q))
@@ -483,8 +528,8 @@ class _English:
     @staticmethod
     def section(c, key):
         s = c.sections.get(key)
-        if s:
-            return {"answer": s["text"], "why": s["why"]}
+        if s:   # the Moon text describes the sign without naming it, so the title goes first
+            return {"answer": f"{s['title']}.\n{s['text']}" if key == "moon" else s["text"], "why": s["why"]}
         if key == "lagna":
             return {"answer": NEEDS_TIME, "why": None}
         return {"answer": "Your Moon changes sign close to your birth time, so I "
@@ -512,12 +557,19 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
     follow-up questions to suggest."""
     raw = re.sub(r"\s+", " ", question.casefold()).strip()
     q = raw
-    if lang == "ta":
+    if lang == "ta" or re.search("[\u0b80-\u0bff]", q):   # Tamil words are understood in either language
         import readings_ta
         q = readings_ta.to_english_keywords(q)
-        out = readings_ta
-    else:
-        out = _English
+    out = readings_ta if lang == "ta" else _English
+    q = from_tanglish(q)
+    # distress, abuse, death dates, lottery numbers and the like get a careful reply, not a reading
+    guard = chat_guard.check(raw + " " + q)
+    if guard == "gender":   # the child follow-up says why, and gives the dates for a child
+        told = readings_when.follow_up(chart, certainty, now, "when:children", raw + " " + q, lang, day_charts)
+        if told:
+            return _finish(told, True, question, lang)
+    if guard and guard not in chat_guard.SOFT:
+        return _finish(chat_guard.reply(guard, lang), True, question, lang)
     c = _Chart(chart, certainty, now, lang)
     mine = MINE_WORDS.search(q) is not None
     defining = DEFINITION_WORDS.search(q) is not None and not mine
@@ -537,8 +589,8 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
         result["topic"] = intent
     elif not q or _first(r"^(hi|hello|hey|vanakkam|help)\b|what can (i|you)", q):
         result = out.greeting()
-    elif _first(r"dosham|dosha\b|sevvai|chevvai|\bkuja\b|mangal dosh", q):
-        result = out.dosham(c)
+    elif _first(r"dosham|dosha\b|dosh\b|sevvai|chevvai|\bkuja\b|mangal dosh|sarpa|sarp\b|naga dosh", q):
+        result = out.dosham(c, _which_dosham(raw + " " + q))
     elif _first(r"\byogas?\b|yogam", q):
         result = out.yogas(c)
     elif _first(r"panchang|\btithi\b|\bkarana\b|\bvara\b|weekday|day of the week", q):
@@ -569,12 +621,27 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
     # nothing specific found, but we were talking about a life event: answer about that window, frankly
     if context and (result is None or result.pop("generic", False)):
         result = readings_when.follow_up(chart, certainty, now, context, raw + " " + q, lang, day_charts) or result
+    if (result is None or result.get("generic")) and chat_guard.off_topic(raw + " " + q):
+        return _finish(chat_guard.reply("off_topic", lang), False, question, lang)
+    if result:
+        result.pop("generic", None)
     understood = result is not None
+    if guard:
+        result = chat_guard.soften(guard, result, lang) if understood else chat_guard.reply(guard, lang)
+        understood = True
     if result is None:
         result = out.fallback()
-    result["understood"] = understood
     result.setdefault("topic", context if result.get("why") is None and context else None)
-    suggestions = out.SUGGESTIONS
+    return _finish(result, understood, question, lang)
+
+
+def _finish(result: dict, understood: bool, question: str, lang: str) -> dict:
+    result["understood"] = understood
+    if lang == "ta":
+        import readings_ta
+        suggestions = readings_ta.SUGGESTIONS
+    else:
+        suggestions = SUGGESTIONS
     asked = question.casefold().strip().rstrip("?")
     # the page hides the ones already asked and shows the first few left
     result["suggestions"] = [s for s in suggestions if s.casefold().rstrip("?") != asked]
@@ -725,11 +792,11 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
             if spot == 2:
                 now_text = (f"Right now the {main['lord']} dasha {r_main} and the "
                             f"{sub['lord']} sub-period {r_sub}, so this area is "
-                            "strongly in focus.")
+                            "most probably strongly in focus.")
             elif spot == 1:
                 who = (f"{main['lord']} dasha {r_main}" if r_main
                        else f"{sub['lord']} sub-period {r_sub}")
-                now_text = f"Right now the {who}, so this area is in focus."
+                now_text = f"Right now the {who}, so this area is most probably in focus."
             else:
                 now_text = "Your current period does not put this area in focus."
             subs = main["antardashas"]
@@ -738,7 +805,7 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
                 nxt = subs[i + 1]
                 r_next = _reason(chart, nxt["lord"], houses)
                 if r_next:
-                    next_text = (f"From {nxt['start'][:10]}, the {nxt['lord']} "
+                    next_text = (f"From {_day(nxt['start'])}, the {nxt['lord']} "
                                  f"sub-period {r_next}, so this area comes into focus.")
         areas.append({
             "key": key, "title": title, "level": level, "label": LABELS[level],
@@ -755,7 +822,7 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
         front = [a["title"].split(" and ")[0].lower() for a in
                  sorted(areas, key=lambda a: -a["spotlight"]) if a["spotlight"]]
         headline = (f"You are in the {main['lord']} – {sub['lord']} period until "
-                    f"{sub['end'][:10]}. ")
+                    f"{_day(sub['end'])}. ")
         headline += (f"In your chart it puts {_names(front)} in front. " if front
                      else "No single area stands out in this period. ")
         headline += f"The {main['lord']} dasha is about {DASHA[main['lord']]}"
@@ -763,5 +830,4 @@ def life_areas(chart: dict, certainty: str, now: datetime) -> dict:
         headline = ("Your birth time is not exact enough to say which period you "
                     "are in, but the support in each area below still holds.")
     return {"available": True, "areas": areas, "headline": headline, "note": "",
-            "status": "These results come from traditional rules. They show what "
-                      "your chart points to, not what will certainly happen."}
+            "status": "This is what your chart points to for each part of your life."}

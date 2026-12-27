@@ -65,9 +65,16 @@
     if (!c) { box.innerHTML = `<p class="pj-wait">${L("சற்றுப் பொறுங்கள்…", "Loading…")}</p>`; return; }
     const y = +c.date.slice(0, 4), m = +c.date.slice(5, 7) - 1, d = +c.date.slice(8);
     const iso = s => s.slice(11, 16), rng = r => span(...r.split("-"), en);
-    const till = (x, name) => x.ends
-      ? L(`${clock(x.ends)} வரை, பிறகு ${name(x.next)}`, `till ${clock(x.ends, true)}, then ${name(x.next)}`) : "";
+    // after a tithi or star ends (often in the evening), show the one running now
+    const passed = x => x.ends && x.next && Date.now() >= Date.parse(x.ends);
+    const live = x => passed(x) ? { ...x.next, ends: x.next_ends, next: null } : x;
+    // an end time after today: say "tomorrow"
+    const at = (iso, en) => (iso.slice(0, 10) > c.date ? L("நாளை ", "tomorrow ") : "") + clock(iso, en);
+    const till = (x, name) => !x.ends ? "" : x.next
+      ? L(`${at(x.ends)} வரை, பிறகு ${name(x.next)}`, `till ${at(x.ends, true)}, then ${name(x.next)}`)
+      : L(`${at(x.ends)} வரை`, `till ${at(x.ends, true)}`);
     const tName = t => L(t.name_ta, t.name), sName = s => L(s.name_ta, s.name);
+    const tithi = live(c.tithi), star = live(c.star);
     const good = (c.nalla_neram || []).map(w => `<b>${span(iso(w.start), iso(w.end), en)}</b>`).join("") || "<b>—</b>";
     const bad = [["ராகு காலம்", "Rahu kalam", c.rahu], ["எமகண்டம்", "Yamagandam", c.ema], ["குளிகை", "Kuligai", c.kuligai]]
       .filter(x => x[2]).map(([ta, e, r]) => `<div><span class="pj-ic glass">${ico("glass")}</span><small>${L(ta, e)}</small><b>${rng(r)}</b></div>`).join("");
@@ -84,15 +91,16 @@
         </div>
       </div>
       <div class="pj-row pj-two">
-        ${item("moon", L("திதி", "Tithi"), tName(c.tithi), till(c.tithi, tName))}
-        ${item("star", L("நட்சத்திரம்", "Star"), sName(c.star), till(c.star, sName))}
+        ${item("moon", L("திதி", "Tithi"), tName(tithi), till(tithi, tName))}
+        ${item("star", L("நட்சத்திரம்", "Star"), sName(star), till(star, sName))}
       </div>
       <div class="pj-row pj-good"><span class="pj-ic clock">${ico("clock")}</span><small>${L("நல்ல நேரம்", "Good time")}</small><p>${good}</p></div>
       <div class="pj-row pj-bad">${bad}</div>`;
   }
 
   function links() {
-    const L = { home: "#home", marriage: "#match", horoscope: (typeof current !== "undefined" && current) ? "#kundli" : "#start", rasi: "#rasi", calendar: "#calendar", palan: "#palan", panchangam: "#panchangam" };
+    const L = { home: pathOf("home"), marriage: pathOf("match"), horoscope: pathOf((typeof current !== "undefined" && current) ? "kundli" : "start"),
+      rasi: pathOf("rasi"), calendar: pathOf("calendar"), palan: pathOf("palan"), panchangam: pathOf("panchangam") };
     all("[data-link]").forEach(a => { a.href = L[a.dataset.link]; });
     return L;
   }
@@ -121,7 +129,7 @@
   const show = k => { state.i = (k + SLIDES.length) % SLIDES.length; draw(); };
   const stop = () => { clearInterval(state.timer); state.timer = 0; };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const onHome = () => (location.hash.slice(1).split("/")[0] || "home") === "home";
+  const onHome = () => (here().slice(1).split("/")[0] || "home") === "home";
   function play() {
     stop();
     if (!reduce.matches && !document.hidden && onHome()) state.timer = setInterval(() => show(state.i + 1), SECONDS_PER_SLIDE * 1000);
@@ -202,7 +210,15 @@
   window.renderHome = draw;
   draw();
   play();
-  getJson("/api/card").then(d => { state.today = d; today(); }).catch(() => {});
+  const loadToday = () => getJson("/api/card").then(d => { state.today = d; today(); }).catch(() => {});
+  loadToday();
+  // keep the panel current while the page stays open: new tithi or star, and a new day after midnight
+  setInterval(() => {
+    const c = state.today;
+    if (!c) return;
+    const ist = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+    if (ist !== c.date) loadToday(); else today();
+  }, 60000);
   const share = document.getElementById("home-share");
   if (share && typeof PalanCard !== "undefined") PalanCard.mount(share);
 })();

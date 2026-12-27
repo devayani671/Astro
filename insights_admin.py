@@ -38,8 +38,9 @@ def off() -> str:
                 'on the server to a long secret, restart, and open /admin again.</p></main>')
 
 
-def login(wrong: bool = False) -> str:
-    note = '<p style="color:#A4161A">That key is not right.</p>' if wrong else ""
+def login(wrong: bool = False, locked: int = 0) -> str:
+    note = (f'<p style="color:#A4161A">Too many wrong keys. Try again in {locked} minute{"s" if locked != 1 else ""}.</p>' if locked
+            else '<p style="color:#A4161A">That key is not right.</p>' if wrong else "")
     return _doc(f'<form class="login" method="post" action="/admin"><h2>AstroJothidam insights</h2>{note}'
                 '<label>Admin key<input type="password" name="key" autocomplete="current-password" autofocus></label>'
                 '<button>Open</button></form>')
@@ -91,8 +92,8 @@ def page(s: dict) -> str:
     exports = '<a href="/admin/export/all.zip"><b>everything (zip)</b></a> · ' + " · ".join(
         f'<a href="/admin/export/{t}.csv">{t}.csv</a>' for t in ("events", "chat", "feedback", "people"))
     warn = ('<p class="warn"><b>Storage is temporary on this server.</b> Everything on this page is wiped at the next deploy. '
-            'Download <a href="/admin/export/all.zip">everything (zip)</a> before you push, or attach a disk '
-            '(see the disk lines in render.yaml).</p>') if s.get("temporary") else ""
+            'Download <a href="/admin/export/all.zip">everything (zip)</a> before you push, or set '
+            'TURSO_DATABASE_URL and TURSO_AUTH_TOKEN on Render (see README.md).</p>') if s.get("temporary") else ""
     sec = lambda title, inner, wide=False: f'<section class="{"wide" if wide else ""}"><h2>{escape(title)}</h2>{inner}</section>'
     return _doc(
         f'<header><b>AstroJothidam · Insights</b><span>Last {s["days"]} day{"s" if s["days"] > 1 else ""} · show: {ranges}</span><span>Download: {exports}</span><a href="/admin/logout" class="out">Log out</a></header><main>'
