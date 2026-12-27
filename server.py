@@ -149,9 +149,10 @@ for _old, _p in OLD_PAGES.items():
     _add_old_page(_old, _p)
 
 
-@app.get("/healthz", response_class=PlainTextResponse)
+@app.api_route("/healthz", methods=["GET", "HEAD"], response_class=PlainTextResponse)
 def healthz():
-    """A tiny answer for Render's health check and the uptime pinger that keeps the site awake."""
+    """A tiny answer for Render's health check and the uptime pinger that keeps the site awake.
+    It also answers HEAD, because the free UptimeRobot plan can only send HEAD."""
     return "ok"
 
 

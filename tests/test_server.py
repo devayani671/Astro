@@ -716,6 +716,8 @@ def test_admin_key_guesses_are_limited(monkeypatch):
 def test_the_uptime_check_address_answers_quickly():
     r = client.get("/healthz")
     assert r.status_code == 200 and r.text == "ok"
+    # the free uptime pinger only sends HEAD
+    assert client.head("/healthz").status_code == 200
 
 
 @pytest.mark.parametrize("question,lang,kind,words", [
