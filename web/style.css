@@ -63,6 +63,8 @@ footer a{color:var(--zari)}
 a.pill-button{display:inline-flex;align-items:center;text-decoration:none}a.pill-button:hover{color:var(--maroon);background:#FCE6BC}
 input:not([type=radio]){width:100%;height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--line-strong);background:var(--card);color:var(--text);font:15px var(--body)}
 input::placeholder{color:#8A6A55}
+/* iPhone Safari zooms the whole page when a box under 16px is tapped; keep boxes at 16px there only */
+@supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]),select,textarea,.two input,#chat-form input,.form select,.fb-box textarea,.sg-panel textarea{font-size:16px}}
 input:disabled{opacity:.45}
 input[aria-invalid=true]{border-color:var(--error)}
 
@@ -266,7 +268,7 @@ a.tile:hover{border-color:var(--red);box-shadow:0 6px 18px #6B0F1A1A;color:var(-
 /* ---- marriage matching ---- */
 .page-head{margin:0}
 .page-head h1{font-size:33px;color:var(--red)}
-.page-head .en{font-size:19px;font-weight:500;color:var(--muted)}
+.page-head .en{font-size:19px;font-weight:500;color:var(--muted);white-space:nowrap}   /* "· Marriage matching" stays on one line */
 .match-forms{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .person{display:flex;flex-direction:column;gap:16px;border:2px solid var(--gold);outline:1px solid #E6C77A;outline-offset:-7px;box-shadow:0 10px 30px #6B0F1A22;border-radius:16px}
 .person label{color:var(--muted);font-size:13px}
@@ -670,7 +672,7 @@ ul.uses li span{flex:1 1 260px}
 .legal p{margin:0 0 8px}
 .legal ul{margin:4px 0 10px;padding-left:22px}
 .legal li{margin:2px 0}
-@media (max-width:600px){.privacy .legal{margin:12px;padding:22px 18px}.legal-toc ol{columns:1}.legal h1{font-size:26px}}
+@media (max-width:600px){.privacy .legal{margin:12px;padding:22px 18px}.legal-toc ol{columns:1}.legal-toc button{padding:8px 0}.legal h1{font-size:26px}}
 .consent-more{font-size:13px;color:var(--maroon);margin-left:4px;display:inline-block;padding:9px 2px}
 .consent span{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px}
 

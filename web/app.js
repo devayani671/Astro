@@ -1049,6 +1049,7 @@ async function restoreMe() {
     current = { chart, name: me.name || "", place: me.place, request };
     resetChat();
     render();
+    if (typeof showCalendar === "function") showCalendar();   // the forecast page was opened directly
     if (window.prefetchCalendar) prefetchCalendar();
   } catch { /* the form is filled in; they can send it themselves */ }
 }

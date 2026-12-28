@@ -75,7 +75,7 @@
 @media (max-width:900px){.pl-rasis{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:760px){
   .pl-in{padding:0 16px}
-  .pl-hero h1{font-size:26px}.pl-rule::before,.pl-rule::after{width:40px}
+  .pl-hero h1{font-size:26px;flex-wrap:wrap;row-gap:2px}.pl-rule::before,.pl-rule::after{width:40px}
   .pl-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.pl-tabs button{justify-content:center;padding:2px 4px 0;font-size:13px;gap:6px}.pl-tabs svg{display:none}
   .pl-rasis{display:flex;overflow-x:auto;padding-bottom:6px}.pl-rasis button{flex:0 0 74px}
   .pl-top{flex-wrap:wrap;gap:10px 16px;padding:14px 16px}.pl-top h2{font-size:24px;border-right:0;padding-right:0}.pl-badge{width:56px;height:56px}.pl-badge svg{width:34px;height:34px}

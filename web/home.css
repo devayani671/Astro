@@ -305,7 +305,7 @@ main.home2 .faq summary:focus-visible{outline:2px solid var(--wine);outline-offs
 .av-services small{font-size:15px;font-weight:500;color:#8A5A3C}
 .av-services::before,.av-services::after{content:"";flex:0 1 90px;height:1.5px;background:linear-gradient(to right,transparent,#A8562F)}
 .av-services::after{transform:scaleX(-1)}
-@media (max-width:760px){.av-copy #av-title{font-size:min(7vw,28px)}.av-sub{font-size:17px}.av-services{margin-top:22px;font-size:21px}.av-services small{display:none}}
+@media (max-width:760px){.av-copy #av-title{font-size:min(7vw,28px)}.av-sub{font-size:17px}.av-services{margin-top:22px;font-size:21px;white-space:nowrap}.av-services small{display:none}}
 /* slider dots: each one a comfortable 40px to tap */
 .av-dots button{width:40px;height:40px}
 
@@ -317,4 +317,4 @@ main.home2 .faq summary:focus-visible{outline:2px solid var(--wine);outline-offs
 .ft-contact span{font-size:13px;color:var(--gold)}
 .ft-contact a{font-size:15.5px;font-weight:500;padding:4px 0}
 .ft-contact a:hover{color:var(--gold)}
-@media (max-width:760px){.ft-contact{padding:8px 0 0;border-left:0;border-top:1.5px solid rgba(240,190,90,.45);width:100%}}
+@media (max-width:760px){.ft-contact{padding:8px 0 0;border-left:0;border-top:1.5px solid rgba(240,190,90,.45);width:100%}.ft-contact a{padding:10px 0}}
