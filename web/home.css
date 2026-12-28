@@ -83,7 +83,7 @@
 #av-good .gt-ic{fill:#FBEFD2;stroke:#E3B25A;stroke-width:2.5}
 #av-good .gt-glyph{fill:none;stroke:#7A0726;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .av-copy{position:absolute;left:40%;top:50%;width:35em;transform:translate(-50%,-50%);text-align:center;display:flex;flex-direction:column;align-items:center}
-.av-copy h1{margin:0;font-size:3em;font-weight:700;line-height:1.2;color:var(--wine);white-space:nowrap}
+.av-copy #av-title{margin:0;font-size:3em;font-weight:700;line-height:1.2;color:var(--wine);white-space:nowrap}
 .av-rule{display:flex;align-items:center;gap:.8em;color:var(--wine)}
 .av-rule::before,.av-rule::after{content:"";width:6.8em;height:1.5px;background:linear-gradient(to right,transparent,#A8562F)}
 .av-rule::after{transform:scaleX(-1)}
@@ -152,7 +152,7 @@
   .av-art{inset:auto;top:0;right:-151px;width:1080px;height:240px}   /* the picture at full shape; phones see about 50%-86% across */
   .av-copy{position:static;transform:none;width:auto;padding:20px 16px 14px}
   .av-hero .av-arrowbtn{top:120px;width:40px;height:40px;margin-top:-20px}.av-hero .av-arrowbtn.prev{left:10px}.av-hero .av-arrowbtn.next{right:10px}
-  .av-copy h1{font-size:min(8vw,32px);white-space:normal}.av-copy p{font-size:15px}.av-copy p br{display:none}.av-cta{font-size:15px}
+  .av-copy #av-title{font-size:min(8vw,32px);white-space:normal}.av-copy p{font-size:15px}.av-copy p br{display:none}.av-cta{font-size:15px}
   .av-dots{margin-top:10px}.av-dots button{height:40px}.av-dots button::before{width:10px;height:10px}
   .av-tiles{margin-top:20px;gap:12px;grid-template-columns:1fr 1fr}.av-tile,.av-tile:nth-child(n+4){grid-column:auto}.av-tile:last-child{grid-column:1/-1}
   .av-tile{flex-direction:column;justify-content:center;text-align:center;padding:14px 8px;gap:6px}.av-tile b{font-size:15px;white-space:normal}.av-tile small{font-size:13px}
@@ -291,7 +291,7 @@ main.home2 .faq summary:focus-visible{outline:2px solid var(--wine);outline-offs
 }
 
 /* Slide sub-line (bold, under the lotus) and the "Our services" heading over the tiles */
-.av-copy h1{font-size:2.25em}
+.av-copy #av-title{font-size:2.25em}
 .av-sub{display:block;margin-top:.2em;font-size:1.45em;font-weight:700;line-height:1.3;color:var(--wine)}
 .av-copy p{margin-top:.3em}
 /* slides: breathing room above the title, and a smaller button (wide screens; phones have their own rules) */
@@ -305,6 +305,16 @@ main.home2 .faq summary:focus-visible{outline:2px solid var(--wine);outline-offs
 .av-services small{font-size:15px;font-weight:500;color:#8A5A3C}
 .av-services::before,.av-services::after{content:"";flex:0 1 90px;height:1.5px;background:linear-gradient(to right,transparent,#A8562F)}
 .av-services::after{transform:scaleX(-1)}
-@media (max-width:760px){.av-copy h1{font-size:min(7vw,28px)}.av-sub{font-size:17px}.av-services{margin-top:22px;font-size:21px}.av-services small{display:none}}
+@media (max-width:760px){.av-copy #av-title{font-size:min(7vw,28px)}.av-sub{font-size:17px}.av-services{margin-top:22px;font-size:21px}.av-services small{display:none}}
 /* slider dots: each one a comfortable 40px to tap */
 .av-dots button{width:40px;height:40px}
+
+/* the city the panchangam timings are for */
+.pj-city{margin:6px 0 0;font-size:14px;color:#7A5A3A}
+/* footer: the contact block, on its own at the end */
+.ft-contact{display:flex;flex-direction:column;justify-content:center;padding-left:24px;border-left:1.5px solid rgba(240,190,90,.45);line-height:1.35}
+.ft-contact[hidden]{display:none}
+.ft-contact span{font-size:13px;color:var(--gold)}
+.ft-contact a{font-size:15.5px;font-weight:500;padding:4px 0}
+.ft-contact a:hover{color:var(--gold)}
+@media (max-width:760px){.ft-contact{padding:8px 0 0;border-left:0;border-top:1.5px solid rgba(240,190,90,.45);width:100%}}

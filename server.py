@@ -25,6 +25,7 @@ from pydantic import BaseModel, Field
 import chat_guard
 import insights
 import insights_admin
+import pages
 import places
 import rasi_palan
 import readings_rasi
@@ -110,16 +111,20 @@ OLD_PAGES = {"jathagam.html": "jathagam", "thirumana-porutham.html": "thirumana-
              "rasi-porutham.html": "rasi-porutham", "naatkaati.html": "ethirkala-palan"}
 
 
-def _page(request: Request, page: str = "") -> HTMLResponse:
-    """The page, with its own address, title and description filled in."""
+def _page(request: Request, page: str = "", rest: str = "") -> HTMLResponse:
+    """The page, with its own address, title, description, screen and today's text filled in."""
     html = (WEB / "index.html").read_text(encoding="utf-8")
+    sub = rest.strip("/").split("/")[0]
+    rasi = pages.SLUGS.get(sub) if page == "rasi-palan" else None
     if page:
-        title, description = PAGES[page]
+        title, description = pages.rasi_meta(rasi, pages.today()) if rasi is not None else PAGES[page]
+        at = f"{page}/{sub}" if rasi is not None else page
         html = (html.replace(f"<title>{HOME_TITLE}</title>", f"<title>{title}</title>")
                     .replace(f'<meta property="og:title" content="{HOME_TITLE}">', f'<meta property="og:title" content="{title}">')
                     .replace(f'<meta name="description" content="{HOME_DESCRIPTION}">', f'<meta name="description" content="{description}">')
-                    .replace('<link rel="canonical" href="%BASE%">', f'<link rel="canonical" href="%BASE%{page}">')
-                    .replace('<meta property="og:url" content="%BASE%">', f'<meta property="og:url" content="%BASE%{page}">'))
+                    .replace('<link rel="canonical" href="%BASE%">', f'<link rel="canonical" href="%BASE%{at}">')
+                    .replace('<meta property="og:url" content="%BASE%">', f'<meta property="og:url" content="%BASE%{at}">'))
+    html = pages.with_email(pages.fill(html, page, rest.strip("/")), os.environ.get("CONTACT_EMAIL", "").strip())
     return HTMLResponse(html.replace("%BASE%", _base(request)))
 
 
@@ -131,7 +136,7 @@ def home_page(request: Request):
 
 def _add_page(page: str) -> None:
     def show(request: Request, rest: str = ""):
-        return _page(request, page)
+        return _page(request, page, rest)
     app.add_api_route(f"/{page}", show, methods=["GET"], response_class=HTMLResponse, include_in_schema=False)
     app.add_api_route(f"/{page}/{{rest:path}}", show, methods=["GET"], response_class=HTMLResponse, include_in_schema=False)
 
@@ -164,7 +169,8 @@ def robots(request: Request):
 @app.get("/sitemap.xml")
 def sitemap(request: Request):
     base = _base(request)
-    urls = [(base, "daily")] + [(base + p, "daily" if p in ("rasi-palan", "panchangam") else "monthly") for p in PAGES]
+    urls = ([(base, "daily")] + [(base + p, "daily" if p in ("rasi-palan", "panchangam") else "monthly") for p in PAGES]
+            + [(f"{base}rasi-palan/{slug}", "daily") for slug in pages.SLUGS])
     body = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             + "".join(f"<url><loc>{u}</loc><changefreq>{f}</changefreq></url>" for u, f in urls) + "</urlset>\n")
     return Response(body, media_type="application/xml")

@@ -70,8 +70,13 @@
   }, true);
 
   // ---- form sends: only which form, never what was typed ----
+  // and, once per page, that someone began a jathagam or a matching (typing or sending it)
+  const STARTS = { "birth-form": "jathagam_start", "match-form": "match_start" }, begun = new Set();
+  const begin = f => { const name = f && STARTS[f.id]; if (name && !begun.has(name)) { begun.add(name); track(name); } };
+  document.addEventListener("input", e => begin(e.target.form || e.target.closest?.("form")), true);
   document.addEventListener("submit", e => {
     const f = e.target;
+    begin(f);
     track("form_submit", f.id || f.className || "form");
   }, true);
 

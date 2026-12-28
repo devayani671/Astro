@@ -16,9 +16,9 @@
     marriage: ["திருமணப் பொருத்தம்", "Marriage Match"], rasi: ["ராசிப் பொருத்தம்", "Rasi Match"], calendar: ["எதிர்காலப் பலன்", "Future Forecast"],
     palan: ["ராசி பலன்", "Rasi Palan"],
     prev: ["முந்தைய படம்", "Previous slide"], next: ["அடுத்த படம்", "Next slide"],
-    today: ["இன்றைய பஞ்சாங்கம்", "Today’s panchangam"], panchangam: ["பஞ்சாங்கம்", "Panchangam"], loading: ["சற்றுப் பொறுங்கள்…", "Loading…"],
+    today: ["இன்றைய பஞ்சாங்கம்", "Today’s panchangam"], chennai: ["சென்னை நேரப்படி", "Chennai timings"], panchangam: ["பஞ்சாங்கம்", "Panchangam"], loading: ["சற்றுப் பொறுங்கள்…", "Loading…"],
     l_tamilFull: ["தமிழ் தேதி", "Tamil date"], l_tithi: ["திதி", "Tithi"], l_star: ["நட்சத்திரம்", "Star"], l_rahu: ["ராகு காலம்", "Rahu kalam"], l_yama: ["எமகண்டம்", "Yamagandam"],
-    menu: ["முதன்மை மெனு", "Main menu"], features: ["சேவைகள்", "Features"], footer: ["அடிக்குறிப்பு", "Footer"],
+    menu: ["முதன்மை மெனு", "Main menu"], contact: ["தொடர்புக்கு", "Contact us"], features: ["சேவைகள்", "Features"], footer: ["அடிக்குறிப்பு", "Footer"],
   };
   const SLIDES = [                              // service name, a question that makes people curious, two text lines, button
     { link: "marriage", title: ["திருமணப் பொருத்தம்", "Marriage Matching"], sub: ["உங்கள் ஜோடி பொருந்துமா?", "Are you two a match?"],
@@ -62,6 +62,7 @@
     const box = document.getElementById("av-day"), c = state.today;
     if (!box) return;
     const en = lang === "en", L = (ta, e) => (en ? e : ta);
+    if (!c && box.querySelector(".pj-top")) return;   // the server already wrote today's panchangam; keep it until ours comes
     if (!c) { box.innerHTML = `<p class="pj-wait">${L("சற்றுப் பொறுங்கள்…", "Loading…")}</p>`; return; }
     const y = +c.date.slice(0, 4), m = +c.date.slice(5, 7) - 1, d = +c.date.slice(8);
     const iso = s => s.slice(11, 16), rng = r => span(...r.split("-"), en);

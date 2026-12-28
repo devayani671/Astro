@@ -151,7 +151,7 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(special(c))}" font-family="${FF}"><style></style>
 <defs><linearGradient id="tcg" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#FFF9EC"/><stop offset="1" stop-color="#FBE4BC"/></linearGradient><clipPath id="tcp"><rect x="72" y="176" width="476" height="476" rx="44"/></clipPath></defs>
 <rect width="${W}" height="${H}" fill="url(#tcg)"/><rect x="26" y="26" width="1148" height="${H - 52}" rx="38" fill="none" stroke="${GO}" stroke-width="6"/><rect x="38" y="38" width="1124" height="${H - 76}" rx="30" fill="none" stroke="${GO}" stroke-width="2"/>${bell(104)}${bell(1096)}
-${X(600, 128, 62, "AstroJothidam")}
+${X(600, 112, 58, "AstroJothidam")}${X(600, 158, 32, "astrojothidam.in", { w: 600, f: INK })}
 ${pic ? `<image href="${pic.url}" x="72" y="176" width="476" height="476" preserveAspectRatio="xMidYMin slice" clip-path="url(#tcp)"/>` : `<rect x="72" y="176" width="476" height="476" rx="44" fill="#FFF3D6"/><g transform="translate(310 520) scale(3)">${PETAL}</g>`}<rect x="72" y="176" width="476" height="476" rx="44" fill="none" stroke="${GO}" stroke-width="4"/>
 ${X(850, 248, 56, `${tt(c.tamil.month, c.tamil.month_en)} ${c.tamil.day}`, { f: INK, fit: 540 })}${X(850, 462, 232, +c.date.slice(8))}${X(850, 540, 52, `${tt(...MON[+c.date.slice(5, 7) - 1])} ${c.date.slice(0, 4)}`, { w: 600, f: INK, fit: 540 })}
 <rect x="650" y="570" width="400" height="82" rx="41" fill="${W1}"/>${X(850, 628, 50, tt(...DAYS[x.d]), { f: "#FFE3A0", fit: 360 })}
@@ -327,7 +327,7 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
   $(".dl").onclick = async () => { track("panchangam_save", card.date); save(await file()); note(tt("படத்தைச் சேமித்துவிட்டோம்.", "Image saved.")); };
   $(".wa").onclick = async () => {
     track("panchangam_share", card.date);
-    const f = await file(), text = td(card, "இன்றைய பஞ்சாங்கம், AstroJothidam", "Today’s panchangam, AstroJothidam", "பஞ்சாங்கம், AstroJothidam", "Panchangam, AstroJothidam");
+    const f = await file(), text = td(card, "இன்றைய பஞ்சாங்கம், AstroJothidam", "Today’s panchangam, AstroJothidam", "பஞ்சாங்கம், AstroJothidam", "Panchangam, AstroJothidam") + "\nhttps://astrojothidam.in/panchangam";
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text }); } catch (e) { /* cancelled */ } return; }
     save(f);
     note(tt("படத்தைச் சேமித்துவிட்டோம். இப்போது WhatsApp-இல் இணைத்து அனுப்புங்கள்.", "Image saved. Attach it in WhatsApp to send."));

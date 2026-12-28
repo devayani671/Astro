@@ -101,6 +101,12 @@ def page(s: dict) -> str:
         + kpi("chat answers 👍", up) + kpi("chat answers 👎", down) + kpi("details saved (with consent)", s["people_count"])
         + '</div>' + warn + '<div class="grid">'
         + sec(f"Suggestions from visitors ({len(s['suggestions'])})", _table(["When", "Suggestion", "Page", "Language"], s["suggestions"]), True)
+        + sec("Each day (India time): what is working", _table(
+            ["Day", "Visitors", "Jathagam started", "Jathagam finished", "Matching started", "Matching finished",
+             "WhatsApp shares", "Came back within 7 days"], s["daily"], (1, 2, 3, 4, 5, 6, 7))
+              + '<p class="muted">Started: began typing or sent the form. Finished: saw the result. Shares: matching, '
+                'panchangam and rasi palan WhatsApp buttons. Came back: of that day\'s visitors, how many visited again '
+                'in the next 7 days (recent days can still grow). Visitors whose browser asks not to be tracked are not counted.</p>', True)
         + sec("Visitors per day (India time)", _table(["Day", "Visitors", "Events"], s["per_day"], (1, 2)))
         + sec("Pages viewed", _table(["Page", "Views", "Visitors"], s["pages"], (1, 2)))
         + sec("Panchangam doors", _doors(s), False)

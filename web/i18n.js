@@ -30,7 +30,7 @@ const STATIC_EN = {
   "இந்த விதிமுறைகளில் மாற்றங்கள்": "Changes to these terms",
   "இந்த விதிமுறைகளை அவ்வப்போது மாற்றலாம். மாற்றம் இருந்தால், இந்தப் பக்கத்தின் மேலே உள்ள தேதியை மாற்றுவோம். அதன் பிறகும் இணையதளத்தைப் பயன்படுத்தினால், மாற்றிய விதிமுறைகளை ஏற்றுக்கொண்டதாகப் பொருள்.": "We may change these terms from time to time. If we do, we will change the date at the top of this page. Using the website after that means you accept the changed terms.",
   "சட்டம்": "Law",
-  "இந்த விதிமுறைகள் இந்தியச் சட்டங்களின்படி அமைந்தவை. இவை தொடர்பான வழக்குகள் இந்திய நீதிமன்றங்களின் அதிகார வரம்புக்கு உட்பட்டவை.": "These terms are governed by the laws of India. Any dispute about them comes under the courts of India.",
+  "இந்த விதிமுறைகள் இந்தியச் சட்டங்களின்படி அமைந்தவை. இவை தொடர்பான வழக்குகள் சென்னை (தமிழ்நாடு) நீதிமன்றங்களின் அதிகார வரம்புக்கு மட்டுமே உட்பட்டவை.": "These terms are governed by the laws of India. Any dispute about them comes only under the courts in Chennai, Tamil Nadu.",
   "உங்கள் தகவல்களை எப்படிக் கையாள்கிறோம் என்பதைத் தனியுரிமைக் கொள்கையில் பாருங்கள்.": "See the Privacy Policy for how we handle your information.",
   "இந்த விதிமுறைகள் பற்றிய கேள்விகளுக்கு, ஒவ்வொரு பக்கத்தின் கீழ் வலது மூலையிலும் உள்ள 'கருத்து சொல்லுங்கள்' மூலம் எழுதுங்கள்.": "For questions about these terms, write to us through 'Suggestions' at the bottom right of every page.",
   "ராசிப் பொருத்தம்": "Rasi matching",
@@ -147,7 +147,7 @@ const STATIC_EN = {
   "உங்கள் ஜாதகத்தைப் பற்றி எதுவும் கேளுங்கள்": "Ask about your chart", "உங்கள் கேள்வி · Your question": "Your question",
   "வேறொருவர் ஜாதகத்தைப் பாருங்கள்": "See another kundli",
   "பொருத்தம் பார்க்க · Check matching": "Check matching",
-  "உங்கள் கேள்விகள் பெயர், பிறந்த விவரங்கள் இல்லாமல் சேமிக்கப்படும்; பதில்களை மேம்படுத்த மட்டுமே.": "Your questions are saved without your name or birth details, only to make the answers better.", "உரையாடலை அழிக்க": "Clear chat", "பாரம்பரிய வேத ஜோதிடம்": "Traditional Vedic astrology", "மக்கள் சொல்வது": "What people say",
+  "உங்கள் கேள்விகள் பெயர், பிறந்த விவரங்கள் இல்லாமல் சேமிக்கப்படும்; பதில்களை மேம்படுத்த மட்டுமே.": "Your questions are saved without your name or birth details, only to make the answers better.", "உரையாடலை அழிக்க": "Clear chat", "பாரம்பரிய வேத ஜோதிடம்": "Traditional Vedic astrology", "AstroJothidam · இலவச தமிழ் ஜாதகம், திருமணப் பொருத்தம், ராசி பலன், இன்றைய பஞ்சாங்கம்": "AstroJothidam · Free Tamil jathagam, marriage matching, rasi palan and today's panchangam", "மக்கள் சொல்வது": "What people say",
   
 };
 const STATIC_ATTR_EN = {

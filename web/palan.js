@@ -5,6 +5,11 @@
   if (!root) return;
   const NAMES = [["மேஷம்", "Mesha"], ["ரிஷபம்", "Rishabha"], ["மிதுனம்", "Mithuna"], ["கடகம்", "Kataka"], ["சிம்மம்", "Simha"], ["கன்னி", "Kanni"],
     ["துலாம்", "Thula"], ["விருச்சிகம்", "Viruchika"], ["தனுசு", "Dhanus"], ["மகரம்", "Makara"], ["கும்பம்", "Kumbha"], ["மீனம்", "Meena"]];
+  // /rasi-palan/mesham … /rasi-palan/meenam: one page per rasi (same order as NAMES)
+  const SLUGS = ["mesham", "rishabam", "mithunam", "kadagam", "simmam", "kanni", "thulam", "viruchigam", "dhanusu", "magaram", "kumbam", "meenam"];
+  const slugRasi = () => SLUGS.indexOf((here().split("/")[1] || "").toLowerCase());
+  // a rasi page also reads the calendar year: this year, or next year once December has come
+  const yearOf = () => { const d = new Date(Date.now() + 19800e3); return d.getUTCFullYear() + (d.getUTCMonth() === 11 ? 1 : 0); };
   const PERIODS = [["இன்று", "Today"], ["இந்த வாரம்", "This week"], ["இந்த மாதம்", "This month"], ["இந்த ஆண்டு", "This year"]];
   const AREAS = [
     ["தொழில்", "Work", '<rect x="5" y="9" width="18" height="13" rx="2"/><path d="M10 9V6h8v3M5 15h18"/>'],
@@ -60,6 +65,17 @@
       .catch(() => { if (cache !== st.read) return; cache[key] = "error"; draw(); });
   }
   try { const saved = localStorage.getItem("palanRasi"); if (saved !== null && +saved >= 0 && +saved < 12) st.r = +saved; } catch (e) { /* private mode */ }
+  if (slugRasi() >= 0) st.r = slugRasi();
+  /* a rasi page's year reading, shown under the tabs */
+  function loadYear() {
+    const key = `${st.r}-y${yearOf()}`;
+    if (slugRasi() < 0 || st.read[key]) return;
+    const cache = st.read;
+    cache[key] = "loading";
+    getJson(`/api/palan?rasi=${st.r}&period=year&year=english&day=${yearOf()}-01-01`)
+      .then(d => { if (cache !== st.read) return; cache[key] = d; draw(); })
+      .catch(() => { delete cache[key]; });
+  }
   const tt = (a, b) => (lang === "en" ? b : a);
   const svg = (inner, vb = "0 0 28 28") => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
   const ic = k => svg(ICON[k], "0 0 24 24");
@@ -80,6 +96,7 @@
     const [nta, nen] = NAMES[st.r], per = PERIODS[st.p];
     loadReading();
     const d = st.read[keyOf(st.p)], ready = d && typeof d === "object";
+    if (!ready && d !== "error" && root.querySelector(".pl-ssr")) return;   // the server's text stays until ours comes
     // No flicker: while a new reading is on its way, keep the one on screen (dimmed) and
     // only move the highlighted tab / rasi; the page is redrawn once the new reading arrives.
     if (!ready && d !== "error" && root.querySelector(".pl-grid.has-reading")) {
@@ -117,17 +134,28 @@
         : `<p>${tt(`${HEAD[2]} உங்கள் ராசிக்குச் சிரமம் தரும் கிரகம் எதுவும் இல்லை. தனியாகப் பரிகாரம் எதுவும் செய்யத் தேவையில்லை.`, `No planet is troubling you ${HEAD[3]}, so you don’t need any special remedy.`)}</p>`}
     </div>`;
 
-    const areas = !ready ? "" : AREAS.map((a, i) => `<div class="pl-area a${i}"><span class="pl-ic">${svg(a[2])}</span>
-        <div><h3>${tt(a[0], a[1])}</h3><p>${L(d.areas[i].line)}</p></div></div>`).join("");
+    const areaList = r => AREAS.map((a, i) => `<div class="pl-area a${i}"><span class="pl-ic">${svg(a[2])}</span>
+        <div><h3>${tt(a[0], a[1])}</h3><p>${L(r.areas[i].line)}</p></div></div>`).join("");
+    const areas = !ready ? "" : areaList(d);
+    loadYear();
+    const yr = slugRasi() >= 0 && st.read[`${st.r}-y${yearOf()}`], RATE = { good: ["நல்லது", "Good"], mid: ["சாதாரணம்", "Average"], hard: ["கடினம்", "Difficult"] };
+    const yearBox = yr && typeof yr === "object" ? `<section class="pl-more">
+        <h2>${yearOf()} ${tt("ராசி பலன்", "Rasi Palan")} · ${tt(nta, nen)}</h2>
+        <p class="pl-label">${L(yr.label)} · ${tt(...RATE[yr.rating])}</p>
+        <ul>${tt(yr.summary.ta, yr.summary.en).map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : "";
+    const allRasis = `<nav class="pl-all" aria-label="${tt("12 ராசிகள்", "12 rasis")}"><h2>${tt("ஒவ்வொரு ராசிக்கும் தனிப் பக்கம்", "A page for each rasi")}</h2>
+        <div>${NAMES.map((n, i) => `<a href="/rasi-palan/${SLUGS[i]}"${i === slugRasi() ? ' aria-current="page"' : ""}>${tt(n[0], n[1])}</a>`).join("")}</div></nav>`;
 
     // keep the page where it is: hold its height during the swap, and keep focus on the clicked button
     const y = scrollY, act = document.activeElement, again = act && root.contains(act)
       ? (act.dataset.r != null ? `[data-r="${act.dataset.r}"]` : act.dataset.per != null ? `[data-per="${act.dataset.per}"]`
         : act.dataset.y != null ? `[data-y="${act.dataset.y}"]` : null) : null;
     root.style.minHeight = root.offsetHeight + "px";
+    // one <h1> per page: while this screen is hidden its heading waits as <h2 data-h1> (app.js makes it <h1> when shown)
+    const H1 = document.getElementById("palan").hidden ? "h2 data-h1" : "h1";
     root.innerHTML = `
       <header class="pl-hero"><div class="pl-in">
-        <h1>${tt("ராசி பலன்", "Rasi Palan")}<span class="pl-rule" aria-hidden="true">${ic("lotus")}</span></h1>
+        <${H1}>${slugRasi() >= 0 ? `${tt(nta, nen)} ${tt("ராசி பலன்", "Rasi Palan")}` : tt("ராசி பலன்", "Rasi Palan")}<span class="pl-rule" aria-hidden="true">${ic("lotus")}</span></${H1.split(" ")[0]}>
         <p>${tt("இன்று, இந்த வாரம், இந்த மாதம், இந்த ஆண்டு உங்களுக்கு எப்படி இருக்கும் என்று பாருங்கள்", "See how today, this week, this month and this year look for you")}</p>
         <div class="pl-tabs" role="tablist">${PERIODS.map((p, i) => `<button type="button" role="tab" aria-selected="${i === st.p}" data-per="${i}">${ic("cal")}<span>${tt(p[0], p[1])}</span></button>`).join("")}</div>
         <div class="pl-year" role="group" aria-label="${tt("எந்த வருடம்?", "Which year?")}"${st.p === 3 ? "" : " hidden"}>${YEARS.map(y => `<button type="button" data-y="${y[0]}" aria-pressed="${y[0] === st.y}"><b>${tt(y[1], y[2])}</b><small>${tt(y[3], y[4])}</small></button>`).join("")}</div>
@@ -154,6 +182,7 @@
             <button type="button" class="pl-wa" id="pl-wa"${ready ? "" : " disabled"}>${ic("wa")}<span>${tt("WhatsApp-இல் பகிருங்கள்", "Share on WhatsApp")}</span>${ic("arrow")}</button>
           </aside>
         </div>
+        ${yearBox}${allRasis}
       </div>`;
 
     if (again) root.querySelector(again)?.focus({ preventScroll: true });
@@ -164,7 +193,8 @@
     root.querySelector("#pl-wa").onclick = () => {
       if (!ready) return;
       const text = [`${tt(nta, nen)} ${tt("ராசி", "Rasi")} · ${otherDay() ? tt(d.label.ta, d.label.en) : `${tt(per[0], per[1])} (${tt(d.label.ta, d.label.en)})`}`, "",
-        ...why.slice(0, 3), "", `AstroJothidam · ${location.origin}/rasi-palan`].join("\n");
+        ...why.slice(0, 3), "", `AstroJothidam · https://astrojothidam.in/rasi-palan${slugRasi() >= 0 ? "/" + SLUGS[st.r] : ""}`].join("\n");
+      window.ajTrack && window.ajTrack("palan_share", "whatsapp");
       window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
     };
     root.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { st.p = +b.dataset.per; draw(); });
@@ -176,12 +206,20 @@
     root.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
       st.r = +b.dataset.r;
       try { localStorage.setItem("palanRasi", st.r); } catch (e) { /* private mode */ }
+      if (slugRasi() >= 0 && slugRasi() !== st.r) { go(`palan/${SLUGS[st.r]}`); return; }
       draw();
     });
   }
   window.renderPalan = draw;
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", draw));
-  addEventListener("hashchange", () => { if (here().startsWith("#palan")) { st.read = {}; loadCard(); draw(); } });
+  addEventListener("hashchange", () => {
+    if (!here().startsWith("#palan")) return;
+    if (slugRasi() >= 0) {
+      st.r = slugRasi();
+      try { localStorage.setItem("palanRasi", st.r); } catch (e) { /* private mode */ }
+    }
+    st.read = {}; loadCard(); draw();
+  });
   draw();
   loadCard();
 })();

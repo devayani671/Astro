@@ -178,6 +178,27 @@ def forget_visitor(visitor: str) -> int:
     return n
 
 
+SHARES = ("match_share", "panchangam_share", "palan_share")
+
+
+def _daily(q, since: float) -> list[tuple]:
+    """Each day (India time): visitors; people who started and finished a jathagam and a
+    matching; WhatsApp shares; and how many of that day's visitors came back within 7 days.
+    Only the anonymous events are used: no names or birth details are in them."""
+    day = "date(ts,'unixepoch','+5 hours','+30 minutes')"
+    rows = q(f"SELECT {day} d, COUNT(DISTINCT visitor), "
+             "COUNT(DISTINCT CASE WHEN name='jathagam_start' THEN visitor END), "
+             "COUNT(DISTINCT CASE WHEN name='jathagam_done' THEN visitor END), "
+             "COUNT(DISTINCT CASE WHEN name='match_start' THEN visitor END), "
+             "COUNT(DISTINCT CASE WHEN name='match_done' THEN visitor END), "
+             f"SUM(CASE WHEN name IN {SHARES} THEN 1 ELSE 0 END) "
+             "FROM events WHERE ts>=? GROUP BY d ORDER BY d DESC LIMIT 31", since)
+    back = dict(q(f"WITH seen AS (SELECT DISTINCT visitor, {day} d FROM events WHERE ts>=? AND visitor IS NOT NULL) "
+                  "SELECT a.d, COUNT(DISTINCT a.visitor) FROM seen a WHERE EXISTS (SELECT 1 FROM seen b WHERE "
+                  "b.visitor=a.visitor AND b.d>a.d AND b.d<=date(a.d,'+7 days')) GROUP BY a.d", since))
+    return [(*r, back.get(r[0], 0)) for r in rows]
+
+
 def summary(days: int = 30) -> dict:
     since = time.time() - days * 86400
     q = lambda sql, *a: _db().execute(sql, a).fetchall()
@@ -207,6 +228,7 @@ def summary(days: int = 30) -> dict:
             "doors_daily": q("SELECT date(ts,'unixepoch','+5 hours','+30 minutes') d, "
                              "SUM(name='door_open'), SUM(name='door_close') FROM events WHERE ts>=? AND name IN "
                              "('door_open','door_close') GROUP BY d ORDER BY d DESC LIMIT 31", since),
+            "daily": _daily(q, since),
             "people_count": q("SELECT COUNT(*) FROM people WHERE ts>=?", since)[0][0],
             "people": q("SELECT id, datetime(ts,'unixepoch','+5 hours','+30 minutes'), source, role, gender, name, "
                         "birth_date, birth_time, certainty, place || CASE WHEN region IS NULL THEN '' ELSE ', ' || region END "

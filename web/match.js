@@ -143,6 +143,7 @@ async function runMatch(e) {
     matchResult = { ...data, names: { bride: bride.name, groom: groom.name },
       shown: { bride: bride.shown, groom: groom.shown } };
     matchState = { filter: "all", open: null };
+    window.ajTrack && window.ajTrack("match_done");   // only that a matching was done, never its details
     renderMatch();
     document.getElementById("match-result").scrollIntoView({ behavior: "smooth" });
   } catch (problem) {
@@ -202,7 +203,11 @@ function renderMatch() {
     }),
     el("button", { type: "button", className: "ghost", onclick: () => {
       document.getElementById("match-forms").scrollIntoView({ behavior: "smooth" }); } }, T("விவரங்களை மாற்றுங்கள் · Edit", "Change details")));
-  const verdict = el("section", { className: `card verdict ${v.key}` }, matchRing(plain),
+  // a key check (ரஜ்ஜு, வேதை) that does not match goes right under the score, so 9/10 is not read as "fine"
+  const missed = plain.items.filter(i => i.critical && i.ok === false);
+  const score = el("div", { className: "ring-col" }, matchRing(plain),
+    ...missed.map(i => el("p", { className: "ring-warn" }, el("b", {}, "✗ "), T(`${i.short} பொருந்தவில்லை`, `${i.short} does not match`))));
+  const verdict = el("section", { className: `card verdict ${v.key}` }, score,
     el("div", { className: "vtext" },
       el("div", { className: `grade ${plain.grade.key}` },
         el("strong", {}, `${plain.grade.label} — ${plain.grade.proceed}`)),
@@ -252,6 +257,7 @@ function renderMatch() {
   const noDosham = plain.no_dosham ? el("section", { className: "card" },
     el("h2", {}, T("தோஷங்கள்", "Doshas")), el("p", {}, plain.no_dosham)) : null;
   const actions = el("div", { className: "pactions" },
+    el("button", { type: "button", className: "wa-family", onclick: shareMatch }, T("குடும்பத்தாருக்கு அனுப்புங்கள்", "Send to family")),
     el("button", { type: "button", className: "primary", onclick: saveMatchPdf }, T("PDF-ஆகப் பதிவிறக்குங்கள்", "Download PDF")));
   // a missing card is left out (replaceChildren would print it as the word "null")
   box.replaceChildren(...[couple, verdict, legend, chips, list, sevvai, rahuKetu, kalaSarpa, noDosham, actions,
@@ -294,13 +300,30 @@ function matchSheet() {
       el("tbody", {}, ...doshaRows.map(([name, d]) => el("tr", {},
         el("td", {}, el("b", {}, name)), el("td", {}, d.bride), el("td", {}, d.groom), el("td", {}, d.text || "—"))))) : null,
     doshaRows.length ? el("p", { className: "jp-note" }, doshaRows.map(([, d]) => d.note).filter((n, i, a) => a.indexOf(n) === i).join(" ")) : null,
-    el("div", { className: "jp-foot" }, T(`AstroJothidam · ${day(todayIso())} அன்று கணித்தது`, `AstroJothidam · worked out on ${day(todayIso())}`)));
+    el("div", { className: "jp-foot" }, T(`AstroJothidam · astrojothidam.in · ${day(todayIso())} அன்று கணித்தது`, `AstroJothidam · astrojothidam.in · worked out on ${day(todayIso())}`)));
 }
 
 function saveMatchPdf() {
   if (!matchResult) return;
   const n = matchResult.names;
   printSheet(matchSheet(), `AstroJothidam - ${T("பொருத்தம்", "Porutham")} - ${n.bride || T("மணமகள்", "Bride")} - ${n.groom || T("மணமகன்", "Groom")}`);
+}
+
+/* WhatsApp message for the family: the score, the main reason and the matching page's link.
+   Never the names, birth dates, times or places, in the message or in the link. */
+function shareText() {
+  const plain = lang === "ta" ? matchResult.plain_ta : matchResult.plain;
+  const keys = plain.items.filter(i => i.critical && i.ok !== null).map(i => `${i.short} ${i.ok ? "✓" : "✗"}`).join(" · ");
+  return [T("திருமணப் பொருத்தம் · AstroJothidam", "Marriage matching · AstroJothidam"),
+    T(`10-இல் ${plain.matched} பொருத்தங்கள் பொருந்துகின்றன`, `${plain.matched} of 10 poruthams match`),
+    `${plain.grade.label} — ${plain.grade.proceed}`, keys, "",
+    T("நீங்களும் பாருங்கள்:", "Check yours too:"), "https://astrojothidam.in/thirumana-porutham"].filter((x, i) => x || i === 4).join("\n");
+}
+
+function shareMatch() {
+  if (!matchResult) return;
+  window.ajTrack && window.ajTrack("match_share", "whatsapp");
+  window.open("https://wa.me/?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
 }
 
 // "Forget my details" empties both forms (see forgetAll in app.js).

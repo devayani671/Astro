@@ -631,7 +631,8 @@ ul.uses li span{flex:1 1 260px}
 .consent small{font-size:12.5px;opacity:.8}
 
 /* suggestion box on every page */
-.sg-dock{position:fixed;right:18px;bottom:18px;z-index:60;transition:transform .25s ease,opacity .25s ease}
+.sg-dock{position:fixed;right:18px;bottom:18px;z-index:60;transition:transform .25s ease,opacity .25s ease,bottom .25s ease}
+@media (min-width:601px){.sg-dock.sg-lift{bottom:96px}}   /* above the footer (70px tall on laptops) */
 .sg-dock.sg-tuck{transform:translateX(calc(100% + 2px));opacity:.85}
 .sg-dock.sg-tuck .sg-hide{display:none}
 .sg-dock.sg-tuck .sg-open{transform:translateX(-16px);border-radius:999px 0 0 999px}
@@ -706,3 +707,16 @@ ul.uses li span{flex:1 1 260px}
 #match .consent-more{color:#7A0726}
 #match .couple .big,#match .phint,#match .vpill{color:#7A0726}
 #match .pchip.sel{outline-color:#7A0726}
+
+/* read by screen readers and search engines, not shown */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* matching: a key check that does not match, right under the score; and the family WhatsApp button */
+.ring-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.ring-warn{margin:0;padding:3px 12px 1px;border-radius:99px;background:#FBE9E6;border:1px solid #F2CFC9;color:#9A2F27;font-size:14px;font-weight:700;text-align:center}
+.ring-warn b{color:var(--red)}
+.pactions{flex-wrap:wrap}
+.wa-family{min-height:46px;padding:2px 24px 0;border:0;border-radius:26px;background:linear-gradient(#24974F,#17713A);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.wa-family:hover{background:linear-gradient(#20894A,#135F31)}
+.wa-family:focus-visible{outline:3px solid #1B7A42;outline-offset:3px}
+@media (max-width:860px){.ring-col{align-self:center}.pactions>button{flex:1 1 100%}}

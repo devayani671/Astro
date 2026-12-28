@@ -127,3 +127,17 @@
 .pl-year button[aria-pressed=true] small{color:#F6D9A8}
 .pl-year button:focus-visible{outline:3px solid #1B7A42;outline-offset:3px}
 @media (max-width:760px){.pl-year{display:grid;grid-template-columns:1fr 1fr}.pl-year button{padding:7px 12px 5px}.pl-year button b{font-size:15px}}
+/* a rasi page's year reading, and links to the 12 rasi pages */
+.pl-more,.pl-ssr section{margin-top:22px;padding:18px 22px 22px;border-radius:18px;background:#FFF9F1;border:1.5px solid #F1DABC;box-shadow:0 4px 14px rgba(140,70,20,.12)}
+.pl-more h2,.pl-ssr h2,.pl-all h2{margin:0 0 6px;font:700 22px/1.3 "Mukta Malar","Noto Sans Tamil",sans-serif;color:#7A0726}
+.pl-label{margin:0 0 8px;font-size:15px;color:#8A5A3C}
+.pl-more ul,.pl-ssr ul{margin:0;padding-left:18px;line-height:1.6}
+.pl-more li,.pl-ssr li{margin:4px 0}
+.pl-ssr .pl-hero p{margin-bottom:0}
+.pl-all{margin-top:22px}
+.pl-all div{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pl-all a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:2px 8px 0;border:1.5px solid #F1DABC;border-radius:12px;background:#FFF9F1;color:#7A0726;font-weight:600;text-decoration:none;text-align:center}
+.pl-all a:hover{border-color:#C8922B}
+.pl-all a[aria-current=page]{background:linear-gradient(#FBDD98,#FEF0CD);border-color:#E3B25A}
+@media (max-width:760px){.pl-all div{grid-template-columns:repeat(3,1fr)}.pl-more,.pl-ssr section{padding:14px}}
+@media (min-width:761px){.pl-more ul,.pl-ssr ul{font-size:16.5px}.pl-label{font-size:16px}}

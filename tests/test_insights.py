@@ -192,3 +192,22 @@ def test_search_engines_and_link_previews():
 def test_pages_travel_compressed():
     r = client.get("/app.js", headers={"Accept-Encoding": "gzip"})
     assert r.headers.get("content-encoding") == "gzip"
+
+
+def test_admin_shows_each_day_what_is_working():
+    import time as _t
+    now, day = _t.time(), 86400
+    events = lambda v, t, *names: client.post("/api/events", json={"visitor": v, "session": v + "-s", "events": [
+        {"t": t, "page": "x", "name": n} for n in names]})
+    # yesterday: one visitor starts and finishes both, shares the match; another only starts a jathagam
+    events("v-day-a", now - day, "page_view", "jathagam_start", "jathagam_done", "match_start", "match_done", "match_share")
+    events("v-day-b", now - day, "page_view", "jathagam_start", "panchangam_share")
+    events("v-day-a", now, "page_view")                      # and the first one comes back today
+    d = {r[0]: r for r in insights.summary(7)["daily"]}
+    import datetime as _dt
+    yday = (_dt.datetime.utcfromtimestamp(now - day) + _dt.timedelta(hours=5, minutes=30)).date().isoformat()
+    _, visitors, j_start, j_done, m_start, m_done, shares, back = d[yday]
+    assert (j_start, j_done, m_start, m_done) >= (2, 1, 1, 1) and shares >= 2 and back >= 1 and visitors >= 2
+    from insights_admin import page
+    html = page({**insights.summary(7), "temporary": False})
+    assert "Jathagam started" in html and "Came back within 7 days" in html

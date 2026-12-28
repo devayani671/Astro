@@ -774,3 +774,55 @@ def test_private_chat_messages_are_kept_only_as_their_kind():
     with sqlite3.connect(insights.DB_PATH) as db:
         rows = db.execute("SELECT question, topic FROM chat WHERE visitor='v-guard'").fetchall()
     assert rows == [("(hidden: self_harm)", "self_harm")]
+
+
+# ---------- each address sends its own screen (no script needed) ----------
+
+def _shown(html):
+    mains = re.findall(r'<main id="([\w-]+)"([^>]*)>', html)
+    return [m for m, attrs in mains if " hidden" not in attrs]
+
+
+@pytest.mark.parametrize("path, view, h1", [
+    ("/", "home", "AstroJothidam"), ("/jathagam", "start", "ஜாதகத்தை"), ("/thirumana-porutham", "match", "திருமணப் பொருத்தம்"),
+    ("/rasi-porutham", "rasi", "ராசிக்கு"), ("/rasi-palan", "palan", "ராசி பலன்"), ("/ethirkala-palan", "calendar", "எதிர்காலப் பலன்"),
+    ("/panchangam", "panchangam", "பஞ்சாங்கம்"), ("/privacy", "privacy", "தனியுரிமை"), ("/terms", "terms", "விதிமுறைகள்"),
+    ("/rasi-palan/mesham", "palan", "மேஷம் ராசி பலன்"), ("/rasi-palan/meenam", "palan", "மீனம் ராசி பலன்")])
+def test_each_address_sends_its_own_screen_and_one_heading(path, view, h1):
+    html = client.get(path).text
+    assert _shown(html) == [view]
+    heads = re.findall(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+    assert len(heads) == 1 and h1 in heads[0]
+
+
+def test_today_is_in_the_html_of_the_panchangam_and_rasi_palan_pages():
+    pj = client.get("/panchangam").text
+    assert "pj-ssr" in pj and "ராகு காலம்" in pj and "சென்னை நேரப்படி" in pj
+    pl = client.get("/rasi-palan").text
+    assert "12 ராசிகளுக்கும் இன்றைய பலன்" in pl and pl.count('href="/rasi-palan/') >= 24   # each rasi: its row and its link
+    home = client.get("/").text
+    assert 'id="av-day" aria-live="polite"><div class="pj-top">' in home
+
+
+def test_a_rasi_page_has_its_title_today_and_the_year():
+    year = date.today().year + (1 if date.today().month == 12 else 0)
+    html = client.get("/rasi-palan/kanni").text
+    assert f"<title>கன்னி ராசி பலன் · இன்று, {year}" in html
+    assert 'rel="canonical" href="' in html and 'rasi-palan/kanni"' in html
+    assert "இன்றைய பலன்" in html and f"{year} ராசி பலன்" in html
+    assert 'href="/rasi-palan/kanni" aria-current="page"' in html
+
+
+def test_the_sitemap_lists_the_12_rasi_pages():
+    body = client.get("/sitemap.xml").text
+    for slug in ("mesham", "rishabam", "mithunam", "kadagam", "simmam", "kanni", "thulam", "viruchigam",
+                 "dhanusu", "magaram", "kumbam", "meenam"):
+        assert f"rasi-palan/{slug}</loc>" in body
+
+
+def test_the_contact_email_is_in_the_footer_privacy_and_terms(monkeypatch):
+    monkeypatch.setenv("CONTACT_EMAIL", "contact@example.com")
+    html = client.get("/privacy").text
+    assert html.count('href="mailto:contact@example.com"') == 3
+    monkeypatch.delenv("CONTACT_EMAIL")
+    assert "mailto:" not in client.get("/privacy").text

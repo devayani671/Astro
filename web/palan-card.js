@@ -221,9 +221,9 @@ ${T(612, 1049, 36, esc(special), { fit: sp.some(x => x.key === "moon" || x.key =
 <text x="262" y="1166" font-size="44" text-anchor="middle" font-family="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif">\u{1F64F}</text>
 ${T(640, 1162, 32, esc(blessing), { anchor: "middle", fill: CREAM, w: 600, fit: 600 })}
 
-<path d="M130 1250H540M660 1250H1070" stroke="url(#gold)" stroke-width="2.5"/>
-<path d="M540 1250l8 -6l8 6l-8 6z M644 1250l8 -6l8 6l-8 6z" fill="${LINE}"/>
-<g transform="translate(600 1238) scale(1.6)">${LOTUS(LINE, 2.5)}</g>
+<path d="M130 1250H440M760 1250H1070" stroke="url(#gold)" stroke-width="2.5"/>
+<path d="M440 1250l8 -6l8 6l-8 6z M744 1250l8 -6l8 6l-8 6z" fill="${LINE}"/>
+${T(600, 1262, 34, "astrojothidam.in", { anchor: "middle", fill: DEEP, fit: 270 })}
 </svg>`;
   }
 
@@ -293,7 +293,7 @@ ${T(640, 1162, 32, esc(blessing), { anchor: "middle", fill: CREAM, w: 600, fit: 
       };
       host.querySelector(".wa").onclick = async () => {
         if (!card) return;
-        const f = await file(), text = tt("இன்றைய சிறப்புகள் · AstroJothidam", "Today’s highlights · AstroJothidam");
+        const f = await file(), text = tt("இன்றைய சிறப்புகள் · AstroJothidam", "Today’s highlights · AstroJothidam") + "\nhttps://astrojothidam.in/panchangam";
         if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text }); } catch (e) { /* cancelled */ } return; }
         save(f);
         hint.textContent = tt("படம் சேமிக்கப்பட்டது. WhatsApp-ல் இணைத்து அனுப்புங்கள்.", "Image saved. Attach it in WhatsApp to send.");

@@ -46,8 +46,20 @@ function here() {
   return hash.split("/")[0] in ROUTES ? `#${hash}` : `#${routeOfPath(location.pathname)}`;
 }
 
+// the 12 rasi pages (/rasi-palan/mesham …), with their names for the page title
+const RASI_PAGES = { mesham: ["மேஷம்", "Mesham"], rishabam: ["ரிஷபம்", "Rishabam"], mithunam: ["மிதுனம்", "Mithunam"],
+  kadagam: ["கடகம்", "Kadagam"], simmam: ["சிம்மம்", "Simmam"], kanni: ["கன்னி", "Kanni"], thulam: ["துலாம்", "Thulam"],
+  viruchigam: ["விருச்சிகம்", "Viruchigam"], dhanusu: ["தனுசு", "Dhanusu"], magaram: ["மகரம்", "Magaram"],
+  kumbam: ["கும்பம்", "Kumbam"], meenam: ["மீனம்", "Meenam"] };
+
 function setPageTitle() {
   const page = here().slice(1).split("/")[0] || "home";
+  const rasi = page === "palan" && RASI_PAGES[(here().split("/")[1] || "").toLowerCase()];
+  if (rasi) {
+    const d = new Date(Date.now() + 19800e3), year = d.getUTCFullYear() + (d.getUTCMonth() === 11 ? 1 : 0);
+    document.title = `${rasi[0]} ராசி பலன் · இன்று, ${year} · ${rasi[1]} Rasi Palan | AstroJothidam`;
+    return;
+  }
   document.title = page === "home" || !PAGE_TITLE[page]   // the other titles carry both languages already
     ? (document.documentElement.lang === "en" ? "AstroJothidam · Traditional Vedic astrology" : PAGE_TITLE.home)
     : PAGE_TITLE[page];

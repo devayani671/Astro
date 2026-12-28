@@ -24,6 +24,12 @@
   panel.setAttribute("aria-modal", "false");
   document.body.append(dock, panel);
 
+  /* laptops: when the footer comes into view, the button moves up to sit just above it, so it
+     never covers the footer's links or the contact email (phones keep room under the footer) */
+  const foot = document.querySelector(".av-footer");
+  if (foot && "IntersectionObserver" in window)
+    new IntersectionObserver(([e]) => dock.classList.toggle("sg-lift", e.isIntersecting), { threshold: 0 }).observe(foot);
+
   /* phones: the round button must not sit on another button, link or field. When one is under
      it after a scroll, it slides to the edge (a small tab stays to tap), and back when clear. */
   const TAPPABLE = "a, button, input, select, textarea, label, summary, [role=button]";

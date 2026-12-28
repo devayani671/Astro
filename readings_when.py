@@ -268,8 +268,10 @@ FORECAST_MONTHS = 24
 
 
 def _forecast_line(chart, now, event, first, lang):
-    """The good months for the same topic on the forecast page, over the next two
-    years. When the first dasha window is far off, these are the nearer chances."""
+    """What the forecast page shows for the same topic over the next two years, so the
+    chat and that page agree: its good months; when there are none and the dasha window
+    is far off, the nearest fair (average) months; and a plain word when the window's best
+    months fall inside those two years but the forecast page does not mark them good."""
     area = FORECAST_AREA.get(event)
     if area is None:
         return None
@@ -278,27 +280,44 @@ def _forecast_line(chart, now, event, first, lang):
         cal = timing.calendar(chart, now.date(), FORECAST_MONTHS)
     except Exception:
         return None
-    good = [tuple(int(x) for x in m["month"].split("-")) for m in cal.get("months", [])
-            if m["areas"].get(area, {}).get("rating") == "good"]
-    if not good:
-        return None
-    runs, run = [], [good[0], good[0]]
-    for ym in good[1:]:
-        nxt = (run[1][0] + run[1][1] // 12, run[1][1] % 12 + 1)
-        if ym == nxt:
-            run[1] = ym
-        else:
-            runs.append(run)
-            run = [ym, ym]
-    runs.append(run)
+    rating = {tuple(int(x) for x in m["month"].split("-")): m["areas"].get(area, {}).get("rating")
+              for m in cal.get("months", [])}
     fmt = _ym_ta if lang == "ta" else _ym_en
-    spans = ", ".join(_range(a, b, fmt) for a, b in runs[:3])
+    ta = lang == "ta"
+
+    def spans(months):
+        runs = []
+        for ym in months:
+            if runs and ym == (runs[-1][1][0] + runs[-1][1][1] // 12, runs[-1][1][1] % 12 + 1):
+                runs[-1][1] = ym
+            else:
+                runs.append([ym, ym])
+        return ", ".join(_range(a, b, fmt) for a, b in runs[:3])
+
+    good = [ym for ym, r in rating.items() if r == "good"]
+    fair = [ym for ym, r in rating.items() if r == "steady"]
     far = first is None or (first["start"] - now).days > 540
-    if lang == "ta":
-        return (f"அதற்கு முன்பே, எதிர்காலப் பலன் பக்கத்தின் மாதக் கணக்குப்படி இந்த விஷயத்துக்கு நல்ல மாதங்கள்: {spans}."
-                if far else f"எதிர்காலப் பலன் பக்கத்தின் மாதக் கணக்குப்படி அடுத்த இரண்டு வருடங்களில் இதற்கு நல்ல மாதங்கள்: {spans}.")
-    return (f"Nearer than that, the month-by-month forecast shows good months for this: {spans}."
-            if far else f"Month by month, the forecast page shows these as good months for this in the next two years: {spans}.")
+    lines = []
+    if good:
+        lines.append((f"அதற்கு முன்பே, எதிர்காலப் பலன் பக்கத்தின் மாதக் கணக்குப்படி இந்த விஷயத்துக்கு நல்ல மாதங்கள்: {spans(good)}."
+                      if far else f"எதிர்காலப் பலன் பக்கத்தின் மாதக் கணக்குப்படி அடுத்த இரண்டு வருடங்களில் இதற்கு நல்ல மாதங்கள்: {spans(good)}.")
+                     if ta else
+                     (f"Nearer than that, the month-by-month forecast shows good months for this: {spans(good)}."
+                      if far else f"Month by month, the forecast page shows these as good months for this in the next two years: {spans(good)}."))
+    elif far and fair:
+        lines.append(f"அதுவரை, எதிர்காலப் பலன் பக்கத்தின் மாதக் கணக்குப்படி இதற்கு அருகில் உள்ள சாதாரணமான (நல்லதும் இல்லை, கடினமும் இல்லை) மாதங்கள்: {spans(fair)}."
+                     if ta else
+                     f"Until then, the nearest fair months for this on the month-by-month forecast (neither good nor difficult) are: {spans(fair)}.")
+    if first and first.get("best"):
+        (y1, m1), (y2, m2) = first["best"]
+        inside = [ym for ym in rating if (y1, m1) <= ym <= (y2, m2)]
+        if inside and not any(rating[ym] == "good" for ym in inside):
+            word = {"steady": ("சாதாரண", "average"), "slow": ("மெதுவான", "slow")}.get(rating[inside[0]], ("சாதாரண", "average"))
+            best = _range(*first["best"], fmt)
+            lines.append(f"எதிர்காலப் பலன் பக்கத்தில் {best} {word[0]} மாதங்களாகக் காட்டப்படும்: அந்தப் பக்கம் ஒவ்வொரு மாதத்தையும் தனியாக மதிப்பிடுகிறது; இந்தப் பதில் உங்கள் தசா–புக்தி காலத்தைப் பார்க்கிறது."
+                         if ta else
+                         f"On the forecast page, {best} shows as {word[1]} for this: that page scores each month on its own, while this answer looks at your dasha and bhukti period.")
+    return "\n".join(lines) or None
 
 
 # ------------------------------------------------- birth time not known ----

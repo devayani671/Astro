@@ -184,11 +184,23 @@ async function getJson(url, options) {
 
 /* ---------- moving between screens ---------- */
 
+/* The server sends one <h1> per address: the other screens' headings arrive as <h2 data-h1>.
+   Make them <h1> again when their screen is shown (the text inside is moved, not copied). */
+function promoteHeadings(view) {
+  view.querySelectorAll("h2[data-h1]").forEach(h => {
+    const h1 = document.createElement("h1");
+    for (const at of h.attributes) if (at.name !== "data-h1") h1.setAttribute(at.name, at.value);
+    h1.append(...h.childNodes);
+    h.replaceWith(h1);
+  });
+}
+
 function showView() {
   const views = [...document.querySelectorAll(".view")];
   const asked = here().slice(1).split("/")[0];
   const id = views.some(v => v.id === asked) ? asked : "home";
   views.forEach(v => { v.hidden = v.id !== id; });
+  promoteHeadings(document.getElementById(id));
   const at = pathOf(id === "start" ? "kundli" : id), kundliAt = pathOf("kundli"), startAt = pathOf("start");
   const matches = a => { const h = new URL(a.href, location.href).pathname; return h === at || (at === kundliAt && h === startAt); };
   document.querySelectorAll(".av-nav > a").forEach(a => {
@@ -332,6 +344,7 @@ $("birth-form").addEventListener("submit", async e => {
       body: JSON.stringify(request),
     });
     current = { chart, name, place: chosen, request };
+    window.ajTrack && window.ajTrack("jathagam_done");   // only that a chart was made, never its details
     const gender = $("gender").value || null;
     const person = { name, gender, date: request.date, time: request.time, certainty: request.certainty, place: chosen };
     remember("me", person);
@@ -801,8 +814,8 @@ function jathagamSheet() {
       running ? h2(`${named(running.lord)} தசையில் புக்திகள்`, `${named(running.lord)} dasha: bhuktis`) : null,
       running ? table([T("புக்தி", "Bhukti"), T("தொடக்கம்", "From"), T("முடிவு", "To")], running.antardashas) : null),
     el("div", { className: "jp-foot" },
-      T(`AstroJothidam · ${day(today)} அன்று கணித்தது · லஹிரி அயனாம்சம், முழு ராசி வீட்டு முறை`,
-        `AstroJothidam · worked out on ${day(today)} · Lahiri ayanamsa, whole-sign houses`)));
+      T(`AstroJothidam · astrojothidam.in · ${day(today)} அன்று கணித்தது · லஹிரி அயனாம்சம், முழு ராசி வீட்டு முறை`,
+        `AstroJothidam · astrojothidam.in · worked out on ${day(today)} · Lahiri ayanamsa, whole-sign houses`)));
 }
 
 // Print one sheet on its own (the browser's "Save as PDF"); the page is put back afterwards.
@@ -999,7 +1012,7 @@ addEventListener("hashchange", showView);
 // privacy page: the owner's contact email, when one is set on the server (CONTACT_EMAIL)
 getJson("/api/site").then(site => {
   if (!site.contact_email) return;
-  document.querySelectorAll("#pv-email, .tm-email").forEach(box => {
+  document.querySelectorAll("#pv-email, .tm-email, .ft-contact").forEach(box => {
     const link = box.querySelector("a");
     link.href = `mailto:${site.contact_email}`;
     link.textContent = site.contact_email;
