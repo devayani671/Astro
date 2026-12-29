@@ -182,7 +182,7 @@
             <button type="button" class="pl-wa" id="pl-wa"${ready ? "" : " disabled"}>${ic("wa")}<span>${tt("WhatsApp-இல் பகிருங்கள்", "Share on WhatsApp")}</span>${ic("arrow")}</button>
           </aside>
         </div>
-        <a class="ny-band" href="/rasi-palan-2027${slugRasi() >= 0 ? "/" + SLUGS[st.r] : ""}"><strong>2027</strong><span><b>${slugRasi() >= 0 ? `${tt(nta, nen)}: ` : ""}${tt("புத்தாண்டு ராசி பலன்", "New Year Rasi Palan")}</b><small>${tt("நல்ல மாதங்கள், குரு, சனி பெயர்ச்சி, முழுப் பலன்", "Better months, Guru and Sani moves, full reading")}</small></span><i aria-hidden="true">→</i></a>
+        <a class="ny-band" href="/rasi-palan-2027${slugRasi() >= 0 ? "/" + SLUGS[st.r] : ""}"><strong>2027</strong><span><b>${slugRasi() >= 0 ? `${tt(nta, nen)}: ` : ""}${tt("புத்தாண்டு ராசி பலன்", "New Year Rasi Palan")}</b><small>${tt("நல்ல மாதங்கள், குரு, சனி பெயர்ச்சி, முழுப் பலன்", "Better months, Guru and Sani moves, full reading")}</small></span><em class="ny-rasis" aria-hidden="true">${SLUGS.map((_, k) => rasi(k, 30)).join("")}</em><i aria-hidden="true"><u>${tt("பலனைப் பாருங்கள்", "See your palan")}</u>→</i></a>
         ${yearBox}${allRasis}
       </div>`;
 

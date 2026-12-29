@@ -16,7 +16,7 @@
     marriage: ["திருமணப் பொருத்தம்", "Marriage Match"], rasi: ["ராசிப் பொருத்தம்", "Rasi Match"], calendar: ["எதிர்காலப் பலன்", "Future Forecast"],
     palan: ["ராசி பலன்", "Rasi Palan"],
     prev: ["முந்தைய படம்", "Previous slide"], next: ["அடுத்த படம்", "Next slide"],
-    today: ["இன்றைய பஞ்சாங்கம்", "Today’s panchangam"], nyTitle: ["புத்தாண்டு ராசி பலன்", "New Year Rasi Palan"], nyText: ["12 ராசிகளுக்கும் 2027 எப்படி இருக்கும்?", "How 2027 looks for all 12 rasis"],
+    today: ["இன்றைய பஞ்சாங்கம்", "Today’s panchangam"], nyGo: ["பலனைப் பாருங்கள்", "See your palan"], nyTitle: ["புத்தாண்டு ராசி பலன்", "New Year Rasi Palan"], nyText: ["12 ராசிகளுக்கும் 2027 எப்படி இருக்கும்?", "How 2027 looks for all 12 rasis"],
     chennai: ["சென்னை நேரப்படி", "Chennai timings"], panchangam: ["பஞ்சாங்கம்", "Panchangam"], loading: ["சற்றுப் பொறுங்கள்…", "Loading…"],
     l_tamilFull: ["தமிழ் தேதி", "Tamil date"], l_tithi: ["திதி", "Tithi"], l_star: ["நட்சத்திரம்", "Star"], l_rahu: ["ராகு காலம்", "Rahu kalam"], l_yama: ["எமகண்டம்", "Yamagandam"],
     menu: ["முதன்மை மெனு", "Main menu"], contact: ["தொடர்புக்கு", "Contact us"], features: ["சேவைகள்", "Features"], footer: ["அடிக்குறிப்பு", "Footer"],
@@ -110,6 +110,8 @@
   function draw() {
     const n = lang === "en" ? 1 : 0, s = SLIDES[state.i], L = links();
     document.documentElement.lang = lang;
+    const rasis = document.querySelector("#home .ny-rasis, .ny-band[href='/rasi-palan-2027'] .ny-rasis");
+    if (rasis && !rasis.firstChild) rasis.append(...RASI_ICONS.map((_, i) => rasiIcon(i, 30)));
     all("[data-t]").forEach(e => { e.textContent = TEXT[e.dataset.t][n]; });
     all("[data-u]").forEach(e => { e.textContent = TEXT[e.dataset.u][1 - n]; });
     all("[data-label]").forEach(e => e.setAttribute("aria-label", TEXT[e.dataset.label][n]));
