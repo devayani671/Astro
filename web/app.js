@@ -40,7 +40,7 @@ function savedAll() {
 function remembered(key) { return savedAll()[key] || null; }
 function remember(key, person) {
   try { localStorage.setItem(SAVED, JSON.stringify({ ...savedAll(), [key]: person })); } catch { /* private mode: just don't remember */ }
-  syncForget();
+  renderFamily();
 }
 /* People looked up on this device (newest first, at most 8), shown on the birth form so
    switching between family members is one tap. Kept with the rest, in this browser only. */
@@ -74,22 +74,20 @@ function renderFamily() {
   if (!list.length) return box.replaceChildren();
   box.replaceChildren(el("b", {}, T("சேமித்தவர்கள்", "Saved people")),
     el("div", { className: "fam-list" }, ...list.map(p => el("span", { className: "fam" },
-      el("button", { type: "button", className: "fam-open", onclick: () => { fillForm(p); $("birth-form").requestSubmit(); } },
+      el("button", { type: "button", className: "fam-open", onclick: () => { fillForm(p); reopening = true; $("birth-form").requestSubmit(); reopening = false; } },
         el("span", {}, p.name || day(p.date)), el("small", {}, p.name ? `${day(p.date)} · ${p.place.name}` : p.place.name)),
       el("button", { type: "button", className: "fam-x", "aria-label": T(`${p.name || day(p.date)}: நீக்குங்கள்`, `Remove ${p.name || day(p.date)}`),
         title: T("நீக்குங்கள்", "Remove"), onclick: () => forgetFamily(p) }, "×")))));
 }
-function syncForget() {
-  renderFamily();
-  const any = Object.keys(savedAll()).length > 0;
-  for (const id of ["forget", "m-forget"]) {
-    const b = document.getElementById(id);
-    if (!b) continue;
-    b.hidden = !any;
-    b.textContent = T("என் விவரங்களை மறந்துவிடுங்கள்", "Forget my details");
-  }
-}
-// Saved on the server only when the visitor ticked the box (consent).
+// Saved on the server only while the box is ticked. The boxes start ticked; once someone unticks one
+// (or deletes the saved details) both stay off on this device.
+const SAVE_OFF = "aj.saveoff";
+const keepChoice = on => { try { on ? localStorage.removeItem(SAVE_OFF) : localStorage.setItem(SAVE_OFF, "1"); } catch { /* the box still works for this visit */ } };
+const saveBoxes = ["save-ok", "m-save-ok"].map(id => document.getElementById(id));
+const setSaving = on => { keepChoice(on); saveBoxes.forEach(b => { b.checked = on; }); };
+try { if (localStorage.getItem(SAVE_OFF)) setSaving(false); } catch { /* they start ticked */ }
+saveBoxes.forEach(b => b.addEventListener("change", () => setSaving(b.checked)));
+let reopening = false;        // opening a saved person again must not save them again
 function saveDetails(source, people) {
   const ids = window.ajIds ? window.ajIds() : {};
   fetch("/api/details", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -99,18 +97,36 @@ const personForServer = (role, name, request, where) => ({ role, name: name || n
   certainty: request.certainty, place: where.name, region: where.region || null,
   latitude: where.latitude, longitude: where.longitude, timezone: where.timezone });
 
-function forgetAll() {
-  try { localStorage.removeItem(SAVED); } catch { /* nothing to remove */ }
-  const ids = window.ajIds ? window.ajIds() : {};
-  if (ids.visitor) fetch("/api/details/forget", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ visitor: ids.visitor }) }).catch(() => {});
-  for (const id of ["save-ok", "m-save-ok"]) { const box = document.getElementById(id); if (box) box.checked = false; }
+function forgetHere(...keys) {      // so an emptied form is still empty at the next visit
+  const all = savedAll();
+  if (!Array.isArray(all.family)) all.family = family();
+  for (const k of keys) delete all[k];
+  try { localStorage.setItem(SAVED, JSON.stringify(all)); } catch { /* nothing was kept */ }
+}
+/* "Clear": empties what is typed in the form. What was saved on the server is deleted on the privacy page. */
+function clearBirth() {
+  const saving = $("save-ok").checked;
   $("birth-form").reset();
+  $("save-ok").checked = saving;    // reset() must not tick it again
   place = null;
-  $("place-note").textContent = "";
+  $("place-note").textContent = $("form-error").textContent = "";
+  $("birth-form").querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
   syncCertainty();
-  if (typeof clearMatchForms === "function") clearMatchForms();
-  syncForget();
+  forgetHere("me");
+}
+/* The button on the privacy page: deletes the saved details here and on the server. */
+async function forgetAll() {
+  const ids = window.ajIds ? window.ajIds() : {};
+  let ok = true;
+  if (ids.visitor) ok = await fetch("/api/details/forget", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ visitor: ids.visitor }) }).then(r => r.ok, () => false);
+  if (!ok) return false;
+  clearBirth();
+  clearMatch();
+  try { localStorage.removeItem(SAVED); } catch { /* nothing to remove */ }
+  setSaving(false);
+  renderFamily();
+  return true;
 }
 
 /* ---------- small helpers ---------- */
@@ -316,6 +332,7 @@ document.querySelectorAll("[name=certainty]").forEach(radio =>
 
 $("birth-form").addEventListener("submit", async e => {
   e.preventDefault();
+  const save = $("save-ok").checked && !reopening;
   const checks = [
     ["date", $("date").value, both("பிறந்த தேதியை முழுமையாகக் கொடுங்கள்.", "Enter a complete date of birth.")],
     ["time", $("time").value || certainty() === "unknown",
@@ -331,7 +348,7 @@ $("birth-form").addEventListener("submit", async e => {
   $("form-error").textContent = problem ? problem[2] : "";
   if (problem) return $(problem[0]).focus();
 
-  const chosen = place, name = $("name").value.trim();   // the name stays in the browser unless the box is ticked
+  const chosen = place, name = $("name").value.trim();   // the name stays in the browser unless the save box is ticked
   const request = {
     date: $("date").value, time: $("time").value || null, certainty: certainty(),
     latitude: chosen.latitude, longitude: chosen.longitude, timezone: chosen.timezone,
@@ -349,7 +366,7 @@ $("birth-form").addEventListener("submit", async e => {
     const person = { name, gender, date: request.date, time: request.time, certainty: request.certainty, place: chosen };
     remember("me", person);
     rememberFamily(person);
-    if ($("save-ok").checked) saveDetails("chart", [{ ...personForServer("self", name, request, chosen), gender }]);
+    if (save) saveDetails("chart", [{ ...personForServer("self", name, request, chosen), gender }]);
     resetChat();
     render();
     if (window.prefetchCalendar) prefetchCalendar();
@@ -974,7 +991,7 @@ function renderPeriod() {
 }
 
 function render() {
-  syncForget();
+  renderFamily();
   $("names").textContent = T(`கிரகப் பெயர்கள்: ${tamil ? "தமிழில்" : "ஆங்கிலத்தில்"}`, `Planet names: ${tamil ? "Tamil" : "English"}`);
   $("pdf").replaceChildren(icon("M12 4v11M7 10l5 5 5-5M5 20h14"), T("PDF-ஆகப் பதிவிறக்குங்கள்", "Download PDF"));
   $("no-chart").hidden = Boolean(current);
@@ -1057,15 +1074,17 @@ getJson("/api/names").then(names => { tamilNames = names; render(); }).catch(() 
 syncCertainty();
 render();
 showView();
-$("forget").addEventListener("click", forgetAll);
-$("m-forget")?.addEventListener("click", forgetAll);
+$("forget").addEventListener("click", async () => {
+  $("forget-note").textContent = await forgetAll() ? T("அழித்துவிட்டோம்.", "Deleted.") : T("அழிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.", "Could not delete. Please try again.");
+});
+document.querySelectorAll("[data-clear]").forEach(b => b.addEventListener("click", () => (b.dataset.clear === "match" ? clearMatch() : clearBirth())));
 restoreMe();
 
 /* Fills the birth form from the details remembered on this device, and draws that chart again,
    so coming back to the site opens straight on your horoscope. */
 async function restoreMe() {
   const me = remembered("me");
-  syncForget();
+  renderFamily();
   if (!me || !me.place || !me.date) return;
   fillForm(me);
   if (current) return;

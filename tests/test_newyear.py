@@ -131,4 +131,4 @@ def test_the_offered_questions_get_a_dated_answer():
         for q, lang in zip(pair, ("ta", "en")):
             assert f'data-ny-ask="{q}"' in newyear.body("simmam", lang) and f'data-ny-ask="{q}"' in newyear.body("", lang)
             reply = client.post("/api/ask", json={**born, "question": q, "lang": lang}).json()
-            assert str(reply["topic"]).startswith("when:") and re.search(r"20\d\d", reply["answer"]), q
+            assert (reply["topic"] == "year" or str(reply["topic"]).startswith("when:")) and re.search(r"20\d\d", reply["answer"]), q

@@ -38,11 +38,12 @@
   }
   setInterval(flush, 5000);
   addEventListener("pagehide", () => { leave(); flush(true); });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { leave(); flush(true); } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { leave(); flush(true); away = true; } else { away = false; since = Date.now(); } });
 
   // ---- pages and time spent on each ----
-  let shown = page(), since = Date.now(), deepest = 0;
+  let shown = page(), since = Date.now(), deepest = 0, away = false;
   function leave() {
+    if (away) return;                       // time in the background is not time on the page
     const secs = Math.round((Date.now() - since) / 1000);
     if (secs > 0) track("page_time", shown, { seconds: secs, scrolled: deepest });
     since = Date.now(); deepest = 0;
@@ -63,7 +64,7 @@
   const PRIVATE = "#place-list, .place-list, [data-private], input, textarea, select";
   document.addEventListener("click", e => {
     const t = e.target.closest?.("a, button, summary, [role=button], .sector, .tl-bar, .chip, .tile, label");
-    if (!t || t.closest(PRIVATE)) return;
+    if (!t || t.closest(PRIVATE) || t.control) return;      // a label of a form box: "field" below covers it, without the choice
     const label = t.dataset.track || t.getAttribute("aria-label") || (t.innerText || t.textContent || "").replace(/\s+/g, " ").trim();
     track("click", label.slice(0, 80) || t.id || t.className, { el: t.tagName.toLowerCase(), id: t.id || undefined,
       href: t.tagName === "A" ? (t.getAttribute("href") || "").slice(0, 80) : undefined });
@@ -74,6 +75,12 @@
   const STARTS = { "birth-form": "jathagam_start", "match-form": "match_start" }, begun = new Set();
   const begin = f => { const name = f && STARTS[f.id]; if (name && !begun.has(name)) { begun.add(name); track(name); } };
   document.addEventListener("input", e => begin(e.target.form || e.target.closest?.("form")), true);
+  // which box was filled or left empty again, never what was put in it
+  const FIELD = "input:not([type=hidden]):not([type=password]), select, textarea";
+  document.addEventListener("change", e => {
+    const f = e.target.closest?.(FIELD);
+    if (f) track("field", f.id || f.name || f.type, { filled: f.type === "checkbox" || f.type === "radio" ? f.checked : !!f.value });
+  }, true);
   document.addEventListener("submit", e => {
     const f = e.target;
     begin(f);

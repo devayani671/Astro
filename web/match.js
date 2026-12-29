@@ -326,12 +326,23 @@ function shareMatch() {
   window.open("https://wa.me/?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
 }
 
-// "Forget my details" empties both forms (see forgetAll in app.js).
-function clearMatchForms() { ROLES.forEach(role => people[role.key].fill(null)); }
+// "Clear" empties both forms and takes the old result away.
+function clearMatch() {
+  ROLES.forEach(role => people[role.key].fill(null));
+  forgetHere(...ROLES.map(role => role.key));
+  matchResult = null;
+  document.getElementById("match-result").replaceChildren();
+  document.getElementById("match-error").textContent = "";
+}
 
 (function init() {
   const forms = document.getElementById("match-forms");
+  // always built in Tamil, then turned to the chosen language like the rest of the page, so it can switch both ways
+  const chosen = lang;
+  lang = "ta";
   forms.append(...ROLES.map(personForm));
+  lang = chosen;
+  if (chosen === "en") applyStatic("en");
   ROLES.forEach(role => { const p = remembered(role.key); if (p) people[role.key].fill(p); });
   document.getElementById("match-form").addEventListener("submit", runMatch);
 })();

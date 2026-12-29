@@ -253,8 +253,10 @@ def explain(chart: dict, certainty: str, now: datetime, lang: str = "en") -> dic
 import re
 
 import chat_guard
+import readings_ask
 import readings_more
 import readings_when
+from newyear import YEAR
 
 ORDINAL_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
                  "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9,
@@ -274,7 +276,7 @@ TANGLISH = [
     (r"\b(?:panam|kasu|selvam|varumanam|sambalam)\b", " money "),
     (r"\b(?:videsam|velinadu|velinaadu|foreignla)\b", " abroad "),
     (r"\b(?:epo|eppo|eppa|yeppo|eppothu|eppodhu|eppozhudhu|endha varusham|entha varusham)\b", " when "),
-    (r"\b(?:kidaikkum|kidaikum|kedaikkum|kedaikum|nadakkum|nadakum|aagum|agum|varum)\b", " will "),
+    (r"\b(?:kidaikkum|kidaikum|kedaikkum|kedaikum|nadakkum|nadakum|aagum|agum|varum|kidaikk?uma|kedaikk?uma|nadakk?uma|aaguma|varuma|mudiyuma|vaangalama|vangalama|pogalama)\b", " will "),
     (r"\b(?:enakku|enaku|yenakku|yenaku|naan|naa)\b", " me "),
 ]
 
@@ -315,7 +317,7 @@ INTENT_WORDS = [
                 r"how is my time|my time (?:now|good)|current time good"),
 ]
 # A "when" question about a life event gets dates (readings_when.py).
-WHEN_WORDS = re.compile(r"\b(when|will|going to|which year|what age|how soon|chance|likely|"
+WHEN_WORDS = re.compile(r"\b(when|will|going to|which year|what age|dates?|how soon|chance|likely|"
                         r"future|predict|prediction|time for|get married|have a (?:baby|child)|20\d\d|this year|next year|soon|right time|good time)\b")
 JUDGING = re.compile(r"\b(good|bad|lucky|unlucky|auspicious|harmful|benefic|"
                      r"malefic|dangerous|safe|problem|worry|bother)\b")
@@ -362,7 +364,7 @@ def _which_dosham(text: str) -> tuple | None:
 GREETING = ("Hello. I answer from your chart and a set of fixed rules, not AI, "
             "so I can explain what is on this page. Try one of the questions "
             "below, or type your own.")
-SUGGESTIONS = ["When will I get married?", "When will I have a child?",
+SUGGESTIONS = [f"How will {YEAR} be for me?", "When will my problems end?", "When will I get married?", "When will I have a child?",
                "When will I get a good job?", "When will I buy my own house?",
                "Is this a good time for me?", "When is my Sade Sati?",
                "When will I go abroad?",
@@ -576,14 +578,17 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
     result = None
     intent = next((k for k, pat in INTENT_WORDS if _first(pat, q)), None)
     topic = next(((n, h) for pat, n, h in TOPICS if _first(pat, q)), None)
+    asked = readings_ask.find(raw, now, topic[0] if topic else None) if intent not in ("sadesati", "lucky") else None
     # a follow-up about the last answer: same topic or none named, and a follow-up word
-    if context and not intent and (topic is None or f"when:{topic[0]}" == context):
+    if context and not intent and not asked and (topic is None or f"when:{topic[0]}" == context):
         kind = next((k for k, pat in readings_when.FOLLOW if re.search(pat, raw + " " + q)), None)
         if kind:
             result = readings_when.follow_up(chart, certainty, now, context, raw + " " + q, lang, day_charts)
 
     if result is not None:
         pass
+    elif asked:
+        result = readings_ask.reply(asked, chart, certainty, now, lang, c, out, day_charts, raw)
     elif intent:
         result = readings_more.INTENTS[intent](chart, certainty, now, lang)
         result["topic"] = intent
@@ -604,6 +609,10 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
     else:
         if topic and not defining and topic[0] in readings_when.EVENTS and WHEN_WORDS.search(q):
             result = readings_when.answer(chart, certainty, now, topic[0], lang, day_charts)
+            year = readings_ask._year(raw, now)
+            line = year and readings_ask.in_year(chart, certainty, now, topic[0], year, lang)
+            if line:
+                result["answer"] = line + "\n" + result["answer"]
         elif topic and not defining:
             result = out.topic(c, topic[0], topic[1], FUTURE_WORDS.search(q) is not None)
         elif _first(r"strong|weak|exalt|debilit|retrograde|best planet", q) and not defining:
@@ -617,20 +626,21 @@ def answer(question: str, chart: dict, certainty: str, now: datetime,
         elif (term := next((t for t, pat in TERMS if _first(pat, q)), None)):
             result = out.term(term)
         elif FUTURE_WORDS.search(q):
-            result = {**out.future(), "generic": True}
+            result = {"generic": True}
     # nothing specific found, but we were talking about a life event: answer about that window, frankly
     if context and (result is None or result.pop("generic", False)):
         result = readings_when.follow_up(chart, certainty, now, context, raw + " " + q, lang, day_charts) or result
     if (result is None or result.get("generic")) and chat_guard.off_topic(raw + " " + q):
         return _finish(chat_guard.reply("off_topic", lang), False, question, lang)
-    if result:
-        result.pop("generic", None)
+    if result and result.get("generic"):
+        result = None
     understood = result is not None
     if guard:
         result = chat_guard.soften(guard, result, lang) if understood else chat_guard.reply(guard, lang)
         understood = True
     if result is None:
-        result = out.fallback()
+        result = readings_ask.fallback({"chart": chart, "certainty": certainty, "now": now, "lang": lang,
+                                        "ta": lang == "ta"}) or out.fallback()
     result.setdefault("topic", context if result.get("why") is None and context else None)
     return _finish(result, understood, question, lang)
 

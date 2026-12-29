@@ -594,7 +594,6 @@ ul.uses li span{flex:1 1 260px}
 @media (min-width:1400px){html{zoom:.85}}
 @media (min-width:1700px){html{zoom:.8}}
 @media (min-width:1100px) and (min-resolution:1.2dppx){html{zoom:.8}}
-.forget{display:block;margin:10px auto 0;padding:6px 10px;border:0;background:none;color:var(--red);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.forget[hidden]{display:none}
 
 /* ---- timeline: popup beside a tapped bar ---- */
 .timeline{position:relative}
@@ -726,3 +725,16 @@ ul.uses li span{flex:1 1 260px}
 /* the birth form, reached by tapping a question on another page */
 .ask-note{margin:0;padding:12px 16px;border-radius:12px;border:1.5px solid #E3B25A;background:#FEF0CD;color:#5C0319;font-size:16px;line-height:1.55}
 #chat{scroll-margin-top:120px}
+
+/* the save box: small, but still easy to read and to tap (the whole line is the tap area) */
+.form>label.consent,.consent,#match-form .consent{gap:7px;align-items:center;padding:8px 0;margin:8px 0 0;font-size:12.5px;line-height:1.4}
+.consent input{width:16px;height:16px;margin:0}
+
+/* "Clear" at the top and the bottom of both forms */
+.clear-form{display:block;padding:7px 14px;border:1px solid #C9A96E;border-radius:18px;background:none;color:var(--red);font:inherit;font-size:13px;line-height:1.4;cursor:pointer}
+.clear-form:hover{background:#FFF3DA}
+.clear-form.above{margin:0 0 4px auto}.clear-form.below{margin:14px auto 0}
+#match .clear-form{background:#FFFBF2}
+#match .page-head{position:relative}#match .page-head .clear-form{position:absolute;top:18px;right:20px;margin:0}   /* in the empty corner across from the leaves */
+#forget{display:inline-flex;min-height:44px;border:1px solid var(--red);background:none;color:var(--red);cursor:pointer}
+@media print{.clear-form{display:none}}

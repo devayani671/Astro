@@ -5,12 +5,17 @@ TURSO_AUTH_TOKEN are set, as on the live site; otherwise in a small SQLite
 file (INSIGHTS_DB, default data/insights.db).
 Names and birth details are stored only when the visitor ticks the consent box
 on the birth form or the matching form (table "people"), and are deleted when they
-press "Forget my details". Events, chat and feedback never hold them. A visitor is
-only a random id made in their browser.
+press "Delete my saved details" on the privacy page. Events, chat and feedback never hold them. A visitor is
+only a random id made in their browser. Events say which box of a form was filled,
+never what was put in it. The counts leave out our own devices (table "ours"), known
+bots, and visits where a page was opened and nothing else happened.
 """
 
 import csv
+import hashlib
+import hmac
 import io
+import ipaddress
 import json
 import os
 import re
@@ -43,7 +48,15 @@ CREATE TABLE IF NOT EXISTS people (
   gender TEXT, name TEXT, birth_date TEXT, birth_time TEXT, certainty TEXT, place TEXT, region TEXT,
   latitude REAL, longitude REAL, timezone TEXT);
 CREATE INDEX IF NOT EXISTS people_visitor ON people(visitor);
+CREATE INDEX IF NOT EXISTS events_visitor ON events(visitor);
+CREATE TABLE IF NOT EXISTS ours (visitor TEXT PRIMARY KEY, ts REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS networks (visitor TEXT NOT NULL, network TEXT NOT NULL, ts REAL NOT NULL, PRIMARY KEY (visitor, network));
 """
+# Seen without a person doing anything: opening a page, time passing, an error, a known bot.
+PASSIVE = ("page_view", "page_time", "js_error", "is_bot")
+STAYED = 30      # seconds on screen that count as a person even without a tap or a scroll
+BOTS = re.compile(r"(?<!cu)bot\b|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-external|whatsapp/|preview|"
+                  r"headless|lighthouse|pagespeed|uptime|monitor|python|curl|wget|scrap|phantom|selenium|playwright", re.I)
 TABLES = {"events", "chat", "feedback", "people"}
 
 
@@ -76,7 +89,7 @@ def _db():
 
 
 # Kept as the privacy page says: saved details 3 years at most, everything else 1 year.
-KEEP_DAYS = {"people": 3 * 365, "events": 365, "chat": 365, "feedback": 365}
+KEEP_DAYS = {"people": 3 * 365, "events": 365, "chat": 365, "feedback": 365, "networks": 365}
 _last_purge = 0.0
 
 
@@ -97,8 +110,41 @@ def _cut(value, n):
     return None if value is None else str(value)[:n]
 
 
-def add_events(visitor, session, lang, width, referrer, events: list[dict]) -> int:
+def network_code(ip: str) -> str | None:
+    """A short code for the internet connection a visit came from, so visits from one place can be put
+    together. The address itself is never saved, and without the admin key the code cannot be worked out."""
+    key = os.environ.get("ADMIN_KEY", "")
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return None
+    if not key:
+        return None
+    if addr.version == 6:                    # one home has a whole /64; phones change the rest of it often
+        addr = ipaddress.ip_network((addr, 64), strict=False)
+    return hmac.new(key.encode(), b"network:" + str(addr).encode(), hashlib.sha256).hexdigest()[:12]
+
+
+_seen_networks: dict[tuple, float] = {}      # saved in the last hour: no need to write it with every batch
+
+
+def add_network(visitor: str | None, ip: str) -> None:
+    code, now = network_code(ip), time.time()
+    if not visitor or not code or now - _seen_networks.get((visitor, code), 0) < 3600:
+        return
+    if len(_seen_networks) > 5000:
+        _seen_networks.clear()
+    with _lock:
+        _db().execute("INSERT OR REPLACE INTO networks(visitor,network,ts) VALUES (?,?,?)", (_cut(visitor, 40), code, now))
+        _db().commit()
+    _seen_networks[(visitor, code)] = now
+
+
+def add_events(visitor, session, lang, width, referrer, events: list[dict], agent: str = "") -> int:
+    """agent is the browser's own name; it is only checked for known bots, never saved."""
     purge()
+    if BOTS.search(agent or ""):
+        events = events[:49] + [{"t": time.time(), "name": "is_bot"}]
     rows = [(float(e.get("t") or time.time()), _cut(visitor, 40), _cut(session, 40), _cut(e.get("page"), 80),
              _cut(e.get("name"), 40), _cut(e.get("label"), 120),
              _cut(json.dumps(e.get("detail"), ensure_ascii=False) if e.get("detail") is not None else None, 400),
@@ -162,6 +208,14 @@ def add_people(visitor, session, source, people: list[dict]) -> None:
         _db().commit()
 
 
+def person(row_id: int) -> dict | None:
+    """One saved record, for the owner's page."""
+    cols = ("ts", "source", "role", "gender", "name", "birth_date", "birth_time", "certainty", "place", "region", "latitude", "longitude", "timezone")
+    with _lock:
+        row = _db().execute(f"SELECT {','.join(cols)} FROM people WHERE id=?", (row_id,)).fetchone()
+    return dict(zip(cols, row)) if row else None
+
+
 def delete_person(row_id: int) -> int:
     """The owner deletes one saved person (a "delete my data" request by email)."""
     with _lock:
@@ -176,6 +230,72 @@ def forget_visitor(visitor: str) -> int:
         n = _db().execute("DELETE FROM people WHERE visitor=?", (_cut(visitor, 40),)).rowcount
         _db().commit()
     return n
+
+
+def set_ours(visitor: str, on: bool = True) -> None:
+    """The owner's and the family's own devices, left out of every count."""
+    with _lock:
+        if on:
+            _db().execute("INSERT OR REPLACE INTO ours(visitor,ts) VALUES (?,?)", (_cut(visitor, 40), time.time()))
+        else:
+            _db().execute("DELETE FROM ours WHERE visitor=?", (_cut(visitor, 40),))
+        _db().commit()
+
+
+def _listed(visitors) -> str:
+    """Visitor ids as one SQL text value (a JSON list), quotes doubled so an id can never end it."""
+    return "'" + json.dumps(sorted(visitors)).replace("'", "''") + "'"
+
+
+def _sort_visitors(q, since: float) -> dict[str, set]:
+    """Every visitor of the period as real, ours, bot, or glance (opened a page and did nothing)."""
+    marks = ",".join(f"'{n}'" for n in PASSIVE)
+    ours = {r[0] for r in q("SELECT visitor FROM ours")}
+    out = {"real": set(), "ours": set(), "bot": set(), "glance": set()}
+    seen = {}
+    for v, did, bot in q(f"SELECT visitor, SUM(name NOT IN ({marks})), SUM(name='is_bot') FROM events "
+                         "WHERE ts>=? AND visitor IS NOT NULL GROUP BY visitor", since):
+        seen[v] = [bool(did), bool(bot), 0]
+    for v, detail in q("SELECT visitor, detail FROM events WHERE name='page_time' AND ts>=? AND visitor IS NOT NULL", since):
+        try:
+            d = json.loads(detail or "{}")
+        except ValueError:
+            continue
+        if v not in seen:
+            continue                        # arrived between the two questions
+        seen[v][2] += d.get("seconds") or 0
+        seen[v][0] = seen[v][0] or (d.get("scrolled") or 0) > 0
+    for v, (did, bot, secs) in seen.items():
+        out["ours" if v in ours else "bot" if bot else "real" if did or secs >= STAYED else "glance"].add(v)
+    return out
+
+
+JOURNEYS, STEPS = 60, 250     # shown on the admin page: the latest visitors, and the steps of each
+
+
+def _journeys(q, since: float, real: set) -> list[dict]:
+    """What each real visitor did, step by step, the latest visitor first. No names or birth details:
+    the events never hold them, and the saved details are not joined to a journey."""
+    last = dict(q("SELECT visitor, MAX(ts) FROM events WHERE ts>=? AND visitor IS NOT NULL GROUP BY visitor", since))
+    chosen = sorted((v for v in real if v in last), key=lambda v: -last[v])[:JOURNEYS]
+    them, by = f"visitor IN (SELECT value FROM json_each({_listed(chosen)}))", {v: [] for v in chosen}
+    trips = {v: {"lang": None, "width": None, "from": None, "visits": set()} for v in chosen}
+    for v, ts, s, page, name, label, detail, lang, width, ref in q(
+            f"SELECT visitor, ts, session, page, name, label, detail, lang, width, referrer FROM events WHERE ts>=? AND {them} ORDER BY ts, id", since):
+        by[v].append({"ts": ts, "page": page, "name": name, "label": label, "detail": detail, "session": s})
+        t = trips[v]
+        t["lang"], t["width"], t["from"] = lang or t["lang"], width or t["width"], t["from"] or ref
+        t["visits"].add(s)
+    for v, ts, s, text, topic, ok in q(f"SELECT visitor, ts, session, question, topic, understood FROM chat WHERE ts>=? AND {them}", since):
+        by[v].append({"ts": ts, "page": "", "name": "asked", "label": text, "detail": None if ok else "not understood", "session": s})
+    for v, ts, s, page, text, rating in q(f"SELECT visitor, ts, session, page, text, rating FROM feedback WHERE ts>=? AND {them}", since):
+        by[v].append({"ts": ts, "page": page, "name": "said", "label": text or rating, "detail": None, "session": s})
+    nets, ours = {}, set()                   # each visitor's latest network, and the networks of our own devices
+    for v, net, mine in q("SELECT visitor, network, visitor IN (SELECT visitor FROM ours) FROM networks WHERE ts>=? ORDER BY ts", since):
+        nets[v] = net
+        if mine:
+            ours.add(net)
+    return [{**trips[v], "network": nets.get(v), "near_us": nets.get(v) in ours, "visits": len(trips[v]["visits"]), "steps": sorted(by[v], key=lambda x: x["ts"])[-STEPS:]} for v in chosen]
 
 
 SHARES = ("match_share", "panchangam_share", "palan_share")
@@ -201,11 +321,18 @@ def _daily(q, since: float) -> list[tuple]:
 
 def summary(days: int = 30) -> dict:
     since = time.time() - days * 86400
-    q = lambda sql, *a: _db().execute(sql, a).fetchall()
+    raw = lambda sql, *a: _db().execute(sql, a).fetchall()
     with _lock:
+        kinds = _sort_visitors(raw, since)
+        # every table below counts real people only: the visits of everyone else are left out
+        only = f"FROM (SELECT * FROM events WHERE visitor IN (SELECT value FROM json_each({_listed(kinds['real'])})))"
+        q = lambda sql, *a: raw(sql.replace("FROM events", only), *a)
         return {
             "days": days,
-            "visitors": q("SELECT COUNT(DISTINCT visitor) FROM events WHERE ts>=?", since)[0][0],
+            "visitors": len(kinds["real"]),
+            "kinds": {k: len(v) for k, v in kinds.items()},
+            "our_ids": [r[0] for r in raw("SELECT visitor FROM ours")],
+            "journeys": _journeys(raw, since, kinds["real"]),
             "sessions": q("SELECT COUNT(DISTINCT session) FROM events WHERE ts>=?", since)[0][0],
             "per_day": q("SELECT date(ts,'unixepoch','+5 hours','+30 minutes') d, COUNT(DISTINCT visitor), COUNT(*) "
                          "FROM events WHERE ts>=? GROUP BY d ORDER BY d DESC LIMIT 31", since),

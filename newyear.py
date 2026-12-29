@@ -107,7 +107,7 @@ def _own_chart(en: bool) -> str:
             f'<a href="/ethirkala-palan">{cta} →</a></section>')
 
 
-ASK = [("எனக்கு எப்போது திருமணம் நடக்கும்?", "When will I get married?"), ("எனக்கு எப்போது வேலை கிடைக்கும்?", "When will I get a job?"),
+ASK = [(f"எனக்கு {YEAR} எப்படி இருக்கும்?", f"How will {YEAR} be for me?"), ("எனக்கு எப்போது திருமணம் நடக்கும்?", "When will I get married?"), ("எனக்கு எப்போது வேலை கிடைக்கும்?", "When will I get a job?"),
        ("எனக்கு எப்போது பணவரவு கூடும்?", "When will my money situation improve?"), ("எப்போது சொந்த வீடு வாங்கலாம்?", "When can I buy a house?")]
 
 

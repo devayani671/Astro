@@ -32,7 +32,7 @@ def test_chat_question_is_saved_without_birth_details():
     r = client.post("/api/ask", json={**PRIYA, "question": "When will I get married?", "lang": "en",
                                       "visitor": "v-chat", "session": "s-chat"})
     assert r.status_code == 200
-    saved = rows("SELECT * FROM chat WHERE visitor='v-chat'")
+    saved = rows("SELECT visitor, session, question, lang, topic, understood FROM chat WHERE visitor='v-chat'")
     assert len(saved) == 1
     text = " ".join(str(c) for c in saved[0])
     assert "married" in text
@@ -136,9 +136,9 @@ def test_old_records_are_deleted_as_the_privacy_page_says():
     assert rows("SELECT COUNT(*) FROM people WHERE visitor='v-old'") == [(1,)]   # kept up to 3 years
 
 
-def test_privacy_page_is_linked_from_footer_and_box():
+def test_privacy_page_is_linked_from_the_footer():
     page = client.get("/").text
-    assert 'id="privacy"' in page and page.count('href="/privacy"') >= 3
+    assert 'id="privacy"' in page and page.count('href="/privacy"') >= 1
 
 
 def test_birth_details_typed_into_a_question_are_blanked():
@@ -211,3 +211,159 @@ def test_admin_shows_each_day_what_is_working():
     from insights_admin import page
     html = page({**insights.summary(7), "temporary": False})
     assert "Jathagam started" in html and "Came back within 7 days" in html
+
+
+FORM = {"Content-Type": "application/x-www-form-urlencoded"}
+PHONE = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile Safari/537.36 Telegram-Android/11"}
+
+
+def visit(who, *names, agent=PHONE, **extra):
+    import time
+    evs = [n if isinstance(n, dict) else {"name": n} for n in names]
+    r = client.post("/api/events", headers=agent, json={"visitor": who, "session": who + "-s", "lang": "ta", "width": 390, **extra,
+                    "events": [{"t": time.time() + i / 100, "page": "home", "label": "home", **e} for i, e in enumerate(evs)]})
+    assert r.status_code == 204
+
+
+def kind(who):
+    import time
+    found = insights._sort_visitors(lambda sql, *a: insights._db().execute(sql, a).fetchall(), time.time() - 86400)
+    return [k for k, v in found.items() if who in v]
+
+
+def test_real_people_are_told_from_bots_and_from_us():
+    stay = lambda secs, scrolled=0: {"name": "page_time", "detail": {"seconds": secs, "scrolled": scrolled}}
+    visit("k-tapped", "page_view", "click")
+    visit("k-scrolled", "page_view", stay(4, 25))
+    visit("k-stayed", "page_view", stay(insights.STAYED))
+    visit("k-glance", "page_view", stay(insights.STAYED - 1), "js_error")
+    visit("k-bot-visit", "page_view", "click", agent={"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1)"})
+    visit("k-family", "page_view", "click")
+    insights.set_ours("k-family")
+    got = {w: kind(w) for w in ("k-tapped", "k-scrolled", "k-stayed", "k-glance", "k-bot-visit", "k-family")}
+    assert got == {"k-tapped": ["real"], "k-scrolled": ["real"], "k-stayed": ["real"], "k-glance": ["glance"],
+                   "k-bot-visit": ["bot"], "k-family": ["ours"]}
+    assert "Googlebot" not in str(rows("SELECT * FROM events WHERE visitor='k-bot-visit'"))      # the browser name is not kept
+    shown = {st["session"] for j in insights.summary(1)["journeys"] for st in j["steps"]}
+    assert "k-tapped-s" in shown and not shown & {"k-glance-s", "k-bot-visit-s", "k-family-s"}
+    insights.set_ours("k-family", False)
+    assert kind("k-family") == ["real"]
+
+
+def test_phones_are_not_taken_for_bots():
+    for agent in ("Mozilla/5.0 (Linux; Android 13; CUBOT NOTE 30) Chrome/120", "Mozilla/5.0 (iPhone) Instagram 300.0", PHONE["User-Agent"]):
+        assert not insights.BOTS.search(agent)
+    for agent in ("facebookexternalhit/1.1", "WhatsApp/2.23", "TelegramBot (like TwitterBot)", "AhrefsBot/7.0", "UptimeRobot/2.0", "HeadlessChrome/130"):
+        assert insights.BOTS.search(agent)
+
+
+def test_a_visitor_id_with_a_quote_cannot_break_the_counts():
+    visit("x' OR 1=1 --\"]", "page_view", "click")
+    assert kind("x' OR 1=1 --\"]") == ["real"]
+    assert insights.summary(1)["visitors"] == insights.summary(1)["kinds"]["real"]
+
+
+def test_the_owner_sees_each_step_but_no_personal_details():
+    from insights_admin import page
+    client.post("/api/details", json={"visitor": "v-trip", "consent": True, "source": "chart",
+                                      "people": [{**PERSON, "role": "self", "name": "Secretname"}]})
+    visit("v-trip", "page_view", {"name": "field", "label": "date", "detail": {"filled": True}},
+          {"name": "click", "label": "<script>alert(1)</script>"}, "jathagam_done", {"name": "page_time", "detail": {"seconds": 75, "scrolled": 50}})
+    client.post("/api/ask", json={**PRIYA, "question": "When will I get a trip job?", "lang": "en", "visitor": "v-trip", "session": "v-trip-s"})
+    s = insights.summary(1)
+    (trip,) = [j for j in s["journeys"] if any(st["session"] == "v-trip-s" for st in j["steps"])]
+    told = str([(st["label"], st["detail"]) for st in trip["steps"]])
+    assert "Secretname" not in told and "1995" not in told
+    html = page({**s, "journeys": [trip]})
+    for words in ("Opened the home page", "Filled the birth date box", "Saw the jathagam result", "Spent 1 min 15 sec", "trip job", "phone"):
+        assert words in html
+    assert "<script>alert" not in html and " onchange=" not in html and " onsubmit=" not in html
+
+
+def test_only_the_owner_or_the_family_link_can_leave_a_device_out(monkeypatch):
+    monkeypatch.setenv("ADMIN_KEY", "test-secret")
+    mark = lambda c, **k: c.post("/api/our-device", json={"visitor": "k-phone-1", **k}).status_code
+    stranger, owner = TestClient(app), TestClient(app)
+    assert mark(stranger) == 404 and mark(stranger, code="wrong") == 404
+    assert stranger.get("/our-device/wrong").status_code == 404
+    owner.post("/admin", content="key=test-secret", headers=FORM)
+    import re
+    link = re.search(r'data-link="[^"]*(/our-device/[0-9a-f]+)"', owner.get("/admin").text)[1]
+    assert "test-secret" not in link
+    page = stranger.get(link)
+    assert page.status_code == 200 and "noindex" in page.text and "Insights" not in page.text.split("<body>")[1]
+    code = link.rsplit("/", 1)[1]
+    assert mark(stranger, code=code) == 204 and ("k-phone-1",) in rows("SELECT visitor FROM ours")
+    assert mark(stranger, code=code, on=False) == 404                # the link can only leave a device out
+    assert mark(owner, on=False) == 204 and ("k-phone-1",) not in rows("SELECT visitor FROM ours")
+    monkeypatch.delenv("ADMIN_KEY")
+    assert stranger.get(link).status_code == 404 and mark(stranger, code=code) == 404
+
+
+def test_privacy_page_says_which_boxes_are_recorded():
+    page = client.get("/privacy").text
+    assert "எந்தக் கட்டங்களை நிரப்பினீர்கள்" in page
+    assert "which boxes of a form you filled (never what you type into them)" in client.get("/i18n.js").text
+
+
+def test_the_save_box_says_what_it_does():
+    page = client.get("/").text
+    assert '<input type="checkbox" id="save-ok" checked>' in page        # starts ticked, and can be unticked
+    assert '<input type="checkbox" id="m-save-ok" checked><span><b>விவரங்களைச் சேமிக்கலாம்</b>' in page
+    assert page.count('data-clear="birth"') == page.count('data-clear="match"') == 2          # Clear, above and below each form
+    assert 'id="forget"' in page.split('id="privacy"')[1]                                    # saved details can be deleted
+    privacy = page.split('id="privacy"')[1]
+    assert "எங்கள் நிர்வாகி" in privacy and "டிக் முன்பே இருக்கும்" in privacy
+
+
+def test_visits_from_one_network_are_shown_together(monkeypatch):
+    from insights_admin import page
+    monkeypatch.setenv("ADMIN_KEY", "test-secret")
+    monkeypatch.setattr(insights, "_seen_networks", {})
+    for who, ip in (("n-one", "203.0.113.7"), ("n-two", "203.0.113.7"), ("n-far", "198.51.100.9"), ("n-us", "198.51.100.9")):
+        visit(who, "page_view", "click")
+        insights.add_network(who, ip)
+    insights.set_ours("n-us")
+    s = insights.summary(1)
+    trips = {j["steps"][0]["session"]: j for j in s["journeys"]}
+    one, two, far = trips["n-one-s"], trips["n-two-s"], trips["n-far-s"]
+    assert one["network"] == two["network"] != far["network"] and far["near_us"] and not one["near_us"]
+    html = page({**s, "journeys": [one, far, two]})
+    assert "Same network · 2 devices" in html and html.count("same network as our device") == 1
+    insights.set_ours("n-us", False)
+
+
+def test_the_address_itself_is_never_saved(monkeypatch):
+    monkeypatch.setenv("ADMIN_KEY", "test-secret")
+    a = insights.network_code("203.0.113.7")
+    assert a and len(a) == 12
+    assert rows("SELECT COUNT(*) FROM networks WHERE network LIKE '%203.0.113%' OR network LIKE '%198.51%'") == [(0,)]
+    assert insights.network_code("2001:db8:1:2::5") == insights.network_code("2001:db8:1:2:ffff::9") != insights.network_code("2001:db8:1:3::5")
+    assert insights.network_code("testclient") is None
+    monkeypatch.setenv("ADMIN_KEY", "another")
+    assert insights.network_code("203.0.113.7") != a
+    monkeypatch.delenv("ADMIN_KEY")
+    assert insights.network_code("203.0.113.7") is None
+
+
+def test_every_row_opens_to_the_visits_behind_it():
+    from insights_admin import page
+    visit("r-one", "page_view", {"name": "click", "label": "Row <b>button</b>"})
+    s = insights.summary(1)
+    (trip,) = [j for j in s["journeys"] if j["steps"][0]["session"] == "r-one-s"]
+    html = page({**s, "journeys": [trip], "clicks": [("home", "Row <b>button</b>", 1), ("home", "someone else", 1)], "people": []})
+    part = html.split("Most clicked")[1].split("</section>")[0]
+    assert part.count('class="row"') == 2 and part.count('href="#visitor-1"') == 1 and "Not among the latest" in part
+    assert 'id="visitor-1"' in html and "<b>button" not in html
+
+
+def test_a_saved_person_opens_only_for_the_owner(monkeypatch):
+    monkeypatch.setenv("ADMIN_KEY", "test-secret")
+    client.post("/api/details", json={"visitor": "v-open", "consent": True, "source": "chart", "people": [{**PERSON, "role": "self", "name": "Open"}]})
+    ((row_id,),) = rows("SELECT id FROM people WHERE visitor='v-open'")
+    c = TestClient(app)
+    assert c.get(f"/admin/people/{row_id}").status_code == 404
+    c.post("/admin", content="key=test-secret", headers=FORM)
+    facts = dict(c.get(f"/admin/people/{row_id}").json()["facts"])
+    assert facts["Place"] == "Chennai, Tamil Nadu" and any("lagna" in k for k in facts)
+    assert c.get("/admin/people/99999999").status_code == 404

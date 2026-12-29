@@ -169,10 +169,10 @@ def test_chat_admits_when_it_does_not_understand():
     assert "could not quite follow" in ask("purple monkey dishwasher")["answer"]
 
 
-def test_chat_gives_dates_for_life_events_but_not_for_vague_questions():
+def test_chat_gives_dates_for_life_events_and_a_reading_for_a_year():
     for q in ("Will I be rich?", "when will I get a job"):
         assert "By your chart" in ask(q)["answer"], q
-    assert "For dates, ask me" in ask("is 2027 a good year")["answer"]
+    assert "By your chart, 2027 is" in ask("is 2027 a good year")["answer"]      # a year gets its own reading
 
 
 def test_chat_without_a_birth_time():

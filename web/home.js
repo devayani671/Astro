@@ -112,7 +112,7 @@
     document.documentElement.lang = lang;
     const rasis = document.querySelector("#home .ny-rasis, .ny-band[href='/rasi-palan-2027'] .ny-rasis");
     if (rasis && !rasis.firstChild) rasis.append(...RASI_ICONS.map((_, i) => rasiIcon(i, 30)));
-    all("[data-t]").forEach(e => { e.textContent = TEXT[e.dataset.t][n]; });
+    all("[data-t]").forEach(e => { const t = TEXT[e.dataset.t]; if (t) e.textContent = t[n]; });
     all("[data-u]").forEach(e => { e.textContent = TEXT[e.dataset.u][1 - n]; });
     all("[data-label]").forEach(e => e.setAttribute("aria-label", TEXT[e.dataset.label][n]));
     today();

@@ -166,7 +166,7 @@ def healthz():
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
 def robots(request: Request):
-    return f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: {_base(request)}sitemap.xml\n"
+    return f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /our-device/\nDisallow: /api/\nSitemap: {_base(request)}sitemap.xml\n"
 
 
 @app.get("/sitemap.xml")
@@ -373,7 +373,9 @@ class EventBatch(BaseModel):
 def events(batch: EventBatch, request: Request):
     if not _too_many(request):
         try:
-            insights.add_events(batch.visitor, batch.session, batch.lang, batch.width, batch.referrer, batch.events)
+            insights.add_events(batch.visitor, batch.session, batch.lang, batch.width, batch.referrer, batch.events,
+                                request.headers.get("user-agent", ""))
+            insights.add_network(batch.visitor, _ip(request))
         except Exception:
             pass                               # a visit that cannot be counted is never an error for the visitor
 
@@ -425,7 +427,7 @@ GENDER = {"self": None, "bride": "female", "groom": "male"}
 
 @app.post("/api/details", status_code=204)
 def save_details(item: SaveDetails, request: Request):
-    """Saved only when the visitor ticked "save my details" (consent must be true)."""
+    """Saved only when the visitor ticked the box on the form (consent must be true)."""
     if not item.consent:
         raise HTTPException(422, _say("விவரங்களைச் சேமிக்க உங்கள் ஒப்புதல் தேவை.", "Consent is needed to save details."))
     if not _too_many(request, 20):
@@ -456,7 +458,35 @@ def admin(request: Request, days: int = Query(30, ge=1, le=365)):
         return HTMLResponse(insights_admin.off(), status_code=404)
     if not _admin_ok(request):
         return HTMLResponse(insights_admin.login())
-    return HTMLResponse(insights_admin.page({**insights.summary(days), "temporary": insights.temporary()}))
+    return HTMLResponse(insights_admin.page({**insights.summary(days), "temporary": insights.temporary(),
+                                             "family": f"{_base(request)}our-device/{_family_code()}"}))
+
+
+def _family_code() -> str:
+    """The end of the private link that marks a family phone as ours. Made from the admin key, but does not reveal it."""
+    return hashlib.sha256(b"our-device:" + os.environ.get("ADMIN_KEY", "").encode()).hexdigest()[:20]
+
+
+@app.get("/our-device/{code}", response_class=HTMLResponse)
+def our_device(code: str, request: Request):
+    if not os.environ.get("ADMIN_KEY") or _too_many(request, 20, "our-device") or not secrets.compare_digest(code.encode(), _family_code().encode()):
+        raise HTTPException(404)
+    return HTMLResponse(insights_admin.our_device(code), headers={"Referrer-Policy": "no-referrer"})
+
+
+class OurDevice(BaseModel):
+    visitor: str = Field(min_length=8, max_length=40)
+    code: str = Field(default="", max_length=40)
+    on: bool = True
+
+
+@app.post("/api/our-device", status_code=204)
+def mark_our_device(item: OurDevice, request: Request):
+    """Leave this browser out of the counts: from the admin page, or with the private family link."""
+    by_link = bool(os.environ.get("ADMIN_KEY")) and secrets.compare_digest(item.code.encode(), _family_code().encode())
+    if not (_admin_ok(request) or (by_link and item.on)) or _too_many(request, 20, "our-device"):
+        raise HTTPException(404)
+    insights.set_ours(item.visitor, item.on)
 
 
 @app.post("/admin")
@@ -477,6 +507,23 @@ async def admin_login(request: Request):
     out.set_cookie("aj_admin", hashlib.sha256(real.encode()).hexdigest(), httponly=True, samesite="strict",
                    max_age=7 * 86400, secure=os.environ.get("RENDER") is not None)
     return out
+
+
+@app.get("/admin/people/{row_id}")
+def admin_person(row_id: int, request: Request) -> dict:
+    """Everything about one saved record, with its jathagam in short; read when the owner opens the row."""
+    if not _admin_ok(request) or not (p := insights.person(row_id)):
+        raise HTTPException(404)
+    facts = [["Place", ", ".join(x for x in (p["place"], p["region"]) if x)],
+             ["Latitude, longitude", f"{p['latitude']}, {p['longitude']}"], ["Time zone", p["timezone"]]]
+    try:
+        chart, now = calculate(ChartRequest(date=p["birth_date"], time=p["birth_time"], certainty=p["certainty"] or "exact",
+                                            latitude=p["latitude"], longitude=p["longitude"], timezone=p["timezone"]))
+        plain = readings.explain(chart, p["certainty"] or "exact", now)
+        facts += [[s["title"], s["text"]] for s in plain["sections"]]
+    except Exception:
+        facts.append(["Jathagam", "Could not be worked out from these details."])
+    return {"facts": facts}
 
 
 @app.post("/admin/people/delete")

@@ -30,9 +30,18 @@ BROKEN = re.compile(
 NO_DOUBLE = re.compile(r"(?<![\u0B80-\u0BFF])([அஇஎ]ந்த) ([கசதப][\u0B80-\u0BFF]*)")
 
 # Testimonials are other people's own words, quoted as they wrote them.
-SKIP = {"testimonials.json"}
+SKIP = {"testimonials.json", "readings_ask_words.py"}   # the second holds search patterns, not text people read
 SOURCE_GLOBS = ["*.py", "rulebook/*.py", "rulebook/*.json", "web/*.js", "web/*.html", "web/*.json"]
 
+ASKED = [   # everyday questions (readings_ask.py)
+    "அடுத்த வருடம் எப்படி இருக்கும்?", "2028 எப்படி இருக்கும்?", "2027-இல் எனக்குத் திருமணம் நடக்குமா?", "அடுத்த மாதம் எப்படி?", "இன்று எனக்கு எப்படி?",
+    "இந்த வாரம் எப்படி?", "மன நிம்மதி எப்போது கிடைக்கும்?", "வழக்கில் வெற்றி கிடைக்குமா?", "எதிரிகள் தொல்லை தீருமா?", "கடன் எப்போது தீரும்?",
+    "காதல் திருமணமா?", "என் மனைவி எப்படி இருப்பார்?", "திருமணம் ஏன் தாமதமாகிறது?", "திருமண வாழ்க்கை எப்படி இருக்கும்?", "விவாகரத்து ஆகுமா?",
+    "இரண்டாம் திருமணம் எப்போது?", "அரசு வேலை கிடைக்குமா?", "வேலை மாறலாமா?", "வெளிநாட்டு வேலை கிடைக்குமா?", "நான் பணக்காரன் ஆவேனா?",
+    "பங்குச்சந்தையில் முதலீடு செய்யலாமா?", "வீடு விற்பனை ஆகுமா?", "நிலம் வாங்கலாமா?", "உடல்நலம் எப்படி இருக்கும்?", "தேர்வில் வெற்றி பெறுவேனா?",
+    "எந்தக் கோயிலுக்குப் போக வேண்டும்?", "எந்த ரத்தினம் அணியலாம்?", "குரு பெயர்ச்சி எப்படி?", "சனிப் பெயர்ச்சி எப்படி?", "ராகு கேது பெயர்ச்சி எப்படி?",
+    "என் குணம் எப்படி?", "என் ஜாதகம் நல்ல ஜாதகமா?", "என் மகனுக்கு எப்போது திருமணம்?", "பெயர் மாற்றலாமா?", "நல்ல நாள் எப்போது?", "நண்பர்கள் எப்படி?",
+    "அப்பாவுடன் உறவு எப்படி?", "அம்மாவுடன் உறவு எப்படி?", "புகழ் கிடைக்குமா?"]
 PEOPLE = [  # date, time, latitude, longitude, timezone: spread over decades, places, seasons
     ("1948-03-02", "04:10", 13.0827, 80.2707, "Asia/Kolkata"),
     ("1955-07-19", "23:45", 9.9252, 78.1198, "Asia/Kolkata"),
@@ -110,7 +119,7 @@ def _units():
             out.append(("post", "/api/chart", {**body, **extra}))
         for months in (12, 24):
             out.append(("post", "/api/calendar", {**body, "months": months}))
-        for q in questions:
+        for q in questions + ASKED[len(bodies) % 3::3]:      # a third of the everyday ones for each person
             out.append(("post", "/api/ask", {**body, "question": q, "lang": "ta"}))
     for i, bride in enumerate(bodies):
         for groom in bodies[i + 1::3]:
