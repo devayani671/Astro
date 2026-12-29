@@ -194,7 +194,7 @@
     root.querySelector("#pl-wa").onclick = () => {
       if (!ready) return;
       const text = [`${tt(nta, nen)} ${tt("ராசி", "Rasi")} · ${otherDay() ? tt(d.label.ta, d.label.en) : `${tt(per[0], per[1])} (${tt(d.label.ta, d.label.en)})`}`, "",
-        ...why.slice(0, 3), "", `AstroJothidam · https://astrojothidam.in/rasi-palan${slugRasi() >= 0 ? "/" + SLUGS[st.r] : ""}`].join("\n");
+        ...why.slice(0, 3), "", `AstroJothidam · https://astrojothidam.in/rasi-palan${slugRasi() >= 0 ? "/" + SLUGS[st.r] : ""}?s=wa`].join("\n");
       window.ajTrack && window.ajTrack("palan_share", "whatsapp");
       window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
     };

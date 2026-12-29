@@ -329,7 +329,9 @@ def test_visits_from_one_network_are_shown_together(monkeypatch):
     one, two, far = trips["n-one-s"], trips["n-two-s"], trips["n-far-s"]
     assert one["network"] == two["network"] != far["network"] and far["near_us"] and not one["near_us"]
     html = page({**s, "journeys": [one, far, two]})
-    assert "Same network · 2 devices" in html and html.count("same network as our device") == 1
+    assert "Same network · 2 devices" in html and html.count("same network as you<") == 1
+    # the owner looking from the other network: now those two are the likely ones
+    assert page({**s, "journeys": [one, far, two], "my_network": one["network"]}).count("same network as you<") == 3
     insights.set_ours("n-us", False)
 
 
@@ -367,3 +369,47 @@ def test_a_saved_person_opens_only_for_the_owner(monkeypatch):
     facts = dict(c.get(f"/admin/people/{row_id}").json()["facts"])
     assert facts["Place"] == "Chennai, Tamil Nadu" and any("lagna" in k for k in facts)
     assert c.get("/admin/people/99999999").status_code == 404
+
+
+def test_the_admin_page_says_how_people_came_here():
+    from insights_admin import page
+    names = {(None, None): insights.DIRECT, (None, "https://www.google.co.in/"): "Google search", (None, "https://l.instagram.com/"): "Instagram",
+             (None, "http://m.facebook.com/x"): "Facebook", (None, "https://t.co/abc"): "X (Twitter)", (None, "android-app://com.google.android.gm/"): "Email",
+             (None, "https://www.someblog.in/post"): "someblog.in", (None, "https://notgoogle.example/"): "notgoogle.example",
+             ("wa", "https://x.example/"): "WhatsApp", ("poster", None): "poster", (None, "https://astrojothidam.in/jathagam"): None}
+    assert {k: insights.came_from(*k) for k in names} == names
+    first = lambda via=None: {"name": "page_view", "detail": {"first": True, **({"via": via} if via else {})}}
+    visit("c-insta", first("instagram"), "click")
+    visit("c-goog", first(), "click", referrer="https://www.google.com/")
+    s = insights.summary(1)
+    assert s["came"]["c-insta-s"] == "Instagram" and s["came"]["c-goog-s"] == "Google search"
+    assert ("Instagram", 1, 1) in s["sources"]
+    html = page(s)
+    assert "How people came here" in html and "came from: Instagram" in html
+
+
+def test_errors_of_other_apps_scripts_are_left_out():
+    theirs = "Uncaught Error: Java object is gone @ navigation_performance_logger_android:1"
+    visit("e-app", "page_view", "click", {"name": "js_error", "label": theirs}, {"name": "js_error", "label": "Uncaught TypeError: ours @ app.js:12"})
+    s = insights.summary(1)
+    assert not any("Java object" in r[0] for r in s["errors"]) and any("ours @ app.js" in r[0] for r in s["errors"])
+    assert "Java object" not in str(s["journeys"])
+
+
+def test_a_visit_by_a_test_tool_is_marked_and_can_be_left_out():
+    from insights_admin import page
+    visit("g-tool", {"name": "page_view", "detail": {"first": True, "auto": True}}, "click")
+    visit("g-person", "page_view", "click")
+    s = insights.summary(1)
+    line = lambda who: page({**s, "journeys": [j for j in s["journeys"] if j["visitor"] == who]}).split("What each visitor did")[1].split("</section>")[0]
+    assert "Probably Claude or a test tool" in line("g-tool") and 'data-visitor="g-tool"' in line("g-tool")
+    assert 'class="trip"' in line("g-person") and "Probably Claude or a test tool" not in line("g-person")
+
+
+def test_a_page_left_open_is_not_counted_as_hours_of_reading():
+    from insights_admin import page
+    stay = lambda secs: {"name": "page_time", "detail": {"seconds": secs, "scrolled": 25}}
+    visit("t-open", "page_view", "click", stay(38000), stay(65))
+    s = insights.summary(1)
+    html = page({**s, "journeys": [j for j in s["journeys"] if j["visitor"] == "t-open"]})
+    assert "11 min 5 sec on the site" in html and "open for a long time" in html and "633 min" not in html

@@ -8,8 +8,8 @@
     if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); localStorage.setItem(KEY, v); }
     return v;
   };
-  const send = (on, code) => fetch("/api/our-device", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ visitor: id(), on, code: code || "" }) }).then(r => r.ok);
+  const send = (on, code, who) => fetch("/api/our-device", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ visitor: who || id(), on, code: code || "" }) }).then(r => r.ok);
 
   if (box && box.dataset.code) {            // the family link: one tap, then done
     const b = box.querySelector("button"), note = box.querySelector("p");
@@ -26,6 +26,16 @@
     const copy = document.getElementById("copy-link");
     copy?.addEventListener("click", async () => { await navigator.clipboard.writeText(copy.dataset.link); copy.textContent = "Copied"; });
   }
+  // this very browser is certainly the owner's; the server can only guess the rest
+  document.querySelectorAll("details.trip").forEach(d => {
+    if (d.dataset.visitor !== localStorage.getItem(KEY)) return;
+    const badge = d.querySelector(".badge");
+    d.classList.add("guess"); badge.hidden = false; badge.textContent = "You: this browser";
+  });
+  document.querySelectorAll(".ours-btn").forEach(b => b.addEventListener("click", async () => {
+    if (!confirm("Leave this visitor out of all the numbers?")) return;
+    if (await send(true, "", b.dataset.visitor).catch(() => false)) location.reload(); else b.textContent = "That did not work. Please try again.";
+  }));
   // a table row opens the details under it; a saved person's are read from the server the first time
   const open = async row => {
     const more = row.nextElementSibling, on = more.hidden;

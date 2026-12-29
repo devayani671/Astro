@@ -33,6 +33,8 @@ main.simple{max-width:480px;margin:12vh auto;text-align:center}main.simple #our-
 .net{border:1px solid #EBCB8B;border-radius:10px;padding:8px 12px;margin:10px 0;background:#FFFBF0}.net>b{color:#6B0F1A}
 tr.row{cursor:pointer}tr.row:hover,tr.row:focus{background:#FFF7E8}tr.row td:first-child::before{content:"▸ ";color:#A4161A}tr.row[aria-expanded=true] td:first-child::before{content:"▾ "}
 tr.more>td{background:#FFFBF0;padding:10px 16px}tr.more ul{margin:0;padding-left:18px}tr.more dt{font-weight:600;color:#6B0F1A}tr.more dd{margin:0 0 8px}
+details.guess{background:#FFF1B8;border-left:4px solid #D99A00}.badge{display:inline-block;background:#D99A00;color:#2A1810;font-weight:600;font-size:12.5px;border-radius:10px;padding:1px 9px;margin-right:8px}.badge[hidden]{display:none}
+.ours-btn{padding:6px 12px;font-size:13px;margin:0 4px 8px}
 details.trip{border-bottom:1px solid #F3E3C3}details.trip summary{cursor:pointer;padding:10px 4px}
 details.trip ol{list-style:none;margin:0 0 12px;padding:0 4px}details.trip li{display:flex;gap:12px;padding:3px 0;overflow-wrap:anywhere}
 details.trip time{flex:0 0 74px;color:#7A5A45;font-variant-numeric:tabular-nums}details.trip li.visit{font-weight:600;color:#6B0F1A;margin-top:8px}
@@ -149,6 +151,9 @@ def _box(name: str) -> str:
     return BOXES.get(name, name)
 
 
+LEFT_OPEN = 600     # seconds: longer than this on one page is a page left open, not someone reading
+
+
 def _span(seconds: float) -> str:
     seconds = int(seconds)
     return f"{seconds} sec" if seconds < 60 else f"{seconds // 60} min {seconds % 60} sec"
@@ -169,6 +174,8 @@ def _in_words(step: dict) -> str | None:
         return None
     if name == "page_view":
         return f"Opened the {_place(label)}"
+    if name == "page_time" and (d.get("seconds") or 0) > LEFT_OPEN:
+        return f"Left the {_place(label)} open for a long time (counted as {LEFT_OPEN // 60} min), scrolled {d.get('scrolled') or 0}%"
     if name == "page_time":
         return f"Spent {_span(d.get('seconds') or 0)} on the {_place(label)}, scrolled {d.get('scrolled') or 0}%"
     if name == "click":
@@ -186,17 +193,17 @@ def _in_words(step: dict) -> str | None:
     return DID.get(name) or f"{name.replace('_', ' ')} {label}".strip()
 
 
-def _trips(journeys: list[dict]) -> str:
+def _trips(journeys: list[dict], came: dict, my_network: str | None = None) -> str:
     if not journeys:
         return '<p class="muted">Nothing yet.</p>'
     clock = lambda ts, how: datetime.fromtimestamp(ts, IST).strftime(how)
     groups: dict = {}                          # visitors on one network together, the latest group first
     for n, j in enumerate(journeys, 1):
         steps = j["steps"]
-        spent = sum(_more(x).get("seconds") or 0 for x in steps if x["name"] == "page_time")
+        spent = sum(min(_more(x).get("seconds") or 0, LEFT_OPEN) for x in steps if x["name"] == "page_time")
         taps = sum(x["name"] == "click" for x in steps)
         head = [clock(steps[-1]["ts"], "%d %b, %I:%M %p"), "phone" if (j["width"] or 0) < 700 else "tablet or computer",
-                {"ta": "Tamil", "en": "English"}.get(j["lang"], j["lang"] or ""), f"from {j['from']}" if j["from"] else "opened directly",
+                {"ta": "Tamil", "en": "English"}.get(j["lang"], j["lang"] or ""), next((came[x["session"]] for x in steps if x["session"] in came), ""),
                 f"{_span(spent)} on the site", f"{taps} tap{'' if taps == 1 else 's'}", f"{j['visits']} visit{'' if j['visits'] == 1 else 's'}"]
         rows, visit = [], object()
         for x in steps:
@@ -205,15 +212,19 @@ def _trips(journeys: list[dict]) -> str:
                 continue
             if x["session"] != visit:
                 visit = x["session"]
-                rows.append(f'<li class="visit">Visit on {clock(x["ts"], "%d %b %Y")}</li>')
+                rows.append(f'<li class="visit">Visit on {clock(x["ts"], "%d %b %Y")}{escape(" · came from: " + came[visit] if visit in came else "")}</li>')
             rows.append(f'<li><time>{clock(x["ts"], "%H:%M:%S")}</time><span>{escape(words)}</span></li>')
-        if j.get("near_us"):
-            head.append("same network as our device")
-        groups.setdefault(j.get("network") or f"alone {n}", []).append(f'<details class="trip" id="visitor-{n}"><summary><b>Visitor {n}</b> · {escape(" · ".join(h for h in head if h))}</summary><ol>{"".join(rows)}</ol></details>')
+        # who this probably is: a guess for the owner, shown on a yellow line (admin.js adds "this browser")
+        guess = ("Probably Claude or a test tool" if any(_more(x).get("auto") for x in steps)
+                 else "Probably you or family: same network as you" if j.get("near_us") or (my_network and j.get("network") == my_network) else "")
+        badge = f'<span class="badge"{"" if guess else " hidden"}>{escape(guess)}</span>'
+        mine = f'<button type="button" class="ours-btn" data-visitor="{escape(j["visitor"])}">This is us, don’t count</button>'
+        groups.setdefault(j.get("network") or f"alone {n}", []).append(f'<details class="trip{" guess" if guess else ""}" id="visitor-{n}" data-visitor="{escape(j["visitor"])}"><summary>{badge}<b>Visitor {n}</b> · {escape(" · ".join(h for h in head if h))}</summary>{mine}<ol>{"".join(rows)}</ol></details>')
     out = ["".join(g) if len(g) == 1 else f'<div class="net"><b>Same network · {len(g)} devices</b>{"".join(g)}</div>' for g in groups.values()]
     return ('<p class="muted">Latest visitor first, real people only. Tap a line to see each step (India time). It shows which boxes were filled, '
             'not what was typed. Names and birth details are never joined to a visit. Devices on one network may be one family or office, '
-            'but strangers using the same mobile company can share one too.</p>' + "".join(out))
+            'but strangers using the same mobile company can share one too. '
+            'A yellow line is probably you, family or Claude: open it and press “This is us” to stop counting it.</p>' + "".join(out))
 
 
 def our_device(code: str) -> str:
@@ -252,7 +263,11 @@ def page(s: dict) -> str:
         + kpi("only opened a page", kinds["glance"], "left without doing anything") + kpi("bots", kinds["bot"]) + kpi("our devices", kinds["ours"])
         + kpi("chat answers 👍", up) + kpi("chat answers 👎", down) + kpi("details saved", s["people_count"])
         + '</div>' + warn + _ours(s) + '<div class="grid">'
-        + sec("What each visitor did", _trips(s["journeys"]), True)
+        + sec("How people came here", _table(["From", "Visits", "People"], s["sources"], (1, 2), lambda r: who(lambda x: s["came"].get(x["session"]) == r[0]))
+              + '<p class="muted">WhatsApp and many apps do not say where a link was opened, so those visits can show as “Typed the address, or a link in an app”. '
+                'To be sure, put a tagged link where you share: <b>astrojothidam.in/?s=instagram</b> in the Instagram bio, <b>?s=facebook</b>, '
+                '<b>?s=youtube</b>, <b>?s=wa</b>. The WhatsApp buttons on the site already add it.</p>', True)
+        + sec("What each visitor did", _trips(s["journeys"], s["came"], s.get("my_network")), True)
         + sec(f"Suggestions from visitors ({len(s['suggestions'])})", _table(["When", "Suggestion", "Page", "Language"], s["suggestions"], (), said(1)), True)
         + sec("Each day (India time): what is working", _table(
             ["Day", "Visitors", "Jathagam started", "Jathagam finished", "Matching started", "Matching finished",

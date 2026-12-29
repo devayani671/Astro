@@ -19,6 +19,21 @@
     if (!session) { session = id(); sessionStorage.setItem("aj.session", session); }
   } catch { session = id(); }
 
+  /* how this visit came here: a tagged link (?s=wa, ?utm_source=instagram), or the app whose own
+     browser is open; only the app's name is sent. The website before this one is the referrer. */
+  const via = (() => {
+    const q = new URLSearchParams(location.search), ua = navigator.userAgent;
+    const tag = (q.get("s") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 30);
+    if (q.has("s")) {                     // so a copied address does not carry the tag on to someone else
+      q.delete("s");
+      history.replaceState(history.state, "", location.pathname + (q.size ? `?${q}` : "") + location.hash);
+    }
+    if (tag) return tag;
+    const app = [[/Instagram/, "instagram"], [/FBAN|FBAV|FB_IAB/, "facebook"], [/Telegram/i, "telegram"], [/Snapchat/, "snapchat"],
+      [/LinkedInApp/, "linkedin"], [/Twitter/, "twitter"], [/WhatsApp/, "whatsapp"]].find(([r]) => r.test(ua));
+    return app ? app[1] : q.has("igsh") || q.has("igshid") ? "instagram" : q.has("fbclid") ? "facebook" : undefined;
+  })();
+
   const page = () => (here().slice(1) || "home").split("?")[0].slice(0, 60);
   const lang = () => document.documentElement.lang || "ta";
   let queue = [];
@@ -48,7 +63,7 @@
     if (secs > 0) track("page_time", shown, { seconds: secs, scrolled: deepest });
     since = Date.now(); deepest = 0;
   }
-  track("page_view", shown, { first: true });
+  track("page_view", shown, { first: true, via, auto: navigator.webdriver || undefined });
   addEventListener("hashchange", () => {
     const now = page();
     if (now === shown) return;
@@ -88,7 +103,8 @@
   }, true);
 
   // ---- errors visitors hit ----
-  addEventListener("error", e => track("js_error", `${e.message || "error"} @ ${(e.filename || "").split("/").pop()}:${e.lineno || 0}`));
+  // only this site's own scripts: apps such as Facebook put scripts of their own into the page
+  addEventListener("error", e => (e.filename || "").startsWith(location.origin + "/") && track("js_error", `${e.message || "error"} @ ${(e.filename || "").split("/").pop()}:${e.lineno || 0}`));
   addEventListener("unhandledrejection", e => track("js_error", `promise: ${String(e.reason && e.reason.message || e.reason).slice(0, 100)}`));
 
   window.ajTrack = track;

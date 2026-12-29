@@ -293,7 +293,7 @@ ${T(600, 1262, 34, "astrojothidam.in", { anchor: "middle", fill: DEEP, fit: 270 
       };
       host.querySelector(".wa").onclick = async () => {
         if (!card) return;
-        const f = await file(), text = tt("இன்றைய சிறப்புகள் · AstroJothidam", "Today’s highlights · AstroJothidam") + "\nhttps://astrojothidam.in/panchangam";
+        const f = await file(), text = tt("இன்றைய சிறப்புகள் · AstroJothidam", "Today’s highlights · AstroJothidam") + "\nhttps://astrojothidam.in/panchangam?s=share";
         if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text }); } catch (e) { /* cancelled */ } return; }
         save(f);
         hint.textContent = tt("படம் சேமிக்கப்பட்டது. WhatsApp-ல் இணைத்து அனுப்புங்கள்.", "Image saved. Attach it in WhatsApp to send.");

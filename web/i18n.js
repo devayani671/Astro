@@ -88,7 +88,7 @@ const STATIC_EN = {
   "இணையதளத்தை மேம்படுத்த, பெயர் இல்லாத பயன்பாட்டுத் தகவல்களைச் சேகரிக்கிறோம்:": "To improve the website, we collect usage information that carries no name:",
   "நீங்கள் பார்க்கும் பக்கங்கள், ஒவ்வொரு பக்கத்திலும் செலவிடும் நேரம், பக்கத்தை எவ்வளவு கீழே பார்க்கிறீர்கள்": "The pages you open, the time you spend on each, and how far down you scroll",
   "நீங்கள் தொடும் பொத்தான்களும் இணைப்புகளும், படிவத்தில் எந்தக் கட்டங்களை நிரப்பினீர்கள் என்பதும் (அவற்றில் நீங்கள் எழுதுவது அல்ல)": "The buttons and links you tap, and which boxes of a form you filled (never what you type into them)",
-  "திரையின் அகலம், மொழி, எந்த இணையதளத்திலிருந்து வந்தீர்கள் என்பது": "Screen width, language, and the website you came from",
+  "திரையின் அகலம், மொழி, எந்த இணையதளத்திலிருந்து அல்லது செயலியிலிருந்து வந்தீர்கள் என்பது": "Screen width, language, and the website or app you came from",
   "உங்கள் உலாவியில் உருவாக்கப்படும் ஒரு சீரற்ற அடையாள எண். உங்கள் விவரங்களைச் சேமித்தால், பிறகு அவற்றை அழிக்க உதவ இந்த எண்ணும் அவற்றுடன் இருக்கும்": "A random id made in your browser. If your details are saved, this id is kept with them, so that they can be deleted later",
   "ஒரே இணைய இணைப்பிலிருந்து வரும் வருகைகளைச் சேர்த்துப் பார்க்க, உங்கள் IP முகவரியிலிருந்து உருவாக்கும் ஒரு குறியீடு (முகவரியை நாங்கள் சேமிப்பதில்லை)": "A code made from your IP address, to see visits from the same internet connection together (we do not save the address itself)",
   "பக்கத்தில் ஏற்படும் பிழைகள்": "Errors that happen on the page",

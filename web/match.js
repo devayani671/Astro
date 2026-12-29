@@ -317,7 +317,7 @@ function shareText() {
   return [T("திருமணப் பொருத்தம் · AstroJothidam", "Marriage matching · AstroJothidam"),
     T(`10-இல் ${plain.matched} பொருத்தங்கள் பொருந்துகின்றன`, `${plain.matched} of 10 poruthams match`),
     `${plain.grade.label} — ${plain.grade.proceed}`, keys, "",
-    T("நீங்களும் பாருங்கள்:", "Check yours too:"), "https://astrojothidam.in/thirumana-porutham"].filter((x, i) => x || i === 4).join("\n");
+    T("நீங்களும் பாருங்கள்:", "Check yours too:"), "https://astrojothidam.in/thirumana-porutham?s=wa"].filter((x, i) => x || i === 4).join("\n");
 }
 
 function shareMatch() {

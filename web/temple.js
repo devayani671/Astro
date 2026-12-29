@@ -327,7 +327,7 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
   $(".dl").onclick = async () => { track("panchangam_save", card.date); save(await file()); note(tt("படத்தைச் சேமித்துவிட்டோம்.", "Image saved.")); };
   $(".wa").onclick = async () => {
     track("panchangam_share", card.date);
-    const f = await file(), text = td(card, "இன்றைய பஞ்சாங்கம், AstroJothidam", "Today’s panchangam, AstroJothidam", "பஞ்சாங்கம், AstroJothidam", "Panchangam, AstroJothidam") + "\nhttps://astrojothidam.in/panchangam";
+    const f = await file(), text = td(card, "இன்றைய பஞ்சாங்கம், AstroJothidam", "Today’s panchangam, AstroJothidam", "பஞ்சாங்கம், AstroJothidam", "Panchangam, AstroJothidam") + "\nhttps://astrojothidam.in/panchangam?s=share";
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text }); } catch (e) { /* cancelled */ } return; }
     save(f);
     note(tt("படத்தைச் சேமித்துவிட்டோம். இப்போது WhatsApp-இல் இணைத்து அனுப்புங்கள்.", "Image saved. Attach it in WhatsApp to send."));

@@ -459,6 +459,7 @@ def admin(request: Request, days: int = Query(30, ge=1, le=365)):
     if not _admin_ok(request):
         return HTMLResponse(insights_admin.login())
     return HTMLResponse(insights_admin.page({**insights.summary(days), "temporary": insights.temporary(),
+                                             "my_network": insights.network_code(_ip(request)),
                                              "family": f"{_base(request)}our-device/{_family_code()}"}))
 
 

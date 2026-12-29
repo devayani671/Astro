@@ -273,6 +273,59 @@ def _sort_visitors(q, since: float) -> dict[str, set]:
 JOURNEYS, STEPS = 60, 250     # shown on the admin page: the latest visitors, and the steps of each
 
 
+HOSTS = (("com.google.android.gm", "Email"), ("google.", "Google search"), ("bing.", "Bing search"), ("duckduckgo.", "DuckDuckGo search"), ("instagram.", "Instagram"),
+         ("facebook.", "Facebook"), ("fb.", "Facebook"), ("whatsapp", "WhatsApp"), ("wa.me", "WhatsApp"), ("youtube.", "YouTube"),
+         ("youtu.be", "YouTube"), ("t.co", "X (Twitter)"), ("twitter.", "X (Twitter)"), ("x.com", "X (Twitter)"), ("t.me", "Telegram"),
+         ("telegram", "Telegram"), ("linkedin.", "LinkedIn"), ("chatgpt.", "ChatGPT"), ("mail.", "Email"))
+TAGS = {"wa": "WhatsApp", "whatsapp": "WhatsApp", "share": "Shared by a friend", "ig": "Instagram", "instagram": "Instagram", "fb": "Facebook",
+        "facebook": "Facebook", "telegram": "Telegram", "youtube": "YouTube", "yt": "YouTube", "twitter": "X (Twitter)", "x": "X (Twitter)",
+        "linkedin": "LinkedIn", "snapchat": "Snapchat", "google": "Google search"}
+DIRECT = "Typed the address, or a link in an app"
+OWN = ("astrojothidam.in", "onrender.com", "localhost", "127.0.0.1")
+
+
+def came_from(via, referrer) -> str | None:
+    """Where a visit came from, in plain words; None when it only moved on from another page of this site."""
+    if via:
+        return TAGS.get(str(via).lower(), str(via))
+    host = re.sub(r"^[a-z-]+://", "", (referrer or "").lower()).split("/")[0].split(":")[0]
+    if not host:
+        return DIRECT
+    if any(host == o or host.endswith("." + o) for o in OWN):
+        return None
+    for part, name in HOSTS:
+        if host.startswith(part) or "." + part in host:
+            return name
+    return host.removeprefix("www.")
+
+
+def _sources(q, since: float, real: set) -> tuple[list, dict]:
+    """How real people came here: (source, visits, people) rows, and the source of each visit."""
+    came, who = {}, {}
+    for v, s, detail, ref in q("SELECT visitor, session, detail, referrer FROM events WHERE name='page_view' AND ts>=? ORDER BY ts, id", since):
+        if v not in real or not s:
+            continue
+        try:
+            via = json.loads(detail or "{}").get("via")
+        except (ValueError, AttributeError):
+            via = None
+        who[s] = v
+        if name := came_from(via, ref):
+            if came.get(s) in (None, DIRECT):
+                came[s] = name
+    count = {}
+    for s, name in came.items():
+        c = count.setdefault(name, [0, set()])
+        c[0] += 1
+        c[1].add(who[s])
+    return sorted(((n, c[0], len(c[1])) for n, c in count.items()), key=lambda r: -r[1]), came
+
+
+def _outside(label) -> bool:
+    """An error of a script that an app put into the page (Facebook's browser does), not of this site."""
+    return bool(re.search(r"@ (?!.*\.js:)\S*:\d+$", label or ""))
+
+
 def _journeys(q, since: float, real: set) -> list[dict]:
     """What each real visitor did, step by step, the latest visitor first. No names or birth details:
     the events never hold them, and the saved details are not joined to a journey."""
@@ -282,6 +335,8 @@ def _journeys(q, since: float, real: set) -> list[dict]:
     trips = {v: {"lang": None, "width": None, "from": None, "visits": set()} for v in chosen}
     for v, ts, s, page, name, label, detail, lang, width, ref in q(
             f"SELECT visitor, ts, session, page, name, label, detail, lang, width, referrer FROM events WHERE ts>=? AND {them} ORDER BY ts, id", since):
+        if name == "js_error" and _outside(label):
+            continue
         by[v].append({"ts": ts, "page": page, "name": name, "label": label, "detail": detail, "session": s})
         t = trips[v]
         t["lang"], t["width"], t["from"] = lang or t["lang"], width or t["width"], t["from"] or ref
@@ -295,7 +350,7 @@ def _journeys(q, since: float, real: set) -> list[dict]:
         nets[v] = net
         if mine:
             ours.add(net)
-    return [{**trips[v], "network": nets.get(v), "near_us": nets.get(v) in ours, "visits": len(trips[v]["visits"]), "steps": sorted(by[v], key=lambda x: x["ts"])[-STEPS:]} for v in chosen]
+    return [{**trips[v], "visitor": v, "network": nets.get(v), "near_us": nets.get(v) in ours, "visits": len(trips[v]["visits"]), "steps": sorted(by[v], key=lambda x: x["ts"])[-STEPS:]} for v in chosen]
 
 
 SHARES = ("match_share", "panchangam_share", "palan_share")
@@ -327,8 +382,10 @@ def summary(days: int = 30) -> dict:
         # every table below counts real people only: the visits of everyone else are left out
         only = f"FROM (SELECT * FROM events WHERE visitor IN (SELECT value FROM json_each({_listed(kinds['real'])})))"
         q = lambda sql, *a: raw(sql.replace("FROM events", only), *a)
+        sources, came = _sources(raw, since, kinds["real"])
         return {
             "days": days,
+            "sources": sources, "came": came,
             "visitors": len(kinds["real"]),
             "kinds": {k: len(v) for k, v in kinds.items()},
             "our_ids": [r[0] for r in raw("SELECT visitor FROM ours")],
@@ -360,8 +417,8 @@ def summary(days: int = 30) -> dict:
             "people": q("SELECT id, datetime(ts,'unixepoch','+5 hours','+30 minutes'), source, role, gender, name, "
                         "birth_date, birth_time, certainty, place || CASE WHEN region IS NULL THEN '' ELSE ', ' || region END "
                         "FROM people WHERE ts>=? ORDER BY ts DESC LIMIT 200", since),
-            "errors": q("SELECT label, COUNT(*) FROM events WHERE name='js_error' AND ts>=? GROUP BY label "
-                        "ORDER BY 2 DESC LIMIT 20", since),
+            "errors": [r for r in q("SELECT label, COUNT(*) FROM events WHERE name='js_error' AND ts>=? GROUP BY label "
+                        "ORDER BY 2 DESC LIMIT 20", since) if not _outside(r[0])],
         }
 
 

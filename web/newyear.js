@@ -71,7 +71,7 @@
     const b = ev.target.closest("[data-ny-share]");
     if (!b) return;
     const facts = [...root.querySelectorAll(".ny-fact")].map(f => `${f.children[0].textContent}: ${f.children[1].textContent}`);
-    const text = [`*${root.querySelector("h1").textContent.trim()}*`, "", ...facts, "", `https://astrojothidam.in/rasi-palan-2027/${b.dataset.nyShare}`].join("\n");
+    const text = [`*${root.querySelector("h1").textContent.trim()}*`, "", ...facts, "", `https://astrojothidam.in/rasi-palan-2027/${b.dataset.nyShare}?s=wa`].join("\n");
     window.ajTrack && window.ajTrack("palan_share", "whatsapp");
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   });
