@@ -5,7 +5,7 @@
    Old "#palan" links still work: they are turned into the path on arrival. */
 const ROUTES = {
   home: "/", start: "/jathagam", kundli: "/jathagam/kundli", match: "/thirumana-porutham",
-  rasi: "/rasi-porutham", palan: "/rasi-palan", calendar: "/ethirkala-palan",
+  rasi: "/rasi-porutham", palan: "/rasi-palan", newyear: "/rasi-palan-2027", calendar: "/ethirkala-palan",
   panchangam: "/panchangam", privacy: "/privacy", terms: "/terms",
 };
 const PAGE_TITLE = {
@@ -15,6 +15,7 @@ const PAGE_TITLE = {
   match: "திருமணப் பொருத்தம் · Marriage Matching | AstroJothidam",
   rasi: "ராசிப் பொருத்தம் · Rasi Matching | AstroJothidam",
   palan: "ராசி பலன் · Rasi Palan | AstroJothidam",
+  newyear: "2027 புத்தாண்டு ராசி பலன் · 12 ராசிகள் · New Year Rasi Palan 2027 | AstroJothidam",
   calendar: "எதிர்காலப் பலன் · Future Forecast | AstroJothidam",
   panchangam: "இன்றைய பஞ்சாங்கம் · Today's Panchangam | AstroJothidam",
   privacy: "தனியுரிமைக் கொள்கை · Privacy Policy | AstroJothidam",
@@ -54,7 +55,11 @@ const RASI_PAGES = { mesham: ["மேஷம்", "Mesham"], rishabam: ["ரி�
 
 function setPageTitle() {
   const page = here().slice(1).split("/")[0] || "home";
-  const rasi = page === "palan" && RASI_PAGES[(here().split("/")[1] || "").toLowerCase()];
+  const named = RASI_PAGES[(here().split("/")[1] || "").toLowerCase()], rasi = page === "palan" && named;
+  if (page === "newyear" && named) {
+    document.title = `${named[0]} ராசி பலன் 2027 · ${named[1]} Rasi Palan 2027 | AstroJothidam`;
+    return;
+  }
   if (rasi) {
     const d = new Date(Date.now() + 19800e3), year = d.getUTCFullYear() + (d.getUTCMonth() === 11 ? 1 : 0);
     document.title = `${rasi[0]} ராசி பலன் · இன்று, ${year} · ${rasi[1]} Rasi Palan | AstroJothidam`;

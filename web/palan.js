@@ -138,7 +138,7 @@
         <div><h3>${tt(a[0], a[1])}</h3><p>${L(r.areas[i].line)}</p></div></div>`).join("");
     const areas = !ready ? "" : areaList(d);
     loadYear();
-    const yr = slugRasi() >= 0 && st.read[`${st.r}-y${yearOf()}`], RATE = { good: ["நல்லது", "Good"], mid: ["சாதாரணம்", "Average"], hard: ["கடினம்", "Difficult"] };
+    const yr = slugRasi() >= 0 && st.read[`${st.r}-y${yearOf()}`], RATE = { good: ["நல்லது", "Good"], mid: ["சாதாரணம்", "Average"], hard: ["கவனம் தேவை", "Take care"] };
     const yearBox = yr && typeof yr === "object" ? `<section class="pl-more">
         <h2>${yearOf()} ${tt("ராசி பலன்", "Rasi Palan")} · ${tt(nta, nen)}</h2>
         <p class="pl-label">${L(yr.label)} · ${tt(...RATE[yr.rating])}</p>
@@ -182,6 +182,7 @@
             <button type="button" class="pl-wa" id="pl-wa"${ready ? "" : " disabled"}>${ic("wa")}<span>${tt("WhatsApp-இல் பகிருங்கள்", "Share on WhatsApp")}</span>${ic("arrow")}</button>
           </aside>
         </div>
+        <a class="ny-band" href="/rasi-palan-2027${slugRasi() >= 0 ? "/" + SLUGS[st.r] : ""}"><strong>2027</strong><span><b>${slugRasi() >= 0 ? `${tt(nta, nen)}: ` : ""}${tt("புத்தாண்டு ராசி பலன்", "New Year Rasi Palan")}</b><small>${tt("நல்ல மாதங்கள், குரு, சனி பெயர்ச்சி, முழுப் பலன்", "Better months, Guru and Sani moves, full reading")}</small></span><i aria-hidden="true">→</i></a>
         ${yearBox}${allRasis}
       </div>`;
 

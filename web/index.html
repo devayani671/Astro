@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/rasi.css">
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/palan.css">
+<link rel="stylesheet" href="/newyear.css">
 <link rel="stylesheet" href="/temple.css">
 <link rel="stylesheet" href="/ads.css">
 <link rel="stylesheet" href="/charts.css">
@@ -69,6 +70,9 @@
     <div class="av-dots"><button type="button" data-label="marriage" aria-label="திருமணப் பொருத்தம்" aria-current=true></button><button type="button" data-label="horoscope" aria-label="ஜாதகம்"></button><button type="button" data-label="rasi" aria-label="ராசிப் பொருத்தம்"></button><button type="button" data-label="calendar" aria-label="எதிர்காலப் பலன்"></button><button type="button" data-label="palan" aria-label="ராசி பலன்"></button></div>
   </div>
 </section>
+
+<!-- NEW YEAR RASI PALAN -->
+<div class="av-wrap"><a class="ny-band" href="/rasi-palan-2027"><strong>2027</strong><span><b data-t="nyTitle">புத்தாண்டு ராசி பலன்</b><small data-t="nyText">12 ராசிகளுக்கும் 2027 எப்படி இருக்கும்?</small></span><i aria-hidden="true">→</i></a></div>
 
 <!-- TILES -->
 <h2 class="av-services av-wrap"><span data-t="services">எங்கள் சேவைகள்</span><small data-u="services">Our services</small></h2>
@@ -124,6 +128,7 @@
   <form id="birth-form" class="card form" novalidate>
     <h1>உங்கள் ஜாதகத்தையும் வாழ்க்கைப் பலனையும் அறியுங்கள்</h1>
     <p class="sub centre pair-en">Know your birth chart and what it says about your life</p>
+    <p id="ask-note" class="ask-note" role="status" hidden></p>
     <div id="family" class="family" data-private hidden></div>
     <label><span>பெயர் · Name (optional)</span>
       <input id="name" type="text" autocomplete="off" maxlength="60">
@@ -239,6 +244,9 @@
     <p class="pj-city" data-t="chennai">சென்னை நேரப்படி</p>
     <div id="pj-body"><p class="note" data-t="loading">சற்றுப் பொறுங்கள்…</p></div>
   </div>
+</main>
+<main id="newyear" class="view" hidden>
+  <div id="newyear-body"></div>
 </main>
 <main id="palan" class="view" hidden>
   <div id="palan-body"></div>
@@ -390,6 +398,7 @@
 <script src="/rasi.js"></script>
 <script src="/palan-card.js"></script>
 <script src="/palan.js"></script>
+<script src="/newyear.js"></script>
 <script src="/home.js"></script>
 <script src="/suggest.js"></script>
 <script src="/testimonials.js"></script>

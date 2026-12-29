@@ -1,0 +1,121 @@
+/* New Year rasi palan (/rasi-palan-2027). Classes start with "ny-". */
+#newyear.view{max-width:none;padding:0 0 56px;gap:0;font-family:"Av Digits","Mukta Malar","Noto Sans Tamil",sans-serif;color:#4A0A1C;background:#FDF3E6}
+#newyear h1,#newyear h2,#newyear h3{font-family:inherit}
+#newyear-body:empty{min-height:70vh}
+.ny-in{width:100%;max-width:1220px;margin:0 auto;padding:0 40px}
+.ny-hero{position:static;z-index:auto;padding:28px 0 24px;color:#FFF1DE;background:radial-gradient(90% 180% at 85% 0,#8E1233 0,#6E0425 45%,#5C0319 100%);border-bottom:3px solid #E8B75A}
+#newyear .ny-hero h1{margin:0;display:flex;align-items:center;gap:16px;font-size:36px;font-weight:700;line-height:1.25;color:#F6C75C}
+.ny-hero p{margin:6px 0 0;font-size:18px;line-height:1.5}
+.ny-ico{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#FBE9C8;color:#7A0726;--cut:#FBE9C8}
+#newyear h2{margin:0 0 12px;font-size:23px;font-weight:700;line-height:1.3;color:#7A0726}
+#newyear .ny-pick{margin:24px 0 14px}
+.ny-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ny-card,.ny-box,.ny-area,.ny-fact,.ny-all{border-radius:16px;background:#FFF9F1;border:1.5px solid #F1DABC;box-shadow:0 3px 10px rgba(140,70,20,.1)}
+.ny-card{display:flex;gap:14px;padding:16px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+.ny-card:hover{transform:translateY(-2px);border-color:#E3B25A}
+#newyear .ny-card h3{margin:0 0 2px;font-size:21px;font-weight:700;color:#7A0726}
+.ny-card p{margin:0;font-size:15.5px;line-height:1.5}
+.ny-note{margin:12px 0 0;font-size:14.5px;line-height:1.55;color:#6A4B3A}
+.ny-ask{margin:14px 0 0;font-size:17px}
+.ny-ask a,.ny-ask button{display:inline-block;padding:6px 0;font:inherit;font-weight:700;color:#7A0726;background:none;border:0;text-decoration:underline;cursor:pointer}
+.ny-two{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.ny-box{padding:18px 20px}
+.ny-moves{margin:0;padding:0;list-style:none}
+.ny-moves li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #F1DABC;font-size:16.5px}
+.ny-moves b{flex:0 0 118px;color:#7A0726}
+#newyear table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+#newyear th,#newyear td{padding:8px 8px 8px 0;text-align:left;vertical-align:top;border-bottom:1px solid #F1DABC}
+#newyear thead th{color:#7A0726}#newyear tbody th{font-weight:600}
+#newyear td a{color:#7A0726;font-weight:600}
+.ny-own{margin-top:22px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:16px;border:1.5px solid #E3B25A;background:linear-gradient(100deg,#FBDD98,#FEF0CD)}
+#newyear .ny-own h2{margin:0 0 2px}.ny-own p{margin:0;font-size:16px;line-height:1.5}
+.ny-own a{flex:none;padding:13px 24px 11px;border-radius:99px;background:linear-gradient(#86062C,#690522);color:#FFE9B8;font-size:16.5px;font-weight:700;text-align:center;text-decoration:none}
+.ny-facts{margin:20px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ny-fact{padding:12px 16px}
+.ny-fact small{display:block;font-size:14.5px;color:#6A4B3A}.ny-fact b{font-size:18px;line-height:1.4;color:#7A0726}
+.ny-fact.good{background:#E9F4EC;border-color:#CDE6D4}.ny-fact.good b{color:#1F6B40}
+.ny-fact.care{background:#FCEBCB;border-color:#EFD49B}.ny-fact.care b{color:#7A4A06}
+/* the year as a timeline: one stop for each Guru or Sani move */
+.ny-intro{margin:-6px 0 16px;font-size:16px;line-height:1.5;color:#6A4B3A}
+.ny-line{margin:0;padding:0;list-style:none}
+.ny-line li{--c:#B7791F;position:relative;padding:0 0 22px 30px}
+.ny-line li::before{content:"";position:absolute;left:7px;top:14px;bottom:-8px;width:2px;background:#EBD3B0}
+.ny-line li:last-child::before{display:none}
+.ny-line li::after{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid #FFF9F1;box-shadow:0 0 0 1.5px var(--c)}
+.ny-line .good{--c:#2E7D4F}.ny-line .care{--c:#A8690F}.ny-line .mid{--c:#8A6A55}
+#newyear .ny-line h3{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:19px;font-weight:700;color:#7A0726}
+.ny-line h3 em,.ny-line h3 i{padding:4px 12px 2px;border-radius:99px;font-style:normal;font-size:14px;line-height:1.35;color:#fff;background:var(--c)}
+.ny-line .both h3 em{background:#8F5A0C}
+.ny-line h3 i{color:#7A0726;background:#FBDD98}
+.ny-line p{margin:0;max-width:900px;font-size:17px;line-height:1.65}
+.ny-areas{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ny-area{padding:16px 18px}
+#newyear .ny-area h3{margin:0 0 4px;font-size:20px;font-weight:700;color:#7A0726}
+.ny-area p{margin:0;font-size:16px;line-height:1.55}
+.ny-wa{margin-top:18px;min-height:52px;padding:2px 30px 0;border:0;border-radius:99px;background:linear-gradient(#24974F,#17713A);color:#fff;cursor:pointer}
+.ny-all{margin-top:22px;padding:18px 20px}
+.ny-all div{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ny-all div a{padding:10px 4px 8px;border-radius:10px;border:1px solid #F1DABC;background:#FFFDF9;color:#7A0726;font-weight:600;font-size:15px;text-align:center;text-decoration:none}
+.ny-all div a[aria-current]{background:#FBDD98;border-color:#E3B25A}
+.ny-back{display:inline-block;margin-top:10px;padding:8px 0;color:#7A0726;font-weight:700}
+
+/* the band on the home page and on the rasi palan page */
+.ny-band{margin-top:24px;padding:16px 24px;display:flex;align-items:center;gap:18px;border-radius:16px;border:1.5px solid #E8B75A;background:radial-gradient(90% 200% at 85% 0,#8E1233 0,#6E0425 45%,#5C0319 100%);color:#FFF1DE;text-decoration:none;font-family:"Av Digits","Mukta Malar","Noto Sans Tamil",sans-serif}
+.ny-band>strong{flex:none;font-size:38px;line-height:1.1;color:#F6C75C}
+.ny-band span{flex:1;min-width:0}.ny-band b{display:block;font-size:21px;line-height:1.35}.ny-band small{font-size:15.5px;line-height:1.4}
+.ny-band i{flex:none;font-style:normal;font-size:24px;color:#F6C75C}
+.ny-band:hover{border-color:#FBDD98}
+@media (max-width:1000px){.ny-cards{grid-template-columns:1fr 1fr}.ny-two{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .ny-in{padding:0 16px}
+  .ny-hero{padding:20px 0 18px}#newyear .ny-hero h1{font-size:26px;gap:12px}.ny-hero p{font-size:16px}
+  .ny-ico{width:52px;height:52px}.ny-ico svg{width:34px;height:34px}
+  #newyear h2{font-size:20px}
+  .ny-cards,.ny-areas{grid-template-columns:1fr}.ny-facts{grid-template-columns:1fr 1fr;gap:10px}
+  .ny-fact{padding:10px 12px}.ny-fact b{font-size:16.5px}
+  .ny-line li{padding-left:26px}
+  #newyear .ny-pari .ny-area dl{grid-template-columns:1fr;gap:0}.ny-pari dd{margin-bottom:8px}
+  .ny-box{padding:16px 14px}.ny-moves b{flex-basis:104px}
+  .ny-own{flex-direction:column;align-items:stretch;padding:18px 16px}
+  .ny-wa{width:100%}.ny-all div{grid-template-columns:repeat(3,1fr)}
+  .ny-band{padding:14px 16px;gap:12px}.ny-band>strong{font-size:29px}.ny-band b{font-size:18px}.ny-band small{font-size:14.5px}
+}
+/* stronger than the general rules for buttons, small icons and the home page's bold text */
+#newyear .ny-ico svg{fill:currentColor;stroke:currentColor;stroke-width:2}
+#newyear .ny-wa{font-family:inherit;font-size:17px;font-weight:700}
+.view .ny-band b,.view .ny-band small{color:#FFF1DE}
+.ny-why{margin-top:14px}.ny-why summary{padding:4px 0;font-size:17px;font-weight:700;color:#7A0726;cursor:pointer}
+.ny-why>p{margin:6px 0 12px;font-size:16px;line-height:1.5;color:#6A4B3A}
+.ny-why-in{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+#newyear .ny-why h3{margin:0;font-size:18px;font-weight:700;color:#7A0726}
+.ny-why ul{margin:0;padding:0;list-style:none}
+.ny-why li{display:grid;grid-template-columns:1fr 112px 84px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F1DABC;font-size:15.5px;line-height:1.4}
+.ny-why li small{display:block;font-weight:400;font-size:14px;color:#6A4B3A}
+.ny-why li em{padding:4px 6px 2px;border-radius:99px;font-style:normal;font-size:14px;text-align:center;background:#EFE3D2;color:#5A4030}
+.ny-why li em.good{background:#CDE6D4;color:#17552F}.ny-why li em.care{background:#FBDD98;color:#6B4000}
+/* verdict tag on each life area */
+#newyear .ny-area h3{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ny-area h3 em{flex:none;padding:4px 14px 2px;border-radius:99px;font-style:normal;font-size:15px;line-height:1.4;background:#EFE3D2;color:#5A4030}
+.ny-area h3 em.good{background:#CDE6D4;color:#17552F}.ny-area h3 em.hard{background:#FBDD98;color:#6B4000}
+#newyear .ny-pick+.ny-intro{margin:-10px 0 12px}
+.ny-sum{margin-top:18px;padding:18px 22px;border-radius:16px;border:1.5px solid #CDE6D4;background:#EEF7F0}
+#newyear .ny-sum h2{margin-bottom:4px;color:#17552F}.ny-sum p{margin:0;font-size:17.5px;line-height:1.6}
+.ny-pari{margin-top:24px}#newyear .ny-pari .ny-areas{margin-top:0}
+#newyear .ny-pari dl{margin:6px 0 0;display:grid;grid-template-columns:90px 1fr;gap:6px 12px;font-size:16px;line-height:1.5}
+.ny-pari dt{color:#6A4B3A}.ny-pari dd{margin:0}
+/* the 12 rasis in the top band of each rasi page */
+.ny-top{margin-top:16px;display:grid;grid-template-columns:repeat(12,1fr);gap:7px}
+.ny-top a{padding:9px 2px 7px;border-radius:10px;border:1px solid rgba(246,199,92,.45);background:rgba(255,241,222,.08);color:#FFF1DE;font-size:14.5px;font-weight:600;line-height:1.4;text-align:center;white-space:nowrap;text-decoration:none}
+.ny-top a:hover{border-color:#F6C75C}.ny-top a[aria-current]{background:#F6C75C;border-color:#F6C75C;color:#5C0319}
+@media (max-width:1150px){.ny-top{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.ny-top::-webkit-scrollbar{display:none}.ny-top a{flex:none;padding:11px 16px 9px;font-size:15.5px}}
+@media (max-width:760px){.ny-why-in{grid-template-columns:1fr}.ny-why li{grid-template-columns:1fr 92px 76px;gap:8px}}
+#newyear .ny-area>p{margin-top:8px;font-size:17px;line-height:1.65}
+.ny-greet{margin:0 0 16px;max-width:980px;font-size:18.5px;line-height:1.65}.ny-greet b{color:#7A0726}
+/* "ask about your own chart": the question box of the jathagam page, offered here */
+.ny-askbox{margin-top:18px;padding:20px 24px 22px;border-radius:16px;border:1.5px solid #E8B75A;color:#FFF1DE;background:radial-gradient(90% 200% at 85% 0,#8E1233 0,#6E0425 45%,#5C0319 100%)}
+#newyear .ny-askbox h2{margin:0;color:#F6C75C}.ny-askbox p{margin:4px 0 14px;font-size:17px;line-height:1.5}
+.ny-askbox div{display:flex;flex-wrap:wrap;gap:10px}
+#newyear .ny-askbox button{min-height:46px;padding:9px 18px 7px;border-radius:99px;border:1px solid #F6C75C;background:#FFF6E6;color:#6E0425;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;text-align:left;cursor:pointer}
+#newyear .ny-askbox button:hover{background:#FBDD98}
+#newyear .ny-askbox .more{background:none;color:#FFE9B8}#newyear .ny-askbox .more:hover{background:rgba(255,241,222,.14)}
+@media (max-width:760px){.ny-askbox{padding:18px 16px}#newyear .ny-askbox button{width:100%}}

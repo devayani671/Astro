@@ -13,6 +13,7 @@ import html
 import re
 from functools import lru_cache
 
+import newyear
 import rasi_palan
 import today as today_panchangam
 
@@ -26,7 +27,7 @@ SLUGS = {slug: i for i, (slug, _, _) in enumerate(RASIS)}
 # the address's first part -> the <main id> it shows
 VIEW = {"": "home", "jathagam": "start", "thirumana-porutham": "match", "rasi-porutham": "rasi",
         "rasi-palan": "palan", "ethirkala-palan": "calendar", "panchangam": "panchangam",
-        "privacy": "privacy", "terms": "terms"}
+        "privacy": "privacy", "terms": "terms", newyear.PAGE: "newyear"}
 
 RATING = {"good": "நல்லது", "mid": "சாதாரணம்", "hard": "கடினம்"}
 AREAS = ["தொழில்", "பணம்", "குடும்பம்", "உடல்நலம்"]
@@ -135,9 +136,10 @@ def _reading(rasi: int, period: str, day: dt.date, year: str = "tamil") -> dict:
 
 
 def _links(now: int | None = None) -> str:
+    more = f"/{newyear.PAGE}" + (f"/{RASIS[now][0]}" if now is not None else "")
     items = "".join(f'<a href="/rasi-palan/{slug}"' + (' aria-current="page"' if i == now else "")
                     + f">{ta}</a>" for i, (slug, ta, _) in enumerate(RASIS))
-    return f'<nav class="pl-all" aria-label="12 ராசிகள்"><h2>ஒவ்வொரு ராசிக்கும் தனிப் பக்கம்</h2><div>{items}</div></nav>'
+    return f'<p><a href="{more}">{newyear.YEAR} புத்தாண்டு ராசி பலன்</a></p><nav class="pl-all" aria-label="12 ராசிகள்"><h2>ஒவ்வொரு ராசிக்கும் தனிப் பக்கம்</h2><div>{items}</div></nav>'
 
 
 def _reading_html(d: dict, details: bool = True) -> str:
@@ -145,7 +147,7 @@ def _reading_html(d: dict, details: bool = True) -> str:
                     for i, a in enumerate(d["areas"]))
     tips = "".join(f'<div class="pl-tip{" care" if k == "care" else ""}"><b>{label}</b><p>{e(d[k]["ta"])}</p></div>'
                    for k, label in (("good", "உங்களுக்குச் சாதகமானது"), ("care", "கவனிக்க வேண்டியது")) if d[k]["ta"])
-    return (f'<p class="pl-when">{e(d["label"]["ta"])} · {RATING[d["rating"]]}</p>'
+    return (f'<p class="pl-when">{e(d["label"]["ta"])} · {newyear.RATING[d["rating"]][0] if d["period"] == "year" else RATING[d["rating"]]}</p>'
             f'<ul>{"".join(f"<li>{e(x)}</li>" for x in d["summary"]["ta"])}</ul>'
             + (f'<div class="pl-areas">{areas}</div>' + (f'<div class="pl-tips">{tips}</div>' if tips else "") if details else ""))
 
@@ -201,6 +203,10 @@ def fill(page_html: str, page: str, rest: str, day: dt.date | None = None) -> st
     if view == "panchangam":
         out = out.replace('<div id="pj-body"><p class="note" data-t="loading">சற்றுப் பொறுங்கள்…</p></div>',
                           f'<div id="pj-body"><div class="pj pj-ssr">{panchangam_html(_card(day))}</div></div>', 1)
+    if view == "newyear":
+        slug = rest.split("/")[0]
+        slug = slug if slug in newyear.SLUGS else ""
+        out = out.replace('<div id="newyear-body"></div>', f'<div id="newyear-body" data-key="{slug}|ta">{newyear.body(slug)}</div>', 1)
     if view == "palan":
         sub = rest.split("/")[0]
         when = day

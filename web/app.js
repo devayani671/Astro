@@ -413,7 +413,9 @@ async function ask(question) {
     say("bot", error.message);
   } finally {
     $("chat-send").disabled = false;
-    $("chat-log").scrollTop = $("chat-log").scrollHeight;
+    // a long answer is read from its start: the question goes to the top of the box
+    const log = $("chat-log"), asked = [...log.querySelectorAll(".msg.user")].pop();
+    if (asked) log.scrollTop += asked.getBoundingClientRect().top - log.getBoundingClientRect().top;
   }
 }
 
@@ -453,6 +455,32 @@ function rateAnswer(bubble, question) {
     el("button", { type: "button", className: "fb-btn", "aria-label": T("ஆம், உதவியது", "Yes, helpful"), onclick: () => pick("up") }, "👍"),
     el("button", { type: "button", className: "fb-btn", "aria-label": T("இல்லை", "Not helpful"), onclick: () => pick("down") }, "👎"));
   bubble.append(row);
+}
+
+/* A question tapped on another page (the 2027 palan). With a chart it is asked at once; without
+   one the birth form opens first, shows the question, and it is asked when the chart is ready. */
+let waitingQuestion = null;    // null: none; "": just open the question box
+
+function askLater(question) {
+  waitingQuestion = question;
+  go(current ? "kundli" : "start");
+}
+
+function askWaiting() {
+  const view = here().slice(1).split("/")[0];
+  if (view !== "start" && view !== "kundli") waitingQuestion = null;   // they went somewhere else
+  const note = $("ask-note");
+  note.hidden = view !== "start" || waitingQuestion === null;
+  if (!note.hidden) note.textContent = (waitingQuestion ? `${T("உங்கள் கேள்வி", "Your question")}: “${waitingQuestion}” ` : "")
+    + T("பிறந்த விவரங்களைக் கொடுங்கள்; உங்கள் ஜாதகப்படி பதில் சொல்கிறோம்.", "Enter your birth details and your own chart will answer.");
+  if (view !== "kundli" || waitingQuestion === null || !current) return;
+  const question = waitingQuestion;
+  waitingQuestion = null;
+  if (question) ask(question);
+  requestAnimationFrame(() => {
+    $("chat").scrollIntoView({ block: "start" });
+    if (!question) $("chat-input").focus({ preventScroll: true });
+  });
 }
 
 // Clear chat: start the conversation again, with the first suggestions back.
@@ -1009,6 +1037,7 @@ $("names").addEventListener("click", () => {
 });
 
 addEventListener("hashchange", showView);
+addEventListener("hashchange", () => setTimeout(askWaiting));   // after go() has moved to the page's top
 // privacy page: the owner's contact email, when one is set on the server (CONTACT_EMAIL)
 getJson("/api/site").then(site => {
   if (!site.contact_email) return;

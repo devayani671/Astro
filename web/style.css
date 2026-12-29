@@ -722,3 +722,7 @@ ul.uses li span{flex:1 1 260px}
 .wa-family:hover{background:linear-gradient(#20894A,#135F31)}
 .wa-family:focus-visible{outline:3px solid #1B7A42;outline-offset:3px}
 @media (max-width:860px){.ring-col{align-self:center}.pactions>button{flex:1 1 100%}}
+
+/* the birth form, reached by tapping a question on another page */
+.ask-note{margin:0;padding:12px 16px;border-radius:12px;border:1.5px solid #E3B25A;background:#FEF0CD;color:#5C0319;font-size:16px;line-height:1.55}
+#chat{scroll-margin-top:120px}

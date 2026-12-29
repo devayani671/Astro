@@ -25,6 +25,7 @@ from pydantic import BaseModel, Field
 import chat_guard
 import insights
 import insights_admin
+import newyear
 import pages
 import places
 import rasi_palan
@@ -106,6 +107,7 @@ PAGES = {
 }
 PAGES["terms"] = ("பயன்பாட்டு விதிமுறைகள் · Terms of Use | AstroJothidam",
                   "AstroJothidam இணையதளத்தைப் பயன்படுத்துவதற்கான விதிமுறைகள். The terms for using AstroJothidam.")
+PAGES[newyear.PAGE] = newyear.meta()
 # the old addresses in the menu, still listed by search engines
 OLD_PAGES = {"jathagam.html": "jathagam", "thirumana-porutham.html": "thirumana-porutham",
              "rasi-porutham.html": "rasi-porutham", "naatkaati.html": "ethirkala-palan"}
@@ -115,9 +117,10 @@ def _page(request: Request, page: str = "", rest: str = "") -> HTMLResponse:
     """The page, with its own address, title, description, screen and today's text filled in."""
     html = (WEB / "index.html").read_text(encoding="utf-8")
     sub = rest.strip("/").split("/")[0]
-    rasi = pages.SLUGS.get(sub) if page == "rasi-palan" else None
+    rasi = pages.SLUGS.get(sub) if page in ("rasi-palan", newyear.PAGE) else None
     if page:
-        title, description = pages.rasi_meta(rasi, pages.today()) if rasi is not None else PAGES[page]
+        title, description = (PAGES[page] if rasi is None else newyear.meta(sub) if page == newyear.PAGE
+                              else pages.rasi_meta(rasi, pages.today()))
         at = f"{page}/{sub}" if rasi is not None else page
         html = (html.replace(f"<title>{HOME_TITLE}</title>", f"<title>{title}</title>")
                     .replace(f'<meta property="og:title" content="{HOME_TITLE}">', f'<meta property="og:title" content="{title}">')
@@ -170,10 +173,17 @@ def robots(request: Request):
 def sitemap(request: Request):
     base = _base(request)
     urls = ([(base, "daily")] + [(base + p, "daily" if p in ("rasi-palan", "panchangam") else "monthly") for p in PAGES]
-            + [(f"{base}rasi-palan/{slug}", "daily") for slug in pages.SLUGS])
+            + [(f"{base}rasi-palan/{slug}", "daily") for slug in pages.SLUGS]
+            + [(f"{base}{newyear.PAGE}/{slug}", "monthly") for slug in newyear.SLUGS])
     body = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             + "".join(f"<url><loc>{u}</loc><changefreq>{f}</changefreq></url>" for u, f in urls) + "</urlset>\n")
     return Response(body, media_type="application/xml")
+
+
+@app.get("/api/new-year", response_class=HTMLResponse)
+def new_year(rasi: str = "", lang: str = "ta"):
+    """The New Year section's text, for web/newyear.js."""
+    return newyear.body(rasi if rasi in newyear.SLUGS else "", "en" if lang == "en" else "ta")
 
 
 class ChartRequest(BaseModel):

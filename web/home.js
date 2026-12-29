@@ -16,7 +16,8 @@
     marriage: ["திருமணப் பொருத்தம்", "Marriage Match"], rasi: ["ராசிப் பொருத்தம்", "Rasi Match"], calendar: ["எதிர்காலப் பலன்", "Future Forecast"],
     palan: ["ராசி பலன்", "Rasi Palan"],
     prev: ["முந்தைய படம்", "Previous slide"], next: ["அடுத்த படம்", "Next slide"],
-    today: ["இன்றைய பஞ்சாங்கம்", "Today’s panchangam"], chennai: ["சென்னை நேரப்படி", "Chennai timings"], panchangam: ["பஞ்சாங்கம்", "Panchangam"], loading: ["சற்றுப் பொறுங்கள்…", "Loading…"],
+    today: ["இன்றைய பஞ்சாங்கம்", "Today’s panchangam"], nyTitle: ["புத்தாண்டு ராசி பலன்", "New Year Rasi Palan"], nyText: ["12 ராசிகளுக்கும் 2027 எப்படி இருக்கும்?", "How 2027 looks for all 12 rasis"],
+    chennai: ["சென்னை நேரப்படி", "Chennai timings"], panchangam: ["பஞ்சாங்கம்", "Panchangam"], loading: ["சற்றுப் பொறுங்கள்…", "Loading…"],
     l_tamilFull: ["தமிழ் தேதி", "Tamil date"], l_tithi: ["திதி", "Tithi"], l_star: ["நட்சத்திரம்", "Star"], l_rahu: ["ராகு காலம்", "Rahu kalam"], l_yama: ["எமகண்டம்", "Yamagandam"],
     menu: ["முதன்மை மெனு", "Main menu"], contact: ["தொடர்புக்கு", "Contact us"], features: ["சேவைகள்", "Features"], footer: ["அடிக்குறிப்பு", "Footer"],
   };
