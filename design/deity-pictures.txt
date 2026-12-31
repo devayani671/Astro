@@ -1,0 +1,22 @@
+God pictures added 31 Dec 2026. Except guru.jpg, all are marked public domain on Wikimedia Commons; trimmed and resized.
+
+web/img/deities/ganesha.jpg
+  File:Ganesh himself has two wives, Riddhi and Siddhi, as in this domestic pose from the Ravi Varma Press, c.1910.jpg
+  https://commons.wikimedia.org/wiki/File:Ganesh_himself_has_two_wives,_Riddhi_and_Siddhi,_as_in_this_domestic_pose_from_the_Ravi_Varma_Press,_c.1910.jpg
+web/img/deities/amman.jpg
+  File:Durga1930s.jpg
+  https://commons.wikimedia.org/wiki/File:Durga1930s.jpg
+web/img/deities/saraswati.jpg
+  File:Raja Ravi Varma, Goddess Saraswati.jpg
+  https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Goddess_Saraswati.jpg
+web/img/deities/krishna.jpg
+  File:Yashoda with Krishna, Raja Ravi Varma.jpg
+  https://commons.wikimedia.org/wiki/File:Yashoda_with_Krishna,_Raja_Ravi_Varma.jpg
+web/img/deities/rama.jpg
+  File:A more elaborate view, also from the Ravi Varma Press, 1910's.jpg
+  https://commons.wikimedia.org/wiki/File:A_more_elaborate_view,_also_from_the_Ravi_Varma_Press,_1910%27s.jpg
+web/img/deities/hanuman.jpg
+  File:Hanuman fetches the herb-bearing mountain, in a print from the Ravi Varma Press, 1910's.jpg
+  https://commons.wikimedia.org/wiki/File:Hanuman_fetches_the_herb-bearing_mountain,_in_a_print_from_the_Ravi_Varma_Press,_1910%27s.jpg
+web/img/deities/guru.jpg
+  Supplied by the site owner on 31 Dec 2026. Artist and licence not known: replace if anyone claims it.

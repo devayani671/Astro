@@ -144,6 +144,20 @@ def _full_moon_in(day: dt.date, month: str) -> bool:
     return False
 
 
+def _last_of_month(day: dt.date, star: int) -> bool:
+    """A star can come twice in one Tamil month; temples then keep the second (Aadi Pooram)."""
+    later = (day + dt.timedelta(days=k) for k in range(20, 32))
+    return not any(tamil_date(d)["month"] == tamil_date(day)["month"] and _falls_on(d, "star", star, RISE) for d in later)
+
+
+def _visakam(day: dt.date) -> bool:
+    """Vaikasi Visakam: the day Visakam runs at midday; if it does on two days, the one it also
+    runs at sunrise."""
+    one = dt.timedelta(days=1)
+    days = [d for d in (day - one, day, day + one) if _value("star", d, NOON) == 15]
+    return day in days and day == min(days, key=lambda d: _value("star", d, RISE) != 15)
+
+
 def _elongation(jd: float) -> float:
     b = ephemeris.planets(jd)
     return (b["Moon"][0] - b["Sun"][0]) % 360
@@ -197,6 +211,25 @@ def specials(day: dt.date) -> list[dict]:
         add("pongal", "மாட்டுப் பொங்கல்", "Mattu Pongal", "festival")
     if month == "Aadi" and dnum == 18:
         add("water", "ஆடிப் பெருக்கு", "Aadi Perukku", "festival")
+    if month == "Aadi" and star(10) and _last_of_month(day, 10):
+        add("amman", "ஆடிப் பூரம்", "Aadi Pooram", "festival")
+    if month in ("Vaikasi", "Aani") and _visakam(day) and _full_moon_in(day, "Vaikasi"):
+        add("murugan", "வைகாசி விசாகம்", "Vaikasi Visakam", "festival")
+    if month in ("Margazhi", "Thai") and _full_moon_star_day(day, 5, "Margazhi"):
+        add("shiva", "ஆருத்ரா தரிசனம்", "Arudra Darshan", "festival")
+    if month == "Margazhi" and tithi(30):
+        add("hanuman", "அனுமன் ஜெயந்தி", "Hanuman Jayanthi", "festival")
+    if _in_lunar_month(day, 11) and tithi(9):
+        add("rama", "ஸ்ரீ ராம நவமி", "Sri Rama Navami", "festival")
+    if _in_lunar_month(day, 0) and tithi(3):
+        add("lakshmi", "அட்சய திருதியை", "Akshaya Tritiya", "festival")
+    if day.weekday() == 4 and any(_in_lunar_month(d, 3) and _falls_on(d, "tithi", 15, RISE)
+                                  for d in (day + dt.timedelta(days=k) for k in range(7))):
+        add("lakshmi", "வரலட்சுமி விரதம்", "Varalakshmi Vratam", "festival")
+    if _in_lunar_month(day, 3) and tithi(23, NIGHT):
+        add("krishna", "கிருஷ்ண ஜெயந்தி", "Krishna Jayanthi", "festival")
+    if _in_lunar_month(day, 6) and tithi(6):
+        add("murugan", "கந்த சஷ்டி, சூரசம்ஹாரம்", "Kanda Sashti (Soorasamharam)", "festival")
     if month in ("Thai", "Maasi") and _full_moon_star_day(day, 7, "Thai"):
         add("murugan", "தைப்பூசம்", "Thai Poosam", "festival")
     if month in ("Panguni", "Chithirai") and _full_moon_star_day(day, 11, "Panguni"):
@@ -207,11 +240,17 @@ def specials(day: dt.date) -> list[dict]:
     if vinayagar:
         add("ganesha", "விநாயகர் சதுர்த்தி", "Vinayagar Chaturthi", "festival")
     if _in_lunar_month(day, 5) and tithi(9):
-        add("amman", "சரஸ்வதி பூஜை, ஆயுத பூஜை", "Saraswati Puja, Ayudha Puja", "festival")
+        add("saraswati", "சரஸ்வதி பூஜை, ஆயுத பூஜை", "Saraswati Puja, Ayudha Puja", "festival")
     if _in_lunar_month(day, 5) and tithi(10):
         add("amman", "விஜயதசமி", "Vijayadashami", "festival")
     if _in_lunar_month(day, 5) and tithi(29, DAWN):
-        add("newyear", "தீபாவளி", "Deepavali", "festival")
+        add("deepavali", "தீபாவளி", "Deepavali", "festival")
+    # Navaratri: three days each for Durga, Lakshmi and Saraswati
+    step = _value("tithi", day, NOON)
+    if step <= 8 and _in_lunar_month(day, 5):
+        add(("amman", "lakshmi", "saraswati")[(step - 1) // 3], "நவராத்திரி", "Navaratri", "festival")
+    if month == "Aadi" and day.weekday() == 4:
+        add("amman", "ஆடி வெள்ளி", "Aadi Friday", "festival")
     if tithi(29, NIGHT):
         if month == "Maasi":
             add("shiva", "மகா சிவராத்திரி", "Maha Shivaratri", "festival")
@@ -237,12 +276,14 @@ def specials(day: dt.date) -> list[dict]:
     if tithi(4) and not vinayagar:
         add("ganesha", "விநாயகர் சதுர்த்தி (மாதச் சதுர்த்தி)", "Shukla Chaturthi (Ganesha)")
     if tithi(6):
-        add("murugan", "சஷ்டி", "Sashti")
+        if not _in_lunar_month(day, 6):              # that one is Kanda Sashti, above
+            add("murugan", "சஷ்டி", "Sashti")
     if star(2):
         add("murugan", "கிருத்திகை (கார்த்திகை நட்சத்திரம்)", "Krithigai (Karthigai star)")
     if star(21):
         add("perumal", "திருவோணம்", "Thiruvonam")
-    return out
+    # a festival leads over a monthly day, so it decides the god of the day
+    return sorted(out, key=lambda x: x["kind"] != "festival")
 
 
 def today(now: dt.datetime | None = None) -> dict:
@@ -265,14 +306,15 @@ WEEKDAY = [
     ("shiva", "சோமவாரம் – சிவ வழிபாடு", "Monday: worship of Shiva"),
     ("murugan", "செவ்வாய் – முருகன் வழிபாடு", "Tuesday: worship of Murugan"),
     ("perumal", "புதன் – பெருமாள் வழிபாடு", "Wednesday: worship of Perumal"),
-    ("guru", "வியாழன் – தட்சிணாமூர்த்தி (குரு) வழிபாடு", "Thursday: worship of Dakshinamurthy (Guru)"),
-    ("amman", "வெள்ளி – அம்மன், மகாலட்சுமி வழிபாடு", "Friday: worship of Amman and Mahalakshmi"),
+    ("guru", "வியாழன் – குரு பகவான் வழிபாடு", "Thursday: worship of Guru Bhagavan"),
+    ("lakshmi", "வெள்ளி – மகாலட்சுமி வழிபாடு", "Friday: worship of Mahalakshmi"),
     ("venkatesa", "சனி – ஸ்ரீ வெங்கடேசப் பெருமாள் வழிபாடு", "Saturday: worship of Sri Venkatesa Perumal"),
 ]
 # Which deity a special day calls for (by the special's key).
 DEITY_OF = {"moon": "amman", "newmoon": "pitru", "murugan": "murugan", "shiva": "shiva",
             "perumal": "perumal", "ganesha": "ganesha", "pongal": "surya", "water": "amman",
-            "newyear": "ganesha"}
+            "newyear": "ganesha", "deepavali": "lakshmi", "amman": "amman", "lakshmi": "lakshmi",
+            "saraswati": "saraswati", "krishna": "krishna", "rama": "rama", "hanuman": "hanuman"}
 BLESSING = {
     "murugan": ("முருகப்பெருமானை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Lord Murugan and be blessed."),
     "shiva": ("சிவபெருமானை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Lord Shiva and be blessed."),
@@ -280,8 +322,13 @@ BLESSING = {
     "ganesha": ("விநாயகரை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Lord Ganesha and be blessed."),
     "amman": ("அம்மனை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Amman and be blessed."),
     "surya": ("சூரிய பகவானை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Surya and be blessed."),
-    "guru": ("தட்சிணாமூர்த்தியை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Dakshinamurthy and be blessed."),
+    "guru": ("குரு பகவானை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Guru Bhagavan and be blessed."),
     "venkatesa": ("வெங்கடேசப் பெருமாளை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Venkatesa Perumal and be blessed."),
+    "lakshmi": ("மகாலட்சுமியை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Mahalakshmi and be blessed."),
+    "saraswati": ("சரஸ்வதி தேவியை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Saraswati and be blessed."),
+    "krishna": ("கிருஷ்ணரை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Lord Krishna and be blessed."),
+    "rama": ("ஸ்ரீ ராமரை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Lord Rama and be blessed."),
+    "hanuman": ("ஆஞ்சநேயரை வழிபட்டு நன்மை பெறுங்கள்.", "Worship Lord Hanuman and be blessed."),
     "pitru": ("முன்னோர்களை நினைத்து வழிபடுங்கள்.", "Remember and honour your ancestors today."),
 }
 

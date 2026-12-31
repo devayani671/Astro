@@ -121,7 +121,7 @@ const PalanCard = (() => {
         <mask id="feather"><rect x="${x + 20}" y="100" width="${w - 40}" height="${h - 64}" rx="30" fill="#fff" filter="url(#blur)"/></mask>
         <image href="${pic.url}" x="${x}" y="80" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" mask="url(#feather)"/>`;
     } else {
-      art = `<g transform="translate(800 275)"><circle r="190" fill="url(#halo)"/><g transform="scale(1.1)">${E[c.deity] || E.amman}</g></g>`;
+      art = `<g transform="translate(800 275)"><circle r="190" fill="url(#halo)"/><g transform="scale(1.1)">${E[c.deity] || E.pitru}</g></g>`;
     }
     const end = iso => L(`(${clockTxt(iso, false)} வரை)`, `(till ${clockTxt(iso, true)})`);
     const ti = c.tithi, st = c.star;

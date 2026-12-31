@@ -25,7 +25,7 @@
   const REMEDY = two("வெல்லம்/Jaggery|தயிர்/Curd|பால்/Milk|பால்/Milk|தைலம்/Oil|வெல்லம்/Jaggery|தயிர்/Curd");
   const NAAL = [["மேல்நோக்கு நாள்", "Upward day", "வீடு கட்ட, விதைக்க", "Building, sowing"], ["கீழ்நோக்கு நாள்", "Downward day", "கிணறு தோண்ட, உழ", "Digging, ploughing"], ["சமநோக்கு நாள்", "Level day", "வாகனம், பயணம்", "Vehicles, travel"]];
   const LOOK = [...Array(27)].map((_, i) => ([3, 5, 7, 11, 20, 21, 22, 23, 25].includes(i) ? 0 : [1, 2, 8, 9, 10, 15, 18, 19, 24].includes(i) ? 1 : 2));   // by star: up, down, level
-  const MANTRA = { amman: "ஓம் சக்தி பராசக்தி", murugan: "ஓம் சரவணபவ", shiva: "ஓம் நமசிவாய", perumal: "ஓம் நமோ நாராயணாய", venkatesa: "ஓம் நமோ வெங்கடேசாய", ganesha: "ஓம் கம் கணபதயே நமஹ", surya: "ஓம் சூர்யாய நமஹ", guru: "ஓம் குருவே நமஹ", pitru: "முன்னோரை வணங்குவோம்" };
+  const MANTRA = { amman: "ஓம் சக்தி பராசக்தி", lakshmi: "ஓம் மகாலட்சுமியே நமஹ", saraswati: "ஓம் சரஸ்வத்யை நமஹ", krishna: "ஓம் நமோ பகவதே வாசுதேவாய", rama: "ஸ்ரீ ராம ஜெயம்", hanuman: "ஓம் ஆஞ்சநேயாய நமஹ", murugan: "ஓம் சரவணபவ", shiva: "ஓம் நமசிவாய", perumal: "ஓம் நமோ நாராயணாய", venkatesa: "ஓம் நமோ வெங்கடேசாய", ganesha: "ஓம் கம் கணபதயே நமஹ", surya: "ஓம் சூர்யாய நமஹ", guru: "ஓம் குருவே நமஹ", pitru: "முன்னோரை வணங்குவோம்" };
   const PAVAI = "மார்கழித் திங்கள் மதிநிறைந்த நன்னாளால்|வையத்து வாழ்வீர்காள்|ஓங்கி உலகளந்த உத்தமன்|ஆழிமழைக் கண்ணா|மாயனை மன்னு வடமதுரை மைந்தனை|புள்ளும் சிலம்பின காண்|கீசுகீசு என்றெங்கும்|கீழ்வானம் வெள்ளென்று|தூமணி மாடத்து|நோற்றுச் சுவர்க்கம்|கற்றுக் கறவை|கனைத்திளங் கற்றெருமை|புள்ளின்வாய் கீண்டானை|உங்கள் புழைக்கடை|எல்லே இளங்கிளியே|நாயகனாய் நின்ற|அம்பரமே தண்ணீரே|உந்து மதகளிற்றன்|குத்து விளக்கெரிய|முப்பத்து மூவர்|ஏற்ற கலங்கள்|அங்கண்மா ஞாலத்து|மாரி மலைமுழைஞ்சில்|அன்றிவ் வுலகம்|ஒருத்தி மகனாய்|மாலே மணிவண்ணா|கூடாரை வெல்லும்|கறவைகள் பின்சென்று|சிற்றஞ் சிறுகாலே|வங்கக் கடல் கடைந்த".split("|");
   const KURAL = [["அகர முதல எழுத்தெல்லாம் ஆதி", "பகவன் முதற்றே உலகு."], ["கற்றதனால் ஆய பயனென்கொல் வாலறிவன்", "நற்றாள் தொழாஅர் எனின்."], ["மலர்மிசை ஏகினான் மாணடி சேர்ந்தார்", "நிலமிசை நீடுவாழ் வார்."], ["வேண்டுதல் வேண்டாமை இலானடி சேர்ந்தார்க்கு", "யாண்டும் இடும்பை இல."], ["இருள்சேர் இருவினையும் சேரா இறைவன்", "பொருள்சேர் புகழ்புரிந்தார் மாட்டு."], ["பொறிவாயில் ஐந்தவித்தான் பொய்தீர் ஒழுக்க", "நெறிநின்றார் நீடுவாழ் வார்."], ["தனக்குவமை இல்லாதான் தாள்சேர்ந்தார்க் கல்லால்", "மனக்கவலை மாற்றல் அரிது."], ["அறவாழி அந்தணன் தாள்சேர்ந்தார்க் கல்லால்", "பிறவாழி நீந்தல் அரிது."], ["கோளில் பொறியின் குணமிலவே எண்குணத்தான்", "தாளை வணங்காத் தலை."], ["பிறவிப் பெருங்கடல் நீந்துவர் நீந்தார்", "இறைவன் அடிசேரா தார்."]];
 
@@ -85,8 +85,8 @@
   }
 
   /* ---- what to do and what to avoid: ask your astrologer to approve these lines ---- */
-  const GOD = { amman: ["அம்மன், மகாலட்சுமி", "Amman, Mahalakshmi"], murugan: ["முருகன்", "Murugan"], shiva: ["சிவபெருமான்", "Lord Shiva"], perumal: ["பெருமாள்", "Perumal"], venkatesa: ["வெங்கடேசப் பெருமாள்", "Venkatesa Perumal"], ganesha: ["விநாயகர்", "Vinayagar"], surya: ["சூரிய பகவான்", "Surya"], guru: ["குரு பகவான்", "Guru Bhagavan"], pitru: ["முன்னோர்", "Ancestors"] };
-  const godName = c => (c.deity === "amman" && dow(c.date) === 5 ? tt("மகாலட்சுமி", "Mahalakshmi") : tt(...(GOD[c.deity] || GOD.amman)));
+  const GOD = { amman: ["அம்மன்", "Amman"], lakshmi: ["மகாலட்சுமி", "Mahalakshmi"], saraswati: ["சரஸ்வதி", "Saraswati"], krishna: ["கிருஷ்ணர்", "Lord Krishna"], rama: ["ஸ்ரீ ராமர்", "Lord Rama"], hanuman: ["ஆஞ்சநேயர்", "Hanuman"], murugan: ["முருகன்", "Murugan"], shiva: ["சிவபெருமான்", "Lord Shiva"], perumal: ["பெருமாள்", "Perumal"], venkatesa: ["வெங்கடேசப் பெருமாள்", "Venkatesa Perumal"], ganesha: ["விநாயகர்", "Vinayagar"], surya: ["சூரிய பகவான்", "Surya"], guru: ["குரு பகவான்", "Guru Bhagavan"], pitru: ["முன்னோர்", "Ancestors"] };
+  const godName = c => tt(...(GOD[c.deity] || GOD.pitru));
   const DO_DAY = two("காலையில் சூரிய வழிபாடு/Pray to the Sun in the morning|சிவனுக்கு வில்வ அர்ச்சனை/Offer vilvam to Shiva|முருகனுக்குச் செவ்வரளி மாலை/Offer red flowers to Murugan|பெருமாளுக்குத் துளசி மாலை/Offer tulsi to Perumal|குருவுக்கு நெய் விளக்கு/Light a ghee lamp for Guru|மகாலட்சுமிக்கு நெய் விளக்கு/Light a ghee lamp for Mahalakshmi|சனி பகவானுக்கு எள் தீபம்/Light a sesame lamp for Shani");
   const GRAIN = two("கோதுமை/wheat|அரிசி/rice|துவரை/toor dal|பச்சைப் பயறு/green gram|கொண்டைக் கடலை/chickpeas|மொச்சை/field beans|எள்/sesame");
   /* by the nature of the star: fixed, moving, quick, gentle, mixed, fierce, sharp */
@@ -161,7 +161,7 @@ ${cell(72, 990, tt("நல்ல நேரம்", "Good time"), g[0] || "—", 
 ${items(72, 1210, td(c, "இன்று செய்ய", "Do today", "செய்ய வேண்டியவை", "To do"), list.yes, GN, G1, L1, "yes")}${items(612, 1210, td(c, "இன்று தவிர்க்க", "Avoid today", "தவிர்க்க வேண்டியவை", "To avoid"), list.no, RT, R1, L2, "no")}
 <rect x="72" y="1692" width="1056" height="92" rx="28" fill="${W1}"/>${X(600, 1755, 52, td(c, "இன்றைய விசேஷம்: ", "Today: ", "விசேஷம்: ", "Special: ") + special(c), { f: "#FFE3A0", fit: 1010 })}
 ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.event.en}`) : `${v[0]}: ${v[1]}`, { w: 600, f: INK, fit: 1050 })}
-<rect x="72" y="1872" width="1056" height="82" rx="28" fill="#F3D08A"/>${X(104, 1929, 45, MANTRA[c.deity] || "ஓம்", { a: "start", fit: 480 })}${X(1096, 1929, 45, td(c, "இன்று வணங்குங்கள்: ", "Pray to: ", "வணங்குங்கள்: ", "Pray to: ") + god, { a: "end", fit: 500 })}</svg>`;
+<rect x="72" y="1872" width="1056" height="82" rx="28" fill="#F3D08A"/>${X(104, 1929, 45, MANTRA[c.deity] || "ஓம்", { a: "start", fit: 460 })}${X(1096, 1929, 45, td(c, "இன்று வணங்குங்கள்: ", "Pray to: ", "வணங்குங்கள்: ", "Pray to: ") + god, { a: "end", fit: 460 })}</svg>`;
   }
   /* PNG of that picture, with its fonts built in */
   const dataUrl = b => new Promise(ok => { const q = new FileReader(); q.onload = () => ok(q.result); q.readAsDataURL(b); });
@@ -211,7 +211,7 @@ ${X(600, 1845, 46, t ? tt(`${t.name.ta}: ${t.event.ta}`, `${t.name.en}: ${t.even
     const found = [], start = new Date(today + "T12:00:00Z");
     for (let i = 1; i <= 30 && found.length < 3; i += 5) {
       const days = await Promise.all([0, 1, 2, 3, 4].map(k => getJson("/api/card?day=" + new Date(+start + (i + k) * 864e5).toISOString().slice(0, 10)).catch(() => null)));
-      days.forEach(c => { if (c && c.specials.length && found.length < 3) found.push({ date: c.date, deity: c.deity, key: c.specials[0].key, ta: short(c.specials[0].ta), en: short(c.specials[0].en) }); });
+      days.forEach(c => { if (c && c.specials.length && found.length < 3 && !found.some(f => f.en === short(c.specials[0].en))) found.push({ date: c.date, deity: c.deity, key: c.specials[0].key, ta: short(c.specials[0].ta), en: short(c.specials[0].en) }); });
     }
     return found;
   });

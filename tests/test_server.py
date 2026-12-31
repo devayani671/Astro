@@ -409,7 +409,7 @@ def test_special_days_match_known_dates():
     assert "Vaikunta Ekadashi" in names(2025, 12, 30)
     assert "Thai Poosam" in names(2026, 2, 1)
     assert "Pournami (full moon)" in names(2026, 1, 3)
-    assert t.specials(dt.date(2026, 12, 24)) == []          # an ordinary day
+    assert t.specials(dt.date(2026, 12, 31)) == []          # an ordinary day
 
 
 @pytest.mark.parametrize("day,name", [
@@ -440,9 +440,43 @@ def test_monthly_days_are_neither_missed_nor_doubled():
     day, seen = dt.date(2026, 1, 1), {}
     while day.year == 2026:                        # a star or tithi day never repeats the next day
         for x in t.specials(day):
-            assert seen.get(x["en"]) != day - dt.timedelta(days=1), (x["en"], day)
+            if x["en"] != "Navaratri":             # a festival of several days
+                assert seen.get(x["en"]) != day - dt.timedelta(days=1), (x["en"], day)
             seen[x["en"]] = day
         day += dt.timedelta(days=1)
+
+
+@pytest.mark.parametrize("day,name,deity", [
+    ("2026-12-24", "Arudra Darshan", "shiva"), ("2027-01-07", "Hanuman Jayanthi", "hanuman"),
+    ("2027-01-22", "Thai Poosam", "murugan"), ("2025-04-06", "Sri Rama Navami", "rama"),
+    ("2025-04-30", "Akshaya Tritiya", "lakshmi"), ("2024-05-22", "Vaikasi Visakam", "murugan"),
+    ("2026-05-30", "Vaikasi Visakam", "murugan"), ("2025-07-28", "Aadi Pooram", "amman"),
+    ("2026-08-14", "Aadi Pooram", "amman"), ("2025-08-08", "Varalakshmi Vratam", "lakshmi"),
+    ("2026-08-28", "Varalakshmi Vratam", "lakshmi"), ("2025-08-16", "Krishna Jayanthi", "krishna"),
+    ("2026-09-04", "Krishna Jayanthi", "krishna"), ("2025-10-27", "Kanda Sashti (Soorasamharam)", "murugan"),
+    ("2026-11-15", "Kanda Sashti (Soorasamharam)", "murugan"), ("2026-11-08", "Deepavali", "lakshmi"),
+    ("2027-10-08", "Saraswati Puja, Ayudha Puja", "saraswati"), ("2027-10-09", "Vijayadashami", "amman")])
+def test_the_days_festival_decides_the_god(day, name, deity):
+    import datetime as dt
+    import today as t
+    c = t.card(dt.date.fromisoformat(day))
+    assert c["specials"][0]["en"] == name              # the festival leads over any monthly day
+    assert c["deity"] == deity                         # whatever the weekday is
+
+
+def test_every_god_has_a_name_slogan_blessing_and_picture():
+    import pathlib
+    import re
+    import today as t
+    web = pathlib.Path(t.__file__).parent / "web"
+    js = (web / "temple.js").read_text(encoding="utf-8")
+    gods = set(t.DEITY_OF.values()) | {w[0] for w in t.WEEKDAY}
+    assert gods <= set(t.BLESSING)
+    for table in ("MANTRA", "GOD"):
+        line = re.search(rf"const {table} = {{.*}};", js).group(0)
+        assert gods <= set(re.findall(r"(\w+): [\[\"]", line)), table
+    for god in gods - {"pitru"}:                       # ancestors are shown with a lamp
+        assert (web / "img" / "deities" / f"{god}.jpg").is_file(), god
 
 
 def test_daily_card():
